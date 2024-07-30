@@ -44,16 +44,10 @@ rtp://239.93.42.42:5140
 rtp://239.93.0.162:2192
 #EXTINF:-1 tvg-id="142" tvg-name="凤凰资讯" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/fenghuangzixun.png" group-title="港澳台",凤凰资讯
 rtp://239.93.0.118:2191
-#EXTINF:-1 tvg-id="143" tvg-name="星空卫视" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/xingkongweishi.png" group-title="港澳台",星空卫视
-rtp://239.93.0.156:2193
+#EXTINF:-1 tvg-name="星空卫视" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/xingkongweishi.png" group-title="港澳台",星空卫视
 rtp://239.93.1.10:2193
-#EXTINF:-1 tvg-id="144" tvg-name="CHANNEL[v]" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/yinyuetai.png" group-title="港澳台",CHANNEL[v]
-rtp://239.93.0.157:2194
+#EXTINF:-1 tvg-name="CHANNEL[v]" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/yinyuetai.png" group-title="港澳台",CHANNEL[v]
 rtp://239.93.1.7:2194
-#EXTINF:-1 tvg-id="145" tvg-name="热门综艺" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/yinyuetai.png" group-title="港澳台",热门综艺
-rtp://239.93.0.151:5140
-#EXTINF:-1 tvg-id="146" tvg-name="音乐现场" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/yinyuetai.png" group-title="港澳台",音乐现场
-rtp://239.93.0.198:9044
 
 #EXTINF:-1 tvg-id="2054" tvg-name="SCTV2" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/sctv2.png" group-title="四川",四川文化旅游
 rtp://239.93.1.101:5140
