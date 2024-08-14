@@ -304,6 +304,8 @@ rtp://239.93.1.104:1234
 #EXTINF:-1 group-title="成都",蓉城先锋专区
 rtp://239.93.0.91:2101
 
+#EXTINF:-1 group-title="BesTV",导视专区
+rtp://239.93.0.129:5140
 #EXTINF:-1 group-title="BesTV",华语影院
 rtp://239.93.0.138:5140
 rtp://239.93.42.86:5140
@@ -372,8 +374,6 @@ rtp://239.93.0.43:5140
 rtp://239.93.1.191:5140
 #EXTINF:-1 group-title="其他",中录动漫4K专区
 rtp://239.93.1.188:5140
-#EXTINF:-1 group-title="其他",导视专区
-rtp://239.93.0.129:5140
 #EXTINF:-1 group-title="其他",都市剧场
 rtp://239.93.42.30:5140
 #EXTINF:-1 group-title="其他",星空精选专区
@@ -390,8 +390,6 @@ rtp://239.93.0.197:9040
 rtp://239.93.0.202:9068
 #EXTINF:-1 group-title="其他",经典剧场专区
 rtp://239.93.0.203:9072
-#EXTINF:-1 group-title="其他",纪实人文
-rtp://239.93.1.154:5140
 #EXTINF:-1 group-title="其他",墨宝专区
 rtp://239.93.0.215:9132
 #EXTINF:-1 group-title="其他",军事专区
@@ -414,8 +412,6 @@ rtp://239.93.42.96:5140
 rtp://239.93.1.177:5140
 #EXTINF:-1 group-title="其他",少儿天地专区
 rtp://239.93.42.34:5140
-#EXTINF:-1 group-title="其他",炫动卡通
-rtp://239.93.0.173:5140
 #EXTINF:-1 group-title="其他",乐龄学堂专区
 rtp://239.93.1.179:5140
 #EXTINF:-1 group-title="其他",动漫秀场
