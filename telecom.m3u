@@ -220,7 +220,15 @@ rtp://239.93.42.55:5140
 rtp://239.93.1.151:5140
 #EXTINF:-1 tvg-id="6585" tvg-name="茶频道" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/DOCUMENTARY-CHANNEL.jpg" group-title="数字",茶频道
 rtp://239.93.0.114:5140
+#EXTINF:-1 tvg-id="6608" tvg-name="环球旅游" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/BAMC6.jpg" group-title="数字",环球旅游
+rtp://239.93.42.31:5140
+#EXTINF:-1 tvg-id="6627" tvg-name="百姓健康" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CHTV.jpg" group-title="数字",百姓健康
+rtp://239.93.42.35:5140
+#EXTINF:-1 tvg-id="1981" tvg-name="生活时尚" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/shenghuoshishang.png" group-title="数字",生活时尚
+rtp://239.93.42.29:5140
 
+#EXTINF:-1 tvg-id="2060" tvg-name="峨眉电影" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/emeidianying.png" group-title="四川",峨眉电影
+rtp://239.93.0.252:5140
 #EXTINF:-1 tvg-id="2054" tvg-name="四川文化旅游" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/sctv2.png" group-title="四川",SCTV2
 rtp://239.93.1.101:5140
 #EXTINF:-1 tvg-id="2055" tvg-name="四川经济" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/sctv3.png" group-title="四川",SCTV3
@@ -237,8 +245,6 @@ rtp://239.93.0.219:5140
 rtp://239.93.42.44:5140
 #EXTINF:-1 tvg-id="2061" tvg-name="四川公共频道" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/sctv9.png" group-title="四川",SCTV9
 rtp://239.93.0.52:5140
-#EXTINF:-1 tvg-id="2060" tvg-name="峨眉电影" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/emeidianying.png" group-title="四川",峨眉电影
-rtp://239.93.0.252:5140
 #EXTINF:-1 tvg-id="101" tvg-name="IPTV经典电影" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV经典电影.png" group-title="四川",IPTV经典电影
 rtp://239.93.0.57:9024
 #EXTINF:-1 tvg-id="102" tvg-name="IPTV热播剧场" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV热播剧场.png" group-title="四川",IPTV热播剧场
@@ -353,13 +359,6 @@ rtp://239.93.42.19:5140
 rtp://239.93.42.20:5140
 #EXTINF:-1 group-title="IHOT",爱宠宠物专区	
 rtp://239.93.42.32:5140
-
-#EXTINF:-1 tvg-id="6608" tvg-name="环球旅游" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/BAMC6.jpg" group-title="数字",环球旅游
-rtp://239.93.42.31:5140
-#EXTINF:-1 tvg-id="6627" tvg-name="百姓健康" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CHTV.jpg" group-title="数字",百姓健康
-rtp://239.93.42.35:5140
-#EXTINF:-1 tvg-id="1981" tvg-name="生活时尚" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/shenghuoshishang.png" group-title="数字",生活时尚
-rtp://239.93.42.29:5140
 
 #EXTINF:-1 tvg-id="1977" tvg-name="欢笑剧场4K" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/huanxiao.png" group-title="其他",欢笑剧场
 rtp://239.93.0.145:5140
