@@ -80,7 +80,7 @@ rtp://239.93.0.117:5140
 rtp://239.93.1.195:5140
 
 
-#EXTINF:-1 tvg-id="141" tvg-name="凤凰中文" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/fenghuangzhongwen.png" group-title="卫视", 凤凰中文台
+#EXTINF:-1 tvg-id="141" tvg-name="凤凰中文" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/fenghuangzhongwen.png" group-title="卫视", 凤凰中文
 rtp://239.93.0.162:2192
 #EXTINF:-1 tvg-id="142" tvg-name="凤凰资讯" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/fenghuangzixun.png" group-title="卫视",凤凰资讯
 rtp://239.93.0.118:2191
@@ -188,8 +188,6 @@ rtp://239.93.1.196:5140
 
 #EXTINF:-1 tvg-id="1874" tvg-name="BTV科教" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/BTV科教.png" group-title="数字",BTV科教
 rtp://239.93.0.141:5140
-#EXTINF:-1 tvg-id="1046" tvg-name="优漫卡通" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/youman.png" group-title="数字",优漫卡通
-rtp://239.93.0.251:5140
 #EXTINF:-1 tvg-id="1976" tvg-name="全纪实" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/quanjishi.png" group-title="数字",全纪实
 rtp://239.93.42.94:5140
 #EXTINF:-1 tvg-id="1988" tvg-name="上海纪实人文" tvg-logo="http://epg.51zmt.top:8000/tb1/ws/shanghaijishi.png" group-title="数字",上海纪实
@@ -206,7 +204,10 @@ rtp://239.93.0.136:5140
 rtp://239.93.0.55:5140 
 #EXTINF:-1 tvg-id="6623" tvg-name="财富天下" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/财富天下.png" group-title="数字",财富天下
 rtp://239.93.0.116:9136
-
+#EXTINF:-1 tvg-id="1046" tvg-name="优漫卡通" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/youman.png" group-title="数字",优漫卡通
+rtp://239.93.0.251:5140
+#EXTINF:-1 tvg-id="6010" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/jiajiakt.png" group-title="数字",嘉佳卡通
+rtp://239.93.0.246:5140
 
 #EXTINF:-1 tvg-id="2054" tvg-name="四川文化旅游" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/sctv2.png" group-title="四川",SCTV2
 rtp://239.93.1.101:5140
@@ -384,15 +385,15 @@ rtp://239.93.42.2:5140
 
 #EXTINF:-1 tvg-id="1977" tvg-name="欢笑剧场4K" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/huanxiao.png" group-title="其他",欢笑剧场
 rtp://239.93.0.145:5140
-#EXTINF:-1 tvg-id="59" group-title="其他",爱上4K专区
+#EXTINF:-1 group-title="其他",爱上4K专区
 rtp://239.93.0.97:5140
-#EXTINF:-1 tvg-id="163" group-title="其他",绚影4K专区
+#EXTINF:-1 group-title="其他",绚影4K专区
 rtp://239.93.42.33:5140
-#EXTINF:-1 tvg-id="175" group-title="其他",4K乐享超清专区
+#EXTINF:-1 group-title="其他",4K乐享超清专区
 rtp://239.93.0.43:5140
-#EXTINF:-1 tvg-id="169" group-title="其他",亲子趣学4k专区
+#EXTINF:-1 group-title="其他",亲子趣学4k专区
 rtp://239.93.1.191:5140
-#EXTINF:-1 tvg-id="171" group-title="其他",中录动漫4K专区
+#EXTINF:-1 group-title="其他",中录动漫4K专区
 rtp://239.93.1.188:5140
 #EXTINF:-1 tvg-id="6602" tvg-name="先锋乒羽" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/XFBY.png" group-title="其他",先锋乒羽
 rtp://239.93.42.56:5140
@@ -404,33 +405,31 @@ rtp://239.93.42.55:5140
 rtp://239.93.1.151:5140
 #EXTINF:-1 tvg-id="6585" tvg-name="茶频道" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/DOCUMENTARY-CHANNEL.jpg" group-title="其他",茶频道
 rtp://239.93.0.114:5140
-#EXTINF:-1 tvg-id="168" tvg-name="魅力足球" group-title="其他",魅力足球
+#EXTINF:-1 group-title="其他",魅力足球
 rtp://239.93.42.97:5140
-#EXTINF:-1 tvg-id="169" tvg-name="金色学堂" group-title="其他",金色学堂
+#EXTINF:-1 group-title="其他",金色学堂
 rtp://239.93.42.95:5140
-#EXTINF:-1 tvg-id="170" tvg-name="法治天地" group-title="其他",法治天地
+#EXTINF:-1 group-title="其他",法治天地
 rtp://239.93.42.96:5140
-#EXTINF:-1 tvg-id="171" tvg-name="动画番剧专区" group-title="其他",动画番剧专区
+#EXTINF:-1 group-title="其他",动画番剧专区
 rtp://239.93.1.177:5140
-#EXTINF:-1 tvg-id="151" tvg-name="少儿天地专区" group-title="其他",少儿天地专区
+#EXTINF:-1 group-title="其他",少儿天地专区
 rtp://239.93.42.34:5140
 #EXTINF:-1 group-title="其他",炫动卡通
 rtp://239.93.0.173:5140
-#EXTINF:-1 group-title="其他",嘉佳卡通
-rtp://239.93.0.246:5140
-#EXTINF:-1 tvg-id="172" tvg-name="乐龄学堂专区" group-title="其他",乐龄学堂专区
+#EXTINF:-1 group-title="其他",乐龄学堂专区
 rtp://239.93.1.179:5140
-#EXTINF:-1 tvg-id="173" tvg-name="动漫秀场" group-title="其他",动漫秀场
+#EXTINF:-1 group-title="其他",动漫秀场
 rtp://239.93.42.93:5140
-#EXTINF:-1 tvg-id="187" tvg-name="综艺咖秀专区" group-title="其他",综艺咖秀专区
+#EXTINF:-1 group-title="其他",综艺咖秀专区
 rtp://239.93.1.175:5140
-#EXTINF:-1 tvg-id="188" tvg-name="红色经典专区" group-title="其他",红色经典专区
+#EXTINF:-1 group-title="其他",红色经典专区
 rtp://239.93.1.176:5140
-#EXTINF:-1 tvg-id="189" tvg-name="红原日干乔" group-title="其他",红原日干乔
+#EXTINF:-1 group-title="其他",红原日干乔
 rtp://239.93.0.178:5140
-#EXTINF:-1 tvg-id="190" tvg-name="红原月亮湾" group-title="其他",红原月亮湾
+#EXTINF:-1 group-title="其他",红原月亮湾
 rtp://239.93.0.209:5140
-#EXTINF:-1 tvg-id="197" tvg-name="精彩影视" group-title="其他",精彩影视
+#EXTINF:-1 group-title="其他",精彩影视
 rtp://239.93.42.92:5140
-#EXTINF:-1 tvg-id="198" tvg-name="精彩推荐专区" group-title="其他",精彩推荐专区
+#EXTINF:-1 group-title="其他",精彩推荐专区
 rtp://239.93.1.5:5140
