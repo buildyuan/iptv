@@ -41,6 +41,8 @@ rtp://239.93.42.42:5140
 rtp://239.93.0.104:5140
 #EXTINF:-1 tvg-id="73" tvg-name="中国教育1台" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/中国教育1台.png" group-title="CCTV",中国教育1台
 rtp://239.93.1.111:5140
+#EXTINF:-1 group-title="CCTV",收视指南专区
+rtp://239.93.0.195:8012
 
 #EXTINF:-1 tvg-id="6241" tvg-name="CHC高清电影" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CHC3.jpg" group-title="数字",CHC高清电影
 rtp://239.93.42.5:5140
@@ -64,7 +66,7 @@ rtp://239.93.1.157:5140
 rtp://239.93.1.198:5140 
 #EXTINF:-1 tvg-id="6563" tvg-name="兵器科技" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CCTVPAYFEE8.jpg" group-title="数字",兵器科技
 rtp://239.93.1.235:5140
-#EXTINF:-1 tvg-id="6564" tvg-name="女性时尚" tvg-logo="http://epg.51zmt.top:8000/tb1/CCTV/CCTVnvxing.jpg" group-title="数字",女性时尚
+#EXTINF:-1 tvg-id="6564" tvg-name="女性时尚" tvg-logo="http://epg.51zmt.top:8000/tb1/CCTV/CCTVnvxing.png" group-title="数字",女性时尚
 rtp://239.93.42.62:5140 
 #EXTINF:-1 tvg-id="6568" tvg-name="高尔夫网球" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CCTVPAYFEE13.jpg" group-title="数字",高尔夫网球
 rtp://239.93.1.54:5140 
@@ -206,8 +208,18 @@ rtp://239.93.0.55:5140
 rtp://239.93.0.116:9136
 #EXTINF:-1 tvg-id="1046" tvg-name="优漫卡通" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/youman.png" group-title="数字",优漫卡通
 rtp://239.93.0.251:5140
-#EXTINF:-1 tvg-id="6010" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/jiajiakt.png" group-title="数字",嘉佳卡通
+#EXTINF:-1 tvg-id="6010" tvg-name="嘉佳卡通" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/jiajiakt.png" group-title="数字",嘉佳卡通
 rtp://239.93.0.246:5140
+#EXTINF:-1 tvg-id="6602" tvg-name="先锋乒羽" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/XFBY.png" group-title="数字",先锋乒羽
+rtp://239.93.42.56:5140
+#EXTINF:-1 tvg-id="6596" tvg-name="书画频道" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CCTVPAYFEE37.jpg" group-title="数字",书画频道
+rtp://239.93.42.67:5140
+#EXTINF:-1 tvg-id="6578" tvg-name="天元围棋" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/TIANYUANWEIQI.jpg" group-title="数字",天元围棋
+rtp://239.93.42.55:5140
+#EXTINF:-1 tvg-id="6595" tvg-name="快乐垂钓" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/KUAILECHUIDIAO.jpg" group-title="数字",快乐垂钓
+rtp://239.93.1.151:5140
+#EXTINF:-1 tvg-id="6585" tvg-name="茶频道" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/DOCUMENTARY-CHANNEL.jpg" group-title="数字",茶频道
+rtp://239.93.0.114:5140
 
 #EXTINF:-1 tvg-id="2054" tvg-name="四川文化旅游" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/sctv2.png" group-title="四川",SCTV2
 rtp://239.93.1.101:5140
@@ -348,40 +360,6 @@ rtp://239.93.42.31:5140
 rtp://239.93.42.35:5140
 #EXTINF:-1 tvg-id="1981" tvg-name="生活时尚" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/shenghuoshishang.png" group-title="数字",生活时尚
 rtp://239.93.42.29:5140
-#EXTINF:-1 group-title="数字",都市剧场
-rtp://239.93.42.30:5140
-#EXTINF:-1 group-title="数字",星空精选专区
-rtp://239.93.1.171:5140
-#EXTINF:-1 group-title="数字",东方财经
-rtp://239.93.1.165:5140
-#EXTINF:-1 group-title="数字",爱生活高清专区	
-rtp://239.93.0.206:8028
-#EXTINF:-1 group-title="数字",爱体育专区	
-rtp://239.93.0.135:9008
-#EXTINF:-1 group-title="数字",足球高清专区
-rtp://239.93.0.197:9040
-#EXTINF:-1 group-title="数字",红色影院专区
-rtp://239.93.0.202:9068
-#EXTINF:-1 group-title="数字",经典剧场专区
-rtp://239.93.0.203:9072
-#EXTINF:-1 group-title="数字",纪实人文
-rtp://239.93.1.154:5140
-#EXTINF:-1 group-title="数字",墨宝专区
-rtp://239.93.0.215:9132
-#EXTINF:-1 group-title="数字",军事专区
-rtp://239.93.0.204:9076
-#EXTINF:-1 group-title="数字",解密专区
-rtp://239.93.0.199:9048
-#EXTINF:-1 group-title="数字",地理专区
-rtp://239.93.0.200:9052
-#EXTINF:-1 group-title="数字",导视专区
-rtp://239.93.0.129:5140
-#EXTINF:-1 group-title="其他",收视指南专区
-rtp://239.93.0.195:8012
-#EXTINF:-1 group-title="数字",来钓鱼吧专区
-rtp://239.93.42.8:5140
-#EXTINF:-1 group-title="数字",麻辣体育专区
-rtp://239.93.42.2:5140
 
 #EXTINF:-1 tvg-id="1977" tvg-name="欢笑剧场4K" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/huanxiao.png" group-title="其他",欢笑剧场
 rtp://239.93.0.145:5140
@@ -395,16 +373,38 @@ rtp://239.93.0.43:5140
 rtp://239.93.1.191:5140
 #EXTINF:-1 group-title="其他",中录动漫4K专区
 rtp://239.93.1.188:5140
-#EXTINF:-1 tvg-id="6602" tvg-name="先锋乒羽" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/XFBY.png" group-title="其他",先锋乒羽
-rtp://239.93.42.56:5140
-#EXTINF:-1 tvg-id="6596" tvg-name="书画频道" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CCTVPAYFEE37.jpg" group-title="其他",书画频道
-rtp://239.93.42.67:5140
-#EXTINF:-1 tvg-id="6578" tvg-name="天元围棋" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/TIANYUANWEIQI.jpg" group-title="其他",天元围棋
-rtp://239.93.42.55:5140
-#EXTINF:-1 tvg-id="6595" tvg-name="快乐垂钓" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/KUAILECHUIDIAO.jpg" group-title="其他",快乐垂钓
-rtp://239.93.1.151:5140
-#EXTINF:-1 tvg-id="6585" tvg-name="茶频道" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/DOCUMENTARY-CHANNEL.jpg" group-title="其他",茶频道
-rtp://239.93.0.114:5140
+#EXTINF:-1 group-title="其他",导视专区
+rtp://239.93.0.129:5140
+#EXTINF:-1 group-title="其他",都市剧场
+rtp://239.93.42.30:5140
+#EXTINF:-1 group-title="其他",星空精选专区
+rtp://239.93.1.171:5140
+#EXTINF:-1 group-title="其他",东方财经
+rtp://239.93.1.165:5140
+#EXTINF:-1 group-title="其他",爱生活高清专区	
+rtp://239.93.0.206:8028
+#EXTINF:-1 group-title="其他",爱体育专区	
+rtp://239.93.0.135:9008
+#EXTINF:-1 group-title="其他",足球高清专区
+rtp://239.93.0.197:9040
+#EXTINF:-1 group-title="其他",红色影院专区
+rtp://239.93.0.202:9068
+#EXTINF:-1 group-title="其他",经典剧场专区
+rtp://239.93.0.203:9072
+#EXTINF:-1 group-title="其他",纪实人文
+rtp://239.93.1.154:5140
+#EXTINF:-1 group-title="其他",墨宝专区
+rtp://239.93.0.215:9132
+#EXTINF:-1 group-title="其他",军事专区
+rtp://239.93.0.204:9076
+#EXTINF:-1 group-title="其他",解密专区
+rtp://239.93.0.199:9048
+#EXTINF:-1 group-title="其他",地理专区
+rtp://239.93.0.200:9052
+#EXTINF:-1 group-title="其他",来钓鱼吧专区
+rtp://239.93.42.8:5140
+#EXTINF:-1 group-title="其他",麻辣体育专区
+rtp://239.93.42.2:5140
 #EXTINF:-1 group-title="其他",魅力足球
 rtp://239.93.42.97:5140
 #EXTINF:-1 group-title="其他",金色学堂
