@@ -39,7 +39,7 @@ rtp://239.93.1.36:8004
 rtp://239.93.42.42:5140
 #EXTINF:-1 tvg-id="20" tvg-name="CGTN" tvg-logo="http://epg.51zmt.top:8000/tb1/CCTV/cgtn.png" group-title="CCTV",CGTN
 rtp://239.93.0.104:5140
-#EXTINF:-1 tvg-id="20" tvg-name="中国教育1台" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/中国教育1台.png" group-title="CCTV",中国教育1台
+#EXTINF:-1 tvg-id="73" tvg-name="中国教育1台" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/中国教育1台.png" group-title="CCTV",中国教育1台
 rtp://239.93.1.111:5140
 
 #EXTINF:-1 tvg-id="6241" tvg-name="CHC高清电影" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CHC3.jpg" group-title="数字",CHC高清电影
@@ -72,6 +72,13 @@ rtp://239.93.1.54:5140
 rtp://239.93.42.47:5140
 #EXTINF:-1 tvg-id="6584" tvg-name="央视台球" tvg-logo="http://epg.51zmt.top:8000/tb1/CCTV/CCTVtaiqiu.png" group-title="数字",央视台球
 rtp://239.93.0.218:5140
+#EXTINF:-1 tvg-id="6573" tvg-name="汽摩" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CCTVPAYFEE22.jpg" group-title="数字",汽摩
+rtp://239.93.0.62:5140
+#EXTINF:-1 tvg-id="6581" tvg-name="早期教育" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CCTVPAYFEE33.jpg" group-title="数字",早期教育
+rtp://239.93.0.117:5140
+#EXTINF:-1 tvg-id="6555" tvg-name="梨园" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CCTVPAYFEE20.jpg" group-title="数字",梨园
+rtp://239.93.1.195:5140
+
 
 #EXTINF:-1 tvg-id="141" tvg-name="凤凰中文" tvg-logo="http://epg.51zmt.top:8000/tb1/gt/fenghuangzhongwen.png" group-title="卫视", 凤凰中文台
 rtp://239.93.0.162:2192
@@ -212,6 +219,18 @@ rtp://239.93.42.44:5140
 rtp://239.93.0.52:5140
 #EXTINF:-1 tvg-id="2060" tvg-name="峨眉电影" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/emeidianying.png" group-title="四川",峨眉电影频道
 rtp://239.93.0.252:5140
+#EXTINF:-1 tvg-id="101" tvg-name="IPTV经典电影" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV经典电影.png" group-title="四川",IPTV经典电影
+rtp://239.93.0.57:9024
+#EXTINF:-1 tvg-id="102" tvg-name="IPTV热播剧场" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV热播剧场.png" group-title="四川",IPTV热播剧场
+rtp://239.93.0.56:9020
+#EXTINF:-1 tvg-id="103" tvg-name="IPTV少儿动画" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV少儿动画.png" group-title="四川",IPTV少儿动画
+rtp://239.93.0.193:9000
+#EXTINF:-1 tvg-id="104" tvg-name="IPTV魅力时尚" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV魅力时尚.png" group-title="四川",IPTV魅力时尚
+rtp://239.93.0.190:9012
+#EXTINF:-1 tvg-id="114" tvg-name="音乐现场" group-title="四川",音乐现场
+rtp://239.93.0.198:9044
+#EXTINF:-1 tvg-id="116" tvg-name="戏曲专区" group-title="四川",戏曲专区
+rtp://239.93.0.217:9208
 #EXTINF:-1 tvg-id="48" tvg-name="睛彩四川" group-title="四川",睛彩四川
 rtp://239.93.0.126:5140
 #EXTINF:-1 tvg-id="49" tvg-name="熊猫新闻专区" group-title="四川",熊猫新闻专区
@@ -235,23 +254,10 @@ rtp://239.93.42.70:5140
 #EXTINF:-1 tvg-id="59" tvg-name="大爱生活高清专区" group-title="四川",大爱生活高清专区
 rtp://239.93.42.71:5140
 #EXTINF:-1 tvg-id="60" tvg-name="大爱时尚高清专区" group-title="四川",大爱时尚高清专区
-rtp://239.93.42.71:5140
+rtp://239.93.42.72:5140
 #EXTINF:-1 tvg-id="172" tvg-name="熊猫24小时专区" group-title="四川",熊猫24小时专区
 rtp://239.93.42.72:5140
-#EXTINF:-1 tvg-id="101" tvg-name="IPTV经典电影" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV经典电影.png" group-title="四川",IPTV经典电影
-rtp://239.93.0.57:9024
-#EXTINF:-1 tvg-id="102" tvg-name="IPTV热播剧场" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV热播剧场.png" group-title="四川",IPTV热播剧场
-rtp://239.93.0.56:9020
-#EXTINF:-1 tvg-id="103" tvg-name="IPTV少儿动画" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV少儿动画.png" group-title="四川",IPTV少儿动画
-rtp://239.93.0.193:9000
-#EXTINF:-1 tvg-id="104" tvg-name="IPTV魅力时尚" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV魅力时尚.png" group-title="四川",IPTV魅力时尚
-rtp://239.93.0.190:9012
-#EXTINF:-1 tvg-id="114" tvg-name="音乐现场" group-title="四川",音乐现场
-rtp://239.93.0.198:9044
-#EXTINF:-1 tvg-id="116" tvg-name="戏曲专区" group-title="四川",戏曲专区
-rtp://239.93.0.217:9208
-#EXTINF:-1 tvg-id="134" tvg-name="收视指南专区" group-title="四川",收视指南专区
-rtp://239.93.0.195:8012
+rtp://239.93.1.178:5140
 
 #EXTINF:-1 tvg-id="2064" tvg-name="CDTV1" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv1.png" group-title="成都",成都新闻综合频道
 rtp://239.93.0.16:5140
@@ -272,22 +278,72 @@ rtp://239.93.1.104:1234
 #EXTINF:-1 tvg-id="135" tvg-name="蓉城先锋专区" group-title="成都",蓉城先锋专区
 rtp://239.93.0.91:2101
 
-#EXTINF:-1 tvg-id="200" tvg-name="BesTV华语影院" group-title="数字",BesTV华语影院
+#EXTINF:-1 tvg-id="200" tvg-name="BesTV华语影院" group-title="轮播",BesTV华语影院
 rtp://239.93.0.138:5140
-#EXTINF:-1 tvg-id="201" tvg-name="BesTV星光院线" group-title="数字",BesTV星光院线
+rtp://239.93.42.86:5140
+#EXTINF:-1 tvg-id="201" tvg-name="BesTV星光院线" group-title="轮播",BesTV星光院线
 rtp://239.93.0.139:5140
-#EXTINF:-1 tvg-id="202" tvg-name="BesTV全球大片" group-title="数字",BesTV全球大片
+rtp://239.93.42.87:5140
+#EXTINF:-1 tvg-id="202" tvg-name="BesTV全球大片" group-title="轮播",BesTV全球大片
 rtp://239.93.0.105:5140
-#EXTINF:-1 tvg-id="203" tvg-name="BesTV谍战剧场" group-title="数字",BesTV谍战剧场
+rtp://239.93.42.90:5140
+#EXTINF:-1 tvg-id="202" tvg-name="BesTV热门剧场" group-title="轮播",BesTV热门剧场
+rtp://239.93.42.88:5140
+#EXTINF:-1 tvg-id="203" tvg-name="BesTV谍战剧场" group-title="轮播",BesTV谍战剧场
 rtp://239.93.42.91:5140
-#EXTINF:-1 tvg-id="204" tvg-name="BesTV宝宝动画" group-title="数字",BesTV宝宝动画
+#EXTINF:-1 tvg-id="204" tvg-name="BesTV宝宝动画" group-title="轮播",BesTV宝宝动画
 rtp://239.93.0.147:5140
-#EXTINF:-1 tvg-id="205" tvg-name="BesTV青春动漫" group-title="数字",BesTV青春动漫
+rtp://239.93.42.89:5140
+#EXTINF:-1 tvg-id="205" tvg-name="BesTV青春动漫" group-title="轮播",BesTV青春动漫
 rtp://239.93.0.146:5140
-#EXTINF:-1 tvg-id="206" tvg-name="BesTV戏曲精选" group-title="数字",BesTV戏曲精选
+#EXTINF:-1 tvg-id="205" tvg-name="BesTV热门综艺" group-title="轮播",BesTV热门综艺
+rtp://239.93.0.151:5140
+#EXTINF:-1 tvg-id="206" tvg-name="BesTV戏曲精选" group-title="轮播",BesTV戏曲精选
 rtp://239.93.0.144:5140
-#EXTINF:-1 tvg-id="85" tvg-name="电竞天堂" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/dianjingtiantang.png" group-title="数字",电竞天堂
+#EXTINF:-1 tvg-id="85" tvg-name="电竞天堂" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/dianjingtiantang.png" group-title="轮播",电竞天堂
 rtp://239.93.1.135:5140
+
+#EXTINF:-1 tvg-id="210" tvg-name="BesTV戏曲精选" group-title="轮播",爱怀旧专区	
+rtp://239.93.42.21:5140
+#EXTINF:-1 tvg-id="211" tvg-name="爱喜剧专区" group-title="轮播",爱喜剧专区	
+rtp://239.93.42.9:5140
+#EXTINF:-1 tvg-id="212" tvg-name="爱奇谈专区" group-title="轮播",爱奇谈专区	
+rtp://239.93.42.22:5140
+#EXTINF:-1 tvg-id="213" tvg-name="爱科幻专区" group-title="轮播",爱科幻专区	
+rtp://239.93.42.10:5140
+#EXTINF:-1 tvg-id="214" tvg-name="爱院线专区" group-title="轮播",爱院线专区	
+rtp://239.93.42.11:5140
+#EXTINF:-1 tvg-id="215" tvg-name="爱谍战专区" group-title="轮播",爱谍战专区	
+rtp://239.93.42.14:5140
+#EXTINF:-1 tvg-id="216" tvg-name="爱经典专区" group-title="轮播",爱经典专区	
+rtp://239.93.42.13:5140
+#EXTINF:-1 tvg-id="217" tvg-name="爱悬疑专区" group-title="轮播",爱悬疑专区	
+rtp://239.93.42.12:5140
+#EXTINF:-1 tvg-id="218" tvg-name="爱青春专区" group-title="轮播",爱青春专区	
+rtp://239.93.42.16:5140
+#EXTINF:-1 tvg-id="219" tvg-name="爱幼教专区" group-title="轮播",爱幼教专区	
+rtp://239.93.42.17:5140
+#EXTINF:-1 tvg-id="220" tvg-name="爱玩具专区" group-title="轮播",爱玩具专区	
+rtp://239.93.42.18:5140
+#EXTINF:-1 tvg-id="221" tvg-name="爱动漫专区" group-title="轮播",爱动漫专区	
+rtp://239.93.42.23:5140
+#EXTINF:-1 tvg-id="222" tvg-name="爱电竞专区" group-title="轮播",爱电竞专区	
+rtp://239.93.42.19:5140
+#EXTINF:-1 tvg-id="223" tvg-name="爱赛车专区" group-title="轮播",爱赛车专区	
+rtp://239.93.42.20:5140
+#EXTINF:-1 tvg-id="224" tvg-name="爱宠宠物专区" group-title="轮播",爱宠宠物专区	
+rtp://239.93.42.32:5140
+
+
+
+#EXTINF:-1 tvg-id="151" tvg-name="少儿天地专区" group-title="数字",少儿天地专区
+rtp://239.93.42.34:5140
+#EXTINF:-1 tvg-id="146" tvg-name="都市剧场" group-title="数字",都市剧场
+rtp://239.93.42.30:5140
+#EXTINF:-1 tvg-id="136" tvg-name="星空精选专区" group-title="数字",星空精选专区
+rtp://239.93.1.171:5140
+#EXTINF:-1 tvg-id="137" tvg-name="东方财经" group-title="数字",东方财经
+rtp://239.93.1.165:5140
 #EXTINF:-1 tvg-id="125" tvg-name="足球高清专区" group-title="数字",足球高清专区
 rtp://239.93.0.197:9040
 #EXTINF:-1 tvg-id="126" tvg-name="红色影院专区" group-title="数字",红色影院专区
@@ -306,18 +362,14 @@ rtp://239.93.0.199:9048
 rtp://239.93.0.200:9052
 #EXTINF:-1 tvg-id="133" tvg-name="导视专区" group-title="数字",导视专区
 rtp://239.93.0.129:5140
-#EXTINF:-1 tvg-id="136" tvg-name="星空精选专区" group-title="数字",星空精选专区
-rtp://239.93.1.171:5140
-#EXTINF:-1 tvg-id="137" tvg-name="东方财经" group-title="数字",东方财经
-rtp://239.93.1.165:5140
 #EXTINF:-1 tvg-id="140" tvg-name="百姓健康" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/CHTV.jpg" group-title="数字",百姓健康
 rtp://239.93.42.35:5140
-#EXTINF:-1 tvg-id="146" tvg-name="都市剧场" group-title="数字",都市剧场
-rtp://239.93.42.30:5140
-#EXTINF:-1 tvg-id="151" tvg-name="少儿天地专区" group-title="数字",少儿天地专区
-rtp://239.93.42.34:5140
 #EXTINF:-1 tvg-id="159" tvg-name="生活时尚" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/shenghuoshishang.png" group-title="数字",生活时尚
 rtp://239.93.42.29:5140
+#EXTINF:-1 tvg-id="161" tvg-name="来钓鱼吧专区" group-title="数字",来钓鱼吧专区
+rtp://239.93.42.8:5140
+#EXTINF:-1 tvg-id="162" tvg-name="麻辣体育专区" group-title="数字",麻辣体育专区
+rtp://239.93.42.2:5140
 #EXTINF:-1 tvg-id="160" tvg-name="环球旅游" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/BAMC6.jpg" group-title="数字",环球旅游
 rtp://239.93.42.31:5140
 
@@ -333,10 +385,8 @@ rtp://239.93.0.43:5140
 rtp://239.93.1.191:5140
 #EXTINF:-1 tvg-id="171" tvg-name="中录动漫4K专区" group-title="其他",中录动漫4K专区
 rtp://239.93.1.188:5140
-#EXTINF:-1 tvg-id="161" tvg-name="来钓鱼吧专区" group-title="其他",来钓鱼吧专区
-rtp://239.93.42.8:5140
-#EXTINF:-1 tvg-id="162" tvg-name="麻辣体育专区" group-title="其他",麻辣体育专区
-rtp://239.93.42.2:5140
+
+
 #EXTINF:-1 tvg-id="164" tvg-name="先锋乒羽" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/XFBY.png" group-title="其他",先锋乒羽
 rtp://239.93.42.56:5140
 #EXTINF:-1 tvg-id="165" tvg-name="天元围棋" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/TIANYUANWEIQI.jpg" group-title="其他",天元围棋
@@ -345,19 +395,29 @@ rtp://239.93.42.55:5140
 rtp://239.93.1.151:5140
 #EXTINF:-1 tvg-id="167" tvg-name="茶频道" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/DOCUMENTARY-CHANNEL.jpg" group-title="其他",茶频道
 rtp://239.93.0.114:5140
-#EXTINF:-1 tvg-id="168" tvg-name="乐龄学堂专区" group-title="其他",乐龄学堂专区
-rtp://239.93.1.179:5140
-#EXTINF:-1 tvg-id="170" tvg-name="动画番剧专区" group-title="其他",动画番剧专区
+#EXTINF:-1 tvg-id="168" tvg-name="魅力足球" group-title="其他",魅力足球
+rtp://239.93.42.97:5140
+#EXTINF:-1 tvg-id="169" tvg-name="金色学堂" group-title="其他",金色学堂
+rtp://239.93.42.95:5140
+#EXTINF:-1 tvg-id="170" tvg-name="法治天地" group-title="其他",法治天地
+rtp://239.93.42.96:5140
+#EXTINF:-1 tvg-id="171" tvg-name="动画番剧专区" group-title="其他",动画番剧专区
 rtp://239.93.1.177:5140
-#EXTINF:-1 tvg-id="173" tvg-name="综艺咖秀专区" group-title="其他",综艺咖秀专区
+#EXTINF:-1 tvg-id="172" tvg-name="乐龄学堂专区" group-title="其他",乐龄学堂专区
+rtp://239.93.1.179:5140
+#EXTINF:-1 tvg-id="173" tvg-name="动漫秀场" group-title="其他",动漫秀场
+rtp://239.93.42.93:5140
+#EXTINF:-1 tvg-id="187" tvg-name="综艺咖秀专区" group-title="其他",综艺咖秀专区
 rtp://239.93.1.175:5140
-#EXTINF:-1 tvg-id="174" tvg-name="红色经典专区" group-title="其他",红色经典专区
+#EXTINF:-1 tvg-id="188" tvg-name="红色经典专区" group-title="其他",红色经典专区
 rtp://239.93.1.176:5140
 #EXTINF:-1 tvg-id="189" tvg-name="红原日干乔" group-title="其他",红原日干乔
 rtp://239.93.0.178:5140
 #EXTINF:-1 tvg-id="190" tvg-name="红原月亮湾" group-title="其他",红原月亮湾
 rtp://239.93.0.209:5140
-#EXTINF:-1 tvg-id="191" tvg-name="电信导视3" group-title="其他",电信导视3
-rtp://239.93.0.110:5140
-#EXTINF:-1 tvg-id="199" tvg-name="精彩导视" group-title="其他",精彩导视
-rtp://239.93.1.39:5140
+#EXTINF:-1 tvg-id="197" tvg-name="精彩影视" group-title="其他",精彩影视
+rtp://239.93.42.92:5140
+#EXTINF:-1 tvg-id="198" tvg-name="精彩推荐专区" group-title="其他",精彩推荐专区
+rtp://239.93.1.5:5140
+#EXTINF:-1 tvg-id="199" tvg-name="收视指南专区" group-title="其他",收视指南专区
+rtp://239.93.0.195:8012
