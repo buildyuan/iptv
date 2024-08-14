@@ -204,26 +204,10 @@ rtp://239.93.42.44:5140
 rtp://239.93.0.52:5140
 #EXTINF:-1 tvg-id="2060" tvg-name="峨眉电影" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/emeidianying.png" group-title="四川",峨眉电影频道
 rtp://239.93.0.252:5140
-#EXTINF:-1 tvg-id="2064" tvg-name="CDTV1" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv1.png" group-title="四川",成都新闻综合频道
-rtp://239.93.0.16:5140
-#EXTINF:-1 tvg-id="2065" tvg-name="CDTV2" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv2.png" group-title="四川",成都经济资讯频道
-rtp://239.93.0.17:1239
-#EXTINF:-1 tvg-id="2066" tvg-name="CDTV3" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv3.png" group-title="四川",成都都市生活频道
-rtp://239.93.0.18:1238
-#EXTINF:-1 tvg-id="2067" tvg-name="CDTV4" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv4.png" group-title="四川",成都影视文艺频道
-rtp://239.93.0.19:1250
-#EXTINF:-1 tvg-id="2068" tvg-name="CDTV5" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv5.png" group-title="四川",成都公共频道
-rtp://239.93.1.231:5140
-#EXTINF:-1 tvg-id="2069" tvg-name="CDTV6" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv6.png" group-title="四川",成都少儿频道
-rtp://239.93.0.21:1251
-#EXTINF:-1 tvg-id="2070" tvg-name="CDTV8" group-title="四川",CDTV8
-rtp://239.93.0.22:1252
 #EXTINF:-1 tvg-id="49" tvg-name="熊猫新闻专区" group-title="四川",熊猫新闻专区
 rtp://239.93.1.112:5140
 #EXTINF:-1 tvg-id="50" tvg-name="熊猫体娱专区" group-title="四川",熊猫体娱专区
 rtp://239.93.0.94:5140
-#EXTINF:-1 tvg-id="51" tvg-name="i成都" group-title="四川",i成都
-rtp://239.93.1.104:1234
 #EXTINF:-1 tvg-id="52" tvg-name="熊猫影院专区" group-title="四川",熊猫影院专区
 rtp://239.93.0.214:5140
 #EXTINF:-1 tvg-id="53" tvg-name="睛彩四川" group-title="四川",睛彩四川
@@ -242,8 +226,6 @@ rtp://239.93.42.70:5140
 rtp://239.93.42.71:5140
 #EXTINF:-1 tvg-id="172" tvg-name="熊猫24小时专区" group-title="四川",熊猫24小时专区
 rtp://239.93.1.178:5140
-#EXTINF:-1 tvg-id="176" tvg-name="i成都" group-title="四川",i成都
-rtp://239.93.1.104:1234
 #EXTINF:-1 tvg-id="101" tvg-name="IPTV经典电影" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV经典电影.png" group-title="四川",IPTV经典电影
 rtp://239.93.0.57:9024
 #EXTINF:-1 tvg-id="102" tvg-name="IPTV热播剧场" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/IPTV热播剧场.png" group-title="四川",IPTV热播剧场
@@ -256,6 +238,28 @@ rtp://239.93.0.190:9012
 rtp://239.93.0.198:9044
 #EXTINF:-1 tvg-id="116" tvg-name="戏曲专区" group-title="四川",戏曲专区
 rtp://239.93.0.217:9208
+#EXTINF:-1 tvg-id="134" tvg-name="收视指南专区" group-title="四川",收视指南专区
+rtp://239.93.0.195:8012
+
+#EXTINF:-1 tvg-id="2064" tvg-name="CDTV1" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv1.png" group-title="成都",成都新闻综合频道
+rtp://239.93.0.16:5140
+#EXTINF:-1 tvg-id="2065" tvg-name="CDTV2" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv2.png" group-title="成都",成都经济资讯频道
+rtp://239.93.0.17:1239
+#EXTINF:-1 tvg-id="2066" tvg-name="CDTV3" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv3.png" group-title="成都",成都都市生活频道
+rtp://239.93.0.18:1238
+#EXTINF:-1 tvg-id="2067" tvg-name="CDTV4" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv4.png" group-title="成都",成都影视文艺频道
+rtp://239.93.0.19:1250
+#EXTINF:-1 tvg-id="2068" tvg-name="CDTV5" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv5.png" group-title="成都",成都公共频道
+rtp://239.93.1.231:5140
+#EXTINF:-1 tvg-id="2069" tvg-name="CDTV6" tvg-logo="http://epg.51zmt.top:8000/tb1/sheng/cdtv6.png" group-title="成都",成都少儿频道
+rtp://239.93.0.21:1251
+#EXTINF:-1 tvg-id="2070" tvg-name="CDTV8" group-title="成都",CDTV8
+rtp://239.93.0.22:1252
+#EXTINF:-1 tvg-id="176" tvg-name="i成都" group-title="成都",i成都
+rtp://239.93.1.104:1234
+#EXTINF:-1 tvg-id="135" tvg-name="蓉城先锋专区" group-title="成都",蓉城先锋专区
+rtp://239.93.0.91:2101
+
 
 #EXTINF:-1 tvg-id="200" tvg-name="BesTV华语影院" group-title="数字",BesTV华语影院
 rtp://239.93.0.138:5140
@@ -291,10 +295,6 @@ rtp://239.93.0.199:9048
 rtp://239.93.0.200:9052
 #EXTINF:-1 tvg-id="133" tvg-name="导视专区" group-title="数字",导视专区
 rtp://239.93.0.129:5140
-#EXTINF:-1 tvg-id="134" tvg-name="收视指南专区" group-title="四川",收视指南专区
-rtp://239.93.0.195:8012
-#EXTINF:-1 tvg-id="135" tvg-name="蓉城先锋专区" group-title="四川",蓉城先锋专区
-rtp://239.93.0.91:2101
 #EXTINF:-1 tvg-id="136" tvg-name="星空精选专区" group-title="数字",星空精选专区
 rtp://239.93.1.171:5140
 #EXTINF:-1 tvg-id="137" tvg-name="东方财经" group-title="数字",东方财经
