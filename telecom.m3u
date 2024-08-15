@@ -61,7 +61,7 @@ rtp://239.93.0.133:5140
 rtp://239.93.0.142:5140
 #EXTINF:-1 group-title="CCTV",中国天气
 rtp://239.93.42.66:5140
-#EXTINF:-1 group-title="CCTV",收视指南专区
+#EXTINF:-1 group-title="CCTV",收视指南
 rtp://239.93.0.195:8012
 
 
@@ -278,33 +278,33 @@ rtp://239.93.0.193:9000
 rtp://239.93.0.190:9012
 #EXTINF:-1 group-title="四川",音乐现场
 rtp://239.93.0.198:9044
-#EXTINF:-1 group-title="四川",戏曲专区
+#EXTINF:-1 group-title="四川",戏曲
 rtp://239.93.0.217:9208
 #EXTINF:-1 group-title="四川",睛彩四川
 rtp://239.93.0.126:5140
-#EXTINF:-1 group-title="四川",熊猫新闻专区
+#EXTINF:-1 group-title="四川",熊猫新闻
 rtp://239.93.1.112:5140
-#EXTINF:-1 group-title="四川",熊猫体娱专区
+#EXTINF:-1 group-title="四川",熊猫体娱
 rtp://239.93.0.94:5140
-#EXTINF:-1 group-title="四川",熊猫少儿专区
+#EXTINF:-1 group-title="四川",熊猫少儿
 rtp://239.93.1.189:5140
-#EXTINF:-1 group-title="四川",熊猫影院专区
+#EXTINF:-1 group-title="四川",熊猫影院
 rtp://239.93.0.214:5140
-#EXTINF:-1 group-title="四川",云看熊猫专区
+#EXTINF:-1 group-title="四川",云看熊猫
 rtp://239.93.0.211:9148
-#EXTINF:-1 group-title="四川",金熊猫卡通专区
+#EXTINF:-1 group-title="四川",金熊猫卡通
 rtp://239.93.1.172:5140
-#EXTINF:-1 group-title="四川",熊猫爱生活高清专区
+#EXTINF:-1 group-title="四川",熊猫爱生活
 rtp://239.93.1.190:5140 
-#EXTINF:-1 group-title="四川",大爱四川高清专区
+#EXTINF:-1 group-title="四川",大爱四川
 rtp://239.93.1.110:5140 
-#EXTINF:-1 group-title="四川",大爱旅游高清专区
+#EXTINF:-1 group-title="四川",大爱旅游
 rtp://239.93.42.70:5140 
-#EXTINF:-1 group-title="四川",大爱生活高清专区
+#EXTINF:-1 group-title="四川",大爱生活
 rtp://239.93.42.71:5140
-#EXTINF:-1 group-title="四川",大爱时尚高清专区
+#EXTINF:-1 group-title="四川",大爱时尚
 rtp://239.93.42.72:5140
-#EXTINF:-1 group-title="四川",熊猫24小时专区
+#EXTINF:-1 group-title="四川",熊猫24小时
 rtp://239.93.42.72:5140
 rtp://239.93.1.178:5140
 
@@ -326,10 +326,10 @@ rtp://239.93.0.22:1252
 rtp://239.93.1.55:8302
 #EXTINF:-1 group-title="成都",i成都
 rtp://239.93.1.104:1234
-#EXTINF:-1 group-title="成都",蓉城先锋专区
+#EXTINF:-1 group-title="成都",蓉城先锋
 rtp://239.93.0.91:2101
 
-#EXTINF:-1 group-title="BesTV",导视专区
+#EXTINF:-1 group-title="BesTV",导视
 rtp://239.93.0.129:5140
 #EXTINF:-1 group-title="BesTV",名医话养生
 rtp://239.93.42.84:5140
@@ -361,86 +361,86 @@ rtp://239.93.0.144:5140
 rtp://239.93.1.135:5140
 
 
-#EXTINF:-1 group-title="IHOT",爱喜剧专区	
+#EXTINF:-1 group-title="IHOT",爱喜剧	
 rtp://239.93.42.9:5140
-#EXTINF:-1 group-title="IHOT",爱科幻专区	
+#EXTINF:-1 group-title="IHOT",爱科幻	
 rtp://239.93.42.10:5140
-#EXTINF:-1 group-title="IHOT",爱院线专区	
+#EXTINF:-1 group-title="IHOT",爱院线	
 rtp://239.93.42.11:5140
-#EXTINF:-1 group-title="IHOT",爱悬疑专区	
+#EXTINF:-1 group-title="IHOT",爱悬疑	
 rtp://239.93.42.12:5140
-#EXTINF:-1 group-title="IHOT",爱经典专区	
+#EXTINF:-1 group-title="IHOT",爱经典	
 rtp://239.93.42.13:5140
-#EXTINF:-1 group-title="IHOT",爱谍战专区	
+#EXTINF:-1 group-title="IHOT",爱谍战	
 rtp://239.93.42.14:5140
-#EXTINF:-1 group-title="IHOT",爱青春专区	
+#EXTINF:-1 group-title="IHOT",爱青春	
 rtp://239.93.42.16:5140
-#EXTINF:-1 group-title="IHOT",爱幼教专区	
+#EXTINF:-1 group-title="IHOT",爱幼教	
 rtp://239.93.42.17:5140
-#EXTINF:-1 group-title="IHOT",爱玩具专区	
+#EXTINF:-1 group-title="IHOT",爱玩具	
 rtp://239.93.42.18:5140
-#EXTINF:-1 group-title="IHOT",爱电竞专区	
+#EXTINF:-1 group-title="IHOT",爱电竞	
 rtp://239.93.42.19:5140
-#EXTINF:-1 group-title="IHOT",爱赛车专区	
+#EXTINF:-1 group-title="IHOT",爱赛车	
 rtp://239.93.42.20:5140
-#EXTINF:-1 group-title="IHOT",爱怀旧专区	
+#EXTINF:-1 group-title="IHOT",爱怀旧	
 rtp://239.93.42.21:5140
-#EXTINF:-1 group-title="IHOT",爱奇谈专区	
+#EXTINF:-1 group-title="IHOT",爱奇谈	
 rtp://239.93.42.22:5140
-#EXTINF:-1 group-title="IHOT",爱动漫专区	
+#EXTINF:-1 group-title="IHOT",爱动漫	
 rtp://239.93.42.23:5140
-#EXTINF:-1 group-title="IHOT",爱宠宠物专区	
+#EXTINF:-1 group-title="IHOT",爱宠宠物	
 rtp://239.93.42.32:5140
 
 #EXTINF:-1 tvg-id="1977" tvg-name="欢笑剧场4K" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/huanxiao.png" group-title="其他",欢笑剧场
 rtp://239.93.0.145:5140
 #EXTINF:-1 group-title="其他",BesTv测试4K
 rtp://239.93.42.75:5140
-#EXTINF:-1 group-title="其他",爱上4K专区
+#EXTINF:-1 group-title="其他",爱上4K
 rtp://239.93.0.97:5140
-#EXTINF:-1 group-title="其他",绚影4K专区
+#EXTINF:-1 group-title="其他",绚影4K
 rtp://239.93.42.33:5140
-#EXTINF:-1 group-title="其他",4K乐享超清专区
+#EXTINF:-1 group-title="其他",4K乐享
 rtp://239.93.0.43:5140
-#EXTINF:-1 group-title="其他",亲子趣学4k专区
+#EXTINF:-1 group-title="其他",亲子趣学4k
 rtp://239.93.1.191:5140
-#EXTINF:-1 group-title="其他",中录动漫4K专区
+#EXTINF:-1 group-title="其他",中录动漫4K
 rtp://239.93.1.188:5140
 
 #EXTINF:-1 group-title="其他",都市剧场
 rtp://239.93.42.30:5140
 #EXTINF:-1 group-title="其他",都市剧场
 rtp://239.93.42.30:5140
-#EXTINF:-1 group-title="其他",星空精选专区
+#EXTINF:-1 group-title="其他",星空精选
 rtp://239.93.1.171:5140
 #EXTINF:-1 group-title="其他",东方财经
 rtp://239.93.1.165:5140
-#EXTINF:-1 group-title="其他",爱生活高清专区	
+#EXTINF:-1 group-title="其他",爱生活	
 rtp://239.93.0.206:8028
-#EXTINF:-1 group-title="其他",足球高清专区
+#EXTINF:-1 group-title="其他",足球
 rtp://239.93.0.197:9040
-#EXTINF:-1 group-title="其他",解密专区
+#EXTINF:-1 group-title="其他",解密
 rtp://239.93.0.199:9048
-#EXTINF:-1 group-title="其他",地理专区
+#EXTINF:-1 group-title="其他",地理
 rtp://239.93.0.200:9052
-#EXTINF:-1 group-title="其他",红色影院专区
+#EXTINF:-1 group-title="其他",红色影院
 rtp://239.93.0.202:9068
-#EXTINF:-1 group-title="其他",经典剧场专区
+#EXTINF:-1 group-title="其他",经典剧场
 rtp://239.93.0.203:9072
-#EXTINF:-1 group-title="其他",军事专区
+#EXTINF:-1 group-title="其他",军事
 rtp://239.93.0.204:9076
-#EXTINF:-1 group-title="其他",墨宝专区
+#EXTINF:-1 group-title="其他",墨宝
 rtp://239.93.0.215:9132
 
-#EXTINF:-1 group-title="其他",来钓鱼吧专区
+#EXTINF:-1 group-title="其他",来钓鱼吧
 rtp://239.93.42.8:5140
-#EXTINF:-1 group-title="其他",麻辣体育专区
+#EXTINF:-1 group-title="其他",麻辣体育
 rtp://239.93.42.2:5140
-#EXTINF:-1 group-title="其他",动画番剧专区
+#EXTINF:-1 group-title="其他",动画番剧
 rtp://239.93.1.177:5140
-#EXTINF:-1 group-title="其他",少儿天地专区
+#EXTINF:-1 group-title="其他",少儿天地
 rtp://239.93.42.34:5140
-#EXTINF:-1 group-title="其他",乐龄学堂专区
+#EXTINF:-1 group-title="其他",乐龄学堂
 rtp://239.93.1.179:5140
 #EXTINF:-1 group-title="其他",精彩影视
 rtp://239.93.42.92:5140
@@ -454,13 +454,13 @@ rtp://239.93.42.96:5140
 rtp://239.93.42.97:5140
 #EXTINF:-1 group-title="其他",劲爆体育
 rtp://239.93.42.98:5140
-#EXTINF:-1 group-title="其他",综艺咖秀专区
+#EXTINF:-1 group-title="其他",综艺咖秀
 rtp://239.93.1.175:5140
-#EXTINF:-1 group-title="其他",红色经典专区
+#EXTINF:-1 group-title="其他",红色经典
 rtp://239.93.1.176:5140
 #EXTINF:-1 group-title="其他",睛彩竞技
 rtp://239.93.1.187:5140
-#EXTINF:-1 group-title="其他",精彩推荐专区
+#EXTINF:-1 group-title="其他",精彩推荐
 rtp://239.93.1.5:5140
 #EXTINF:-1 group-title="其他",直播-红原日干乔
 rtp://239.93.0.178:5140
