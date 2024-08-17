@@ -343,7 +343,7 @@ rtp://239.93.0.91:2101
 
 #EXTINF:-1 group-title="BesTV",导视
 rtp://239.93.0.129:5140
-#EXTINF:-1 group-title="其他",BesTV-4K
+#EXTINF:-1 group-title="BesTV",BesTV-4K
 rtp://239.93.42.75:5140
 #EXTINF:-1 group-title="BesTV",名医话养生
 rtp://239.93.42.84:5140
@@ -421,7 +421,6 @@ rtp://239.93.0.43:5140
 rtp://239.93.1.191:5140
 #EXTINF:-1 group-title="其他",中录动漫4K
 rtp://239.93.1.188:5140
-
 #EXTINF:-1 group-title="其他",都市剧场
 rtp://239.93.42.30:5140
 #EXTINF:-1 group-title="其他",都市剧场
