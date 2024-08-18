@@ -422,8 +422,6 @@ rtp://239.93.42.21:5140
 rtp://239.93.42.22:5140
 #EXTINF:-1 tvg-logo="https://live.fanmingming.com/tv/IHOT爱动漫.png" group-title="IHOT",爱动漫
 rtp://239.93.42.23:5140
-#EXTINF:-1 tvg-logo="https://live.fanmingming.com/tv/IHOT爱宠宠物.png" group-title="IHOT",爱宠宠物
-rtp://239.93.42.32:5140
 
 
 #EXTINF:-1 tvg-logo="https://live.fanmingming.com/tv/爱上4K.png" group-title="其他",爱上4K
@@ -438,6 +436,8 @@ rtp://239.93.1.191:5140
 rtp://239.93.1.188:5140
 #EXTINF:-1 group-title="其他",星空精选
 rtp://239.93.1.171:5140
+#EXTINF:-1 group-title="其他",爱宠宠物
+rtp://239.93.42.32:5140
 #EXTINF:-1 group-title="其他",爱生活
 rtp://239.93.0.206:8028
 #EXTINF:-1 group-title="其他",足球
