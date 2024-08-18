@@ -350,7 +350,7 @@ rtp://239.93.1.231:5140
 rtp://239.93.0.21:1251
 #EXTINF:-1 group-title="地方",CDTV8
 rtp://239.93.0.22:1252
-#EXTINF:-1 group-title="地方",蓉城先锋
+#EXTINF:-1 tvg-logo="成都蓉城先锋.jpg" group-title="地方",蓉城先锋
 rtp://239.93.0.91:2101
 #EXTINF:-1 group-title="地方",i成都
 rtp://239.93.1.104:1234
