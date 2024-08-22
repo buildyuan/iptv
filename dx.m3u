@@ -1,482 +1,457 @@
 #EXTM3U x-tvg-url="https://live.fanmingming.com/e.xml"
-#EXTINF:-1 tvg-name="CCTV1" tvg-logo="CCTV1.png" group-title="央视",CCTV-1 综合
+#EXTINF:-1 tvg-name="CCTV1" tvg-logo="https://live.fanmingming.com/tv/CCTV1.png" group-title="央视",CCTV1
 rtp://239.93.0.58:5140
-#EXTINF:-1 tvg-name="CCTV2" tvg-logo="CCTV2.png" group-title="央视",CCTV-2 财经
+#EXTINF:-1 tvg-name="CCTV2" tvg-logo="https://live.fanmingming.com/tv/CCTV2.png" group-title="央视",CCTV2
 rtp://239.93.1.23:6000
-#EXTINF:-1 tvg-name="CCTV3" tvg-logo="CCTV3.png" group-title="央视",CCTV-3 综艺
+#EXTINF:-1 tvg-name="CCTV3" tvg-logo="https://live.fanmingming.com/tv/CCTV3.png" group-title="央视",CCTV3
 rtp://239.93.0.109:5140
-#EXTINF:-1 tvg-name="CCTV4" tvg-logo="CCTV4.png" group-title="央视",CCTV-4 中文国际
+#EXTINF:-1 tvg-name="CCTV4" tvg-logo="https://live.fanmingming.com/tv/CCTV4.png" group-title="央视",CCTV4
 rtp://239.93.1.105:5140
-#EXTINF:-1 tvg-name="CCTV5" tvg-logo="CCTV5.png" group-title="央视",CCTV-5 体育
+#EXTINF:-1 tvg-name="CCTV5" tvg-logo="https://live.fanmingming.com/tv/CCTV5.png" group-title="央视",CCTV5
 rtp://239.93.42.37:5140
-#EXTINF:-1 tvg-name="CCTV5+" tvg-logo="CCTV5+.png" group-title="央视",CCTV-5+ 体育赛事
+#EXTINF:-1 tvg-name="CCTV5+" tvg-logo="https://live.fanmingming.com/tv/CCTV5+.png" group-title="央视",CCTV5+
 rtp://239.93.1.36:8004
-#EXTINF:-1 tvg-name="CCTV6" tvg-logo="CCTV6.png" group-title="央视",CCTV-6 电影
+#EXTINF:-1 tvg-name="CCTV6" tvg-logo="https://live.fanmingming.com/tv/CCTV6.png" group-title="央视",CCTV6
 rtp://239.93.42.38:5140
-#EXTINF:-1 tvg-name="CCTV7" tvg-logo="CCTV7.png" group-title="央视",CCTV-7 国防军事
+#EXTINF:-1 tvg-name="CCTV7" tvg-logo="https://live.fanmingming.com/tv/CCTV7.png" group-title="央视",CCTV7
 rtp://239.93.1.67:5140
-#EXTINF:-1 tvg-name="CCTV8" tvg-logo="CCTV8.png" group-title="央视",CCTV-8 电视剧
+#EXTINF:-1 tvg-name="CCTV8" tvg-logo="https://live.fanmingming.com/tv/CCTV8.png" group-title="央视",CCTV8
 rtp://239.93.42.39:5140
-#EXTINF:-1 tvg-name="CCTV9" tvg-logo="CCTV9.png" group-title="央视",CCTV-9 纪录
+#EXTINF:-1 tvg-name="CCTV9" tvg-logo="https://live.fanmingming.com/tv/CCTV9.png" group-title="央视",CCTV9
 rtp://239.93.1.24:5140
-#EXTINF:-1 tvg-name="CCTV10" tvg-logo="CCTV10.png" group-title="央视",CCTV-10 科教
+#EXTINF:-1 tvg-name="CCTV10" tvg-logo="https://live.fanmingming.com/tv/CCTV10.png" group-title="央视",CCTV10
 rtp://239.93.1.28:5140
-#EXTINF:-1 tvg-name="CCTV11" tvg-logo="CCTV11.png" group-title="央视",CCTV-11 戏曲
+#EXTINF:-1 tvg-name="CCTV11" tvg-logo="https://live.fanmingming.com/tv/CCTV11.png" group-title="央视",CCTV11
 rtp://239.93.0.102:5140
-#EXTINF:-1 tvg-name="CCTV12" tvg-logo="CCTV12.png" group-title="央视",CCTV-12 社会与法
+#EXTINF:-1 tvg-name="CCTV12" tvg-logo="https://live.fanmingming.com/tv/CCTV12.png" group-title="央视",CCTV12
 rtp://239.93.1.30:8124
-#EXTINF:-1 tvg-name="CCTV13" tvg-logo="CCTV13.png" group-title="央视",CCTV-13 新闻
+#EXTINF:-1 tvg-name="CCTV13" tvg-logo="https://live.fanmingming.com/tv/CCTV13.png" group-title="央视",CCTV13
 rtp://239.93.0.66:5140
-#EXTINF:-1 tvg-name="CCTV14" tvg-logo="CCTV14.png" group-title="央视",CCTV-14 少儿
+#EXTINF:-1 tvg-name="CCTV14" tvg-logo="https://live.fanmingming.com/tv/CCTV14.png" group-title="央视",CCTV14
 rtp://239.93.1.29:6000
-#EXTINF:-1 tvg-name="CCTV15" tvg-logo="CCTV15.png" group-title="央视",CCTV-15 音乐
+#EXTINF:-1 tvg-name="CCTV15" tvg-logo="https://live.fanmingming.com/tv/CCTV15.png" group-title="央视",CCTV15
 rtp://239.93.0.103:5140
-#EXTINF:-1 tvg-name="CCTV16" tvg-logo="CCTV16.png" group-title="央视",CCTV-16 奥林匹克
+#EXTINF:-1 tvg-name="CCTV16" tvg-logo="https://live.fanmingming.com/tv/CCTV16.png" group-title="央视",CCTV16
 rtp://239.93.42.54:5140
-#EXTINF:-1 tvg-name="CCTV17" tvg-logo="CCTV17.png" group-title="央视",CCTV-17 农业农村
+#EXTINF:-1 tvg-name="CCTV17" tvg-logo="https://live.fanmingming.com/tv/CCTV17.png" group-title="央视",CCTV17
 rtp://239.93.0.92:5140
-#EXTINF:-1 tvg-name="CCTV4K" tvg-logo="CCTV4K.png" group-title="央视",CCTV-4K 超高清
+#EXTINF:-1 tvg-name="CCTV16-4k" tvg-logo="https://live.fanmingming.com/tv/CCTV16.png" group-title="央视",CCTV16-4k
+rtp://239.93.42.54:5140
+#EXTINF:-1 tvg-name="CCTV4K" tvg-logo="https://live.fanmingming.com/tv/CCTV4K.png" group-title="央视",CCTV4K
 rtp://239.93.42.41:5140
-#EXTINF:-1 tvg-name="CCTV4K" tvg-logo="CCTV4K.png" group-title="央视",CCTV-4K 超高清
+#EXTINF:-1 tvg-name="CCTV4K" tvg-logo="https://live.fanmingming.com/tv/CCTV4K.png" group-title="央视",CCTV4K
 rtp://239.93.42.42:5140
-#EXTINF:-1 tvg-name="CHC动作电影" tvg-logo="CHC动作电影.png" group-title="央视",CHC动作电影
+#EXTINF:-1 tvg-name="CHC动作电影" tvg-logo="https://live.fanmingming.com/tv/CHC动作电影.png" group-title="央视",CHC动作电影
 rtp://239.93.42.7:5140
-#EXTINF:-1 tvg-name="CHC家庭影院" tvg-logo="CHC家庭影院.png" group-title="央视",CHC家庭影院
+#EXTINF:-1 tvg-name="CHC家庭影院" tvg-logo="https://live.fanmingming.com/tv/CHC家庭影院.png" group-title="央视",CHC家庭影院
 rtp://239.93.42.6:5140
-#EXTINF:-1 tvg-name="CHC高清电影" tvg-logo="CHC高清电影.png" group-title="央视",CHC高清电影
+#EXTINF:-1 tvg-name="CHC高清电影" tvg-logo="https://live.fanmingming.com/tv/CHC高清电影.png" group-title="央视",CHC高清电影
 rtp://239.93.42.5:5140
-
-
-#EXTINF:-1 tvg-name="凤凰中文" tvg-logo="凤凰卫视中文台.png" group-title="卫视",凤凰中文
+#EXTINF:-1 tvg-name="凤凰中文" tvg-logo="https://live.fanmingming.com/tv/凤凰中文.png" group-title="卫视",凤凰中文
 rtp://239.93.0.162:2192
-#EXTINF:-1 tvg-name="凤凰中文" tvg-logo="凤凰卫视中文台.png" group-title="卫视",凤凰中文
+#EXTINF:-1 tvg-name="凤凰中文" tvg-logo="https://live.fanmingming.com/tv/凤凰中文.png" group-title="卫视",凤凰中文
 rtp://239.93.1.9:2192
-#EXTINF:-1 tvg-name="凤凰资讯" tvg-logo="凤凰卫视资讯台.png" group-title="卫视",凤凰资讯
+#EXTINF:-1 tvg-name="凤凰资讯" tvg-logo="https://live.fanmingming.com/tv/凤凰资讯.png" group-title="卫视",凤凰资讯
 rtp://239.93.0.118:2191
-#EXTINF:-1 tvg-name="凤凰资讯" tvg-logo="凤凰卫视资讯台.png" group-title="卫视",凤凰资讯
+#EXTINF:-1 tvg-name="凤凰资讯" tvg-logo="https://live.fanmingming.com/tv/凤凰资讯.png" group-title="卫视",凤凰资讯
 rtp://239.93.1.4:2191
-#EXTINF:-1 tvg-name="星空卫视" tvg-logo="星空卫视.png" group-title="卫视",星空卫视
+#EXTINF:-1 tvg-name="星空卫视" tvg-logo="https://live.fanmingming.com/tv/星空卫视.png" group-title="卫视",星空卫视
 rtp://239.93.0.156:2193
-#EXTINF:-1 tvg-name="星空卫视" tvg-logo="星空卫视.png" group-title="卫视",星空卫视
+#EXTINF:-1 tvg-name="星空卫视" tvg-logo="https://live.fanmingming.com/tv/星空卫视.png" group-title="卫视",星空卫视
 rtp://239.93.1.10:2193
-#EXTINF:-1 tvg-name="ChannelV" tvg-logo="channelv.png" group-title="卫视",ChannelV
+#EXTINF:-1 tvg-name="ChannelV" tvg-logo="https://live.fanmingming.com/tv/ChannelV.png" group-title="卫视",ChannelV
 rtp://239.93.0.157:2194
-#EXTINF:-1 tvg-name="ChannelV" tvg-logo="channelv.png" group-title="卫视",ChannelV
+#EXTINF:-1 tvg-name="ChannelV" tvg-logo="https://live.fanmingming.com/tv/ChannelV.png" group-title="卫视",ChannelV
 rtp://239.93.1.7:2194
-
-#EXTINF:-1 tvg-name="北京卫视" tvg-logo="北京卫视.png" group-title="卫视",北京卫视
+#EXTINF:-1 tvg-name="北京卫视" tvg-logo="https://live.fanmingming.com/tv/北京卫视.png" group-title="卫视",北京卫视
 rtp://239.93.0.180:5140
-#EXTINF:-1 tvg-name="湖南卫视" tvg-logo="湖南卫视.png" group-title="卫视",湖南卫视
+#EXTINF:-1 tvg-name="湖南卫视" tvg-logo="https://live.fanmingming.com/tv/湖南卫视.png" group-title="卫视",湖南卫视
 rtp://239.93.0.88:5140
-#EXTINF:-1 tvg-name="东方卫视" tvg-logo="东方卫视.png" group-title="卫视",东方卫视
+#EXTINF:-1 tvg-name="东方卫视" tvg-logo="https://live.fanmingming.com/tv/东方卫视.png" group-title="卫视",东方卫视
 rtp://239.93.0.123:5140
-#EXTINF:-1 tvg-name="四川卫视" tvg-logo="四川卫视.png" group-title="卫视",四川卫视
-rtp://239.93.0.20:1235
-#EXTINF:-1 tvg-name="天津卫视" tvg-logo="天津卫视.png" group-title="卫视",天津卫视
+#EXTINF:-1 tvg-name="天津卫视" tvg-logo="https://live.fanmingming.com/tv/天津卫视.png" group-title="卫视",天津卫视
 rtp://239.93.0.167:5140
-#EXTINF:-1 tvg-name="安徽卫视" tvg-logo="安徽卫视.png" group-title="卫视",安徽卫视
+#EXTINF:-1 tvg-name="安徽卫视" tvg-logo="https://live.fanmingming.com/tv/安徽卫视.png" group-title="卫视",安徽卫视
 rtp://239.93.1.106:5140
-#EXTINF:-1 tvg-name="山东卫视" tvg-logo="山东卫视.png" group-title="卫视",山东卫视
+#EXTINF:-1 tvg-name="山东卫视" tvg-logo="https://live.fanmingming.com/tv/山东卫视.png" group-title="卫视",山东卫视
 rtp://239.93.0.168:5140
-#EXTINF:-1 tvg-name="广东卫视" tvg-logo="广东卫视.png" group-title="卫视",广东卫视
+#EXTINF:-1 tvg-name="广东卫视" tvg-logo="https://live.fanmingming.com/tv/广东卫视.png" group-title="卫视",广东卫视
 rtp://239.93.0.181:5140
-#EXTINF:-1 tvg-name="广西卫视" tvg-logo="广西卫视.png" group-title="卫视",广西卫视
+#EXTINF:-1 tvg-name="广西卫视" tvg-logo="https://live.fanmingming.com/tv/广西卫视.png" group-title="卫视",广西卫视
 rtp://239.93.42.46:5140
-#EXTINF:-1 tvg-name="江苏卫视" tvg-logo="江苏卫视.png" group-title="卫视",江苏卫视
+#EXTINF:-1 tvg-name="江苏卫视" tvg-logo="https://live.fanmingming.com/tv/江苏卫视.png" group-title="卫视",江苏卫视
 rtp://239.93.0.89:5140
-#EXTINF:-1 tvg-name="江西卫视" tvg-logo="江西卫视.png" group-title="卫视",江西卫视
+#EXTINF:-1 tvg-name="江西卫视" tvg-logo="https://live.fanmingming.com/tv/江西卫视.png" group-title="卫视",江西卫视
 rtp://239.93.0.134:5140
-#EXTINF:-1 tvg-name="河北卫视" tvg-logo="河北卫视.png" group-title="卫视",河北卫视
+#EXTINF:-1 tvg-name="河北卫视" tvg-logo="https://live.fanmingming.com/tv/河北卫视.png" group-title="卫视",河北卫视
 rtp://239.93.0.132:5140
-#EXTINF:-1 tvg-name="河南卫视" tvg-logo="河南卫视.png" group-title="卫视",河南卫视
+#EXTINF:-1 tvg-name="河南卫视" tvg-logo="https://live.fanmingming.com/tv/河南卫视.png" group-title="卫视",河南卫视
 rtp://239.93.42.45:5140
-#EXTINF:-1 tvg-name="浙江卫视" tvg-logo="浙江卫视.png" group-title="卫视",浙江卫视
+#EXTINF:-1 tvg-name="浙江卫视" tvg-logo="https://live.fanmingming.com/tv/浙江卫视.png" group-title="卫视",浙江卫视
 rtp://239.93.0.124:5140
-#EXTINF:-1 tvg-name="海南卫视" tvg-logo="海南卫视.png" group-title="卫视",海南卫视
+#EXTINF:-1 tvg-name="海南卫视" tvg-logo="https://live.fanmingming.com/tv/海南卫视.png" group-title="卫视",海南卫视
 rtp://239.93.0.90:5140
-#EXTINF:-1 tvg-name="深圳卫视" tvg-logo="深圳卫视.png" group-title="卫视",深圳卫视
+#EXTINF:-1 tvg-name="深圳卫视" tvg-logo="https://live.fanmingming.com/tv/深圳卫视.png" group-title="卫视",深圳卫视
 rtp://239.93.0.182:5140
-#EXTINF:-1 tvg-name="湖北卫视" tvg-logo="湖北卫视.png" group-title="卫视",湖北卫视
+#EXTINF:-1 tvg-name="湖北卫视" tvg-logo="https://live.fanmingming.com/tv/湖北卫视.png" group-title="卫视",湖北卫视
 rtp://239.93.0.250:5140
-#EXTINF:-1 tvg-name="山西卫视" tvg-logo="山西卫视.png" group-title="卫视",山西卫视
+#EXTINF:-1 tvg-name="山西卫视" tvg-logo="https://live.fanmingming.com/tv/山西卫视.png" group-title="卫视",山西卫视
 rtp://239.93.0.127:5140
-#EXTINF:-1 tvg-name="东南卫视" tvg-logo="东南卫视.png" group-title="卫视",东南卫视
+#EXTINF:-1 tvg-name="东南卫视" tvg-logo="https://live.fanmingming.com/tv/东南卫视.png" group-title="卫视",东南卫视
 rtp://239.93.0.42:5140
-#EXTINF:-1 tvg-name="贵州卫视" tvg-logo="贵州卫视.png" group-title="卫视",贵州卫视
+#EXTINF:-1 tvg-name="贵州卫视" tvg-logo="https://live.fanmingming.com/tv/贵州卫视.png" group-title="卫视",贵州卫视
 rtp://239.93.0.131:5140
-#EXTINF:-1 tvg-name="辽宁卫视" tvg-logo="辽宁卫视.png" group-title="卫视",辽宁卫视
+#EXTINF:-1 tvg-name="辽宁卫视" tvg-logo="https://live.fanmingming.com/tv/辽宁卫视.png" group-title="卫视",辽宁卫视
 rtp://239.93.1.108:5140
-#EXTINF:-1 tvg-name="重庆卫视" tvg-logo="重庆卫视.png" group-title="卫视",重庆卫视
+#EXTINF:-1 tvg-name="重庆卫视" tvg-logo="https://live.fanmingming.com/tv/重庆卫视.png" group-title="卫视",重庆卫视
 rtp://239.93.1.107:5140
-#EXTINF:-1 tvg-name="黑龙江卫视" tvg-logo="黑龙江卫视.png" group-title="卫视",黑龙江卫视
+#EXTINF:-1 tvg-name="黑龙江卫视" tvg-logo="https://live.fanmingming.com/tv/黑龙江卫视.png" group-title="卫视",黑龙江卫视
 rtp://239.93.0.183:5140
-#EXTINF:-1 tvg-name="内蒙古卫视" tvg-logo="内蒙古卫视.png" group-title="卫视",内蒙古卫视
+#EXTINF:-1 tvg-name="内蒙古卫视" tvg-logo="https://live.fanmingming.com/tv/内蒙古卫视.png" group-title="卫视",内蒙古卫视
 rtp://239.93.0.87:5140
-#EXTINF:-1 tvg-name="宁夏卫视" tvg-logo="宁夏卫视.png" group-title="卫视",宁夏卫视
+#EXTINF:-1 tvg-name="宁夏卫视" tvg-logo="https://live.fanmingming.com/tv/宁夏卫视.png" group-title="卫视",宁夏卫视
 rtp://239.93.0.247:5140
-#EXTINF:-1 tvg-name="宁夏卫视" tvg-logo="宁夏卫视.png" group-title="卫视",宁夏卫视
+#EXTINF:-1 tvg-name="宁夏卫视" tvg-logo="https://live.fanmingming.com/tv/宁夏卫视.png" group-title="卫视",宁夏卫视
 rtp://239.93.0.74:5140
-#EXTINF:-1 tvg-name="陕西卫视" tvg-logo="陕西卫视.png" group-title="卫视",陕西卫视
+#EXTINF:-1 tvg-name="陕西卫视" tvg-logo="https://live.fanmingming.com/tv/陕西卫视.png" group-title="卫视",陕西卫视
 rtp://239.93.0.143:5140
-#EXTINF:-1 tvg-name="甘肃卫视" tvg-logo="甘肃卫视.png" group-title="卫视",甘肃卫视
+#EXTINF:-1 tvg-name="甘肃卫视" tvg-logo="https://live.fanmingming.com/tv/甘肃卫视.png" group-title="卫视",甘肃卫视
 rtp://239.93.0.81:5140
-#EXTINF:-1 tvg-name="吉林卫视" tvg-logo="吉林卫视.png" group-title="卫视",吉林卫视
+#EXTINF:-1 tvg-name="吉林卫视" tvg-logo="https://live.fanmingming.com/tv/吉林卫视.png" group-title="卫视",吉林卫视
 rtp://239.93.0.248:5140
-#EXTINF:-1 tvg-name="云南卫视" tvg-logo="云南卫视.png" group-title="卫视",云南卫视
+#EXTINF:-1 tvg-name="云南卫视" tvg-logo="https://live.fanmingming.com/tv/云南卫视.png" group-title="卫视",云南卫视
 rtp://239.93.1.174:5140
-#EXTINF:-1 tvg-name="三沙卫视" tvg-logo="三沙卫视.png" group-title="卫视",三沙卫视
+#EXTINF:-1 tvg-name="三沙卫视" tvg-logo="https://live.fanmingming.com/tv/三沙卫视.png" group-title="卫视",三沙卫视
 rtp://239.93.42.58:5140
-#EXTINF:-1 tvg-name="青海卫视" tvg-logo="青海卫视.png" group-title="卫视",青海卫视
+#EXTINF:-1 tvg-name="青海卫视" tvg-logo="https://live.fanmingming.com/tv/青海卫视.png" group-title="卫视",青海卫视
 rtp://239.93.0.192:5140
-#EXTINF:-1 tvg-name="青海卫视" tvg-logo="青海卫视.png" group-title="卫视",青海卫视
+#EXTINF:-1 tvg-name="青海卫视" tvg-logo="https://live.fanmingming.com/tv/青海卫视.png" group-title="卫视",青海卫视
 rtp://239.93.0.85:5140
-#EXTINF:-1 tvg-name="新疆卫视" tvg-logo="新疆卫视.png" group-title="卫视",新疆卫视
+#EXTINF:-1 tvg-name="新疆卫视" tvg-logo="https://live.fanmingming.com/tv/新疆卫视.png" group-title="卫视",新疆卫视
 rtp://239.93.0.194:5140
-#EXTINF:-1 tvg-name="新疆卫视" tvg-logo="新疆卫视.png" group-title="卫视",新疆卫视
+#EXTINF:-1 tvg-name="新疆卫视" tvg-logo="https://live.fanmingming.com/tv/新疆卫视.png" group-title="卫视",新疆卫视
 rtp://239.93.0.82:5140
-#EXTINF:-1 tvg-name="西藏卫视" tvg-logo="西藏卫视.png" group-title="卫视",西藏卫视
+#EXTINF:-1 tvg-name="西藏卫视" tvg-logo="https://live.fanmingming.com/tv/西藏卫视.png" group-title="卫视",西藏卫视
 rtp://239.93.0.175:5140
-#EXTINF:-1 tvg-name="西藏卫视" tvg-logo="西藏卫视.png" group-title="卫视",西藏卫视
+#EXTINF:-1 tvg-name="西藏卫视" tvg-logo="https://live.fanmingming.com/tv/西藏卫视.png" group-title="卫视",西藏卫视
 rtp://239.93.0.83:5140
-#EXTINF:-1 tvg-name="兵团卫视" tvg-logo="兵团卫视.png" group-title="卫视",兵团卫视
+#EXTINF:-1 tvg-name="兵团卫视" tvg-logo="https://live.fanmingming.com/tv/兵团卫视.png" group-title="卫视",兵团卫视
 rtp://239.93.42.43:5140
-#EXTINF:-1 tvg-name="延边卫视" tvg-logo="延边卫视.png" group-title="卫视",延边卫视
+#EXTINF:-1 tvg-name="延边卫视" tvg-logo="https://live.fanmingming.com/tv/延边卫视.png" group-title="卫视",延边卫视
 rtp://239.93.0.249:5140
-#EXTINF:-1 tvg-name="大湾区卫视" tvg-logo="大湾区卫视.png" group-title="卫视",大湾区卫视
-http://[2409:8087:5e00:24::1e]:6060/000000001000/1000000002000011619/index.m3u8
-#EXTINF:-1 tvg-name="安多卫视" tvg-logo="安多卫视.png" group-title="卫视",安多卫视
+#EXTINF:-1 tvg-name="安多卫视" tvg-logo="https://live.fanmingming.com/tv/安多卫视.png" group-title="卫视",安多卫视
 rtp://239.93.0.234:5140
-#EXTINF:-1 tvg-name="农林卫视" tvg-logo="农林卫视.png" group-title="卫视",农林卫视
+#EXTINF:-1 tvg-name="农林卫视" tvg-logo="https://live.fanmingming.com/tv/农林卫视.png" group-title="卫视",农林卫视
 rtp://239.93.0.100:5140
-#EXTINF:-1 tvg-name="厦门卫视" tvg-logo="厦门卫视.png" group-title="卫视",厦门卫视
+#EXTINF:-1 tvg-name="厦门卫视" tvg-logo="https://live.fanmingming.com/tv/厦门卫视.png" group-title="卫视",厦门卫视
 rtp://239.93.42.57:5140
-#EXTINF:-1 tvg-name="康巴卫视" tvg-logo="康巴卫视.png" group-title="卫视",康巴卫视
+#EXTINF:-1 tvg-name="康巴卫视" tvg-logo="https://live.fanmingming.com/tv/康巴卫视.png" group-title="卫视",康巴卫视
 rtp://239.93.0.41:5140
-#EXTINF:-1 tvg-name="中国教育1台" tvg-logo="CETV1.png" group-title="卫视",CETV-1
+#EXTINF:-1 tvg-name="CETV1" tvg-logo="https://live.fanmingming.com/tv/CETV1.png" group-title="卫视",CETV1
 rtp://239.93.1.111:5140
-#EXTINF:-1 tvg-name="中国教育2台" tvg-logo="CETV2.png" group-title="卫视",CETV-2
+#EXTINF:-1 tvg-name="CETV2" tvg-logo="https://live.fanmingming.com/tv/CETV2.png" group-title="卫视",CETV2
 rtp://239.93.0.113:5140
-#EXTINF:-1 tvg-name="早期教育" tvg-logo="早期教育.png" group-title="卫视",早期教育
+#EXTINF:-1 tvg-name="早期教育" tvg-logo="https://live.fanmingming.com/tv/早期教育.png" group-title="卫视",早期教育
 rtp://239.93.0.117:5140
-#EXTINF:-1 tvg-name="中国教育4台" tvg-logo="CETV4.png" group-title="卫视",CETV-4
+#EXTINF:-1 tvg-name="CETV4" tvg-logo="https://live.fanmingming.com/tv/CETV4.png" group-title="卫视",CETV4
 rtp://239.93.0.133:5140
-#EXTINF:-1 tvg-name="山东教育卫视" tvg-logo="山东教育.png" group-title="卫视",山东教育
+#EXTINF:-1 tvg-name="山东教育" tvg-logo="https://live.fanmingming.com/tv/山东教育.png" group-title="卫视",山东教育
 rtp://239.93.1.196:5140
-
-#EXTINF:-1 tvg-name="求索记录" tvg-logo="求索记录.png" group-title="数字",求索记录
+#EXTINF:-1 tvg-name="求索记录" tvg-logo="https://live.fanmingming.com/tv/求索记录.png" group-title="数字",求索记录
 rtp://239.93.42.24:5140
-#EXTINF:-1 tvg-name="先锋乒羽" tvg-logo="先锋乒羽.png" group-title="数字",先锋乒羽
+#EXTINF:-1 tvg-name="先锋乒羽" tvg-logo="https://live.fanmingming.com/tv/先锋乒羽.png" group-title="数字",先锋乒羽
 rtp://239.93.42.56:5140
-#EXTINF:-1 tvg-name="优漫卡通" tvg-logo="优漫卡通.png" group-title="数字",优漫卡通
+#EXTINF:-1 tvg-name="优漫卡通" tvg-logo="https://live.fanmingming.com/tv/优漫卡通.png" group-title="数字",优漫卡通
 rtp://239.93.0.251:5140
-#EXTINF:-1 tvg-name="四海钓鱼" tvg-logo="四海钓鱼.png" group-title="数字",四海钓鱼
+#EXTINF:-1 tvg-name="四海钓鱼" tvg-logo="https://live.fanmingming.com/tv/四海钓鱼.png" group-title="数字",四海钓鱼
 rtp://239.93.0.55:5140
-#EXTINF:-1 tvg-name="环球旅游" tvg-logo="环球旅游.png" group-title="数字",环球旅游
+#EXTINF:-1 tvg-name="环球旅游" tvg-logo="https://live.fanmingming.com/tv/环球旅游.png" group-title="数字",环球旅游
 rtp://239.93.42.31:5140
-#EXTINF:-1 tvg-name="百姓健康" tvg-logo="百姓健康.png" group-title="数字",百姓健康
+#EXTINF:-1 tvg-name="百姓健康" tvg-logo="https://live.fanmingming.com/tv/百姓健康.png" group-title="数字",百姓健康
 rtp://239.93.42.35:5140
-#EXTINF:-1 tvg-name="梨园" tvg-logo="河南梨园.png" group-title="数字",梨园频道
+#EXTINF:-1 tvg-name="梨园" tvg-logo="https://live.fanmingming.com/tv/梨园.png" group-title="数字",梨园
 rtp://239.93.1.195:5140
-#EXTINF:-1 tvg-name="书画" tvg-logo="书画.png" group-title="数字",书画
+#EXTINF:-1 tvg-name="书画" tvg-logo="https://live.fanmingming.com/tv/书画.png" group-title="数字",书画
 rtp://239.93.42.67:5140
-#EXTINF:-1 tvg-name="天元围棋" tvg-logo="天元围棋.png" group-title="数字",天元围棋
+#EXTINF:-1 tvg-name="天元围棋" tvg-logo="https://live.fanmingming.com/tv/天元围棋.png" group-title="数字",天元围棋
 rtp://239.93.42.55:5140
-#EXTINF:-1 tvg-name="金色学堂" tvg-logo="金色学堂.png" group-title="数字",金色学堂
+#EXTINF:-1 tvg-name="金色学堂" tvg-logo="https://live.fanmingming.com/tv/金色学堂.png" group-title="数字",金色学堂
 rtp://239.93.42.95:5140
-#EXTINF:-1 tvg-name="上海纪实人文" tvg-logo="纪实人文.png" group-title="数字",纪实人文
+#EXTINF:-1 tvg-name="纪实人文" tvg-logo="https://live.fanmingming.com/tv/纪实人文.png" group-title="数字",纪实人文
 rtp://239.93.1.137:5140
-#EXTINF:-1 tvg-name="生活时尚" tvg-logo="生活时尚.png" group-title="数字",生活时尚
+#EXTINF:-1 tvg-name="生活时尚" tvg-logo="https://live.fanmingming.com/tv/生活时尚.png" group-title="数字",生活时尚
 rtp://239.93.42.29:5140
-#EXTINF:-1 tvg-name="全纪实" tvg-logo="乐游.png" group-title="数字",乐游频道
+#EXTINF:-1 tvg-name="全纪实" tvg-logo="https://live.fanmingming.com/tv/全纪实.png" group-title="数字",全纪实
 rtp://239.93.42.94:5140
-#EXTINF:-1 tvg-name="都市剧场" tvg-logo="都市剧场.png" group-title="数字",都市剧场
+#EXTINF:-1 tvg-name="都市剧场" tvg-logo="https://live.fanmingming.com/tv/都市剧场.png" group-title="数字",都市剧场
 rtp://239.93.42.30:5140
-#EXTINF:-1 tvg-name="都市剧场" tvg-logo="都市剧场.png" group-title="数字",都市剧场
+#EXTINF:-1 tvg-name="都市剧场" tvg-logo="https://live.fanmingming.com/tv/都市剧场.png" group-title="数字",都市剧场
 rtp://239.93.42.30:5140
-#EXTINF:-1 tvg-name="欢笑剧场" tvg-logo="欢笑剧场.png" group-title="数字",欢笑剧场
-rtp://239.93.0.145:5140
-#EXTINF:-1 tvg-name="纪实科教" tvg-logo="北京纪实科教.png" group-title="数字",纪实科教
+#EXTINF:-1 tvg-name="纪实科教" tvg-logo="https://live.fanmingming.com/tv/纪实科教.png" group-title="数字",纪实科教
 rtp://239.93.0.141:5140
-#EXTINF:-1 tvg-name="卡酷动画" tvg-logo="卡酷少儿.png" group-title="数字",卡酷少儿
+#EXTINF:-1 tvg-name="卡酷少儿" tvg-logo="https://live.fanmingming.com/tv/卡酷少儿.png" group-title="数字",卡酷少儿
 rtp://239.93.0.208:5140
-#EXTINF:-1 tvg-name="卡酷动画" tvg-logo="卡酷少儿.png" group-title="数字",卡酷少儿
+#EXTINF:-1 tvg-name="卡酷少儿" tvg-logo="https://live.fanmingming.com/tv/卡酷少儿.png" group-title="数字",卡酷少儿
 rtp://239.93.42.1:5140
-#EXTINF:-1 tvg-name="金鹰纪实" tvg-logo="金鹰纪实.png" group-title="数字",金鹰纪实
+#EXTINF:-1 tvg-name="金鹰纪实" tvg-logo="https://live.fanmingming.com/tv/金鹰纪实.png" group-title="数字",金鹰纪实
 rtp://239.93.0.130:5140
-#EXTINF:-1 tvg-name="金鹰卡通" tvg-logo="金鹰卡通.png" group-title="数字",金鹰卡通
+#EXTINF:-1 tvg-name="金鹰卡通" tvg-logo="https://live.fanmingming.com/tv/金鹰卡通.png" group-title="数字",金鹰卡通
 rtp://239.93.0.108:5140
-#EXTINF:-1 tvg-name="金鹰卡通" tvg-logo="金鹰卡通.png" group-title="数字",金鹰卡通
+#EXTINF:-1 tvg-name="金鹰卡通" tvg-logo="https://live.fanmingming.com/tv/金鹰卡通.png" group-title="数字",金鹰卡通
 rtp://239.93.0.5:5140
-#EXTINF:-1 tvg-name="茶" tvg-logo="茶.png" group-title="数字",茶友频道
+#EXTINF:-1 tvg-name="茶频道" tvg-logo="https://live.fanmingming.com/tv/茶.png" group-title="数字",茶频道
 rtp://239.93.0.114:5140
-#EXTINF:-1 tvg-name="快乐垂钓" tvg-logo="快乐垂钓.png" group-title="数字",快乐垂钓
+#EXTINF:-1 tvg-name="快乐垂钓" tvg-logo="https://live.fanmingming.com/tv/快乐垂钓.png" group-title="数字",快乐垂钓
 rtp://239.93.1.151:5140
-#EXTINF:-1 tvg-name="嘉佳卡通" tvg-logo="嘉佳卡通.png" group-title="数字",嘉佳卡通
+#EXTINF:-1 tvg-name="嘉佳卡通" tvg-logo="https://live.fanmingming.com/tv/嘉佳卡通.png" group-title="数字",嘉佳卡通
 rtp://239.93.0.246:5140
-#EXTINF:-1 tvg-name="动漫秀场" tvg-logo="动漫秀场.png" group-title="数字",动漫秀场
+#EXTINF:-1 tvg-name="动漫秀场" tvg-logo="https://live.fanmingming.com/tv/动漫秀场.png" group-title="数字",动漫秀场
 rtp://239.93.42.93:5140
-#EXTINF:-1 tvg-name="哈哈炫动" tvg-logo="哈哈炫动.png" group-title="数字",哈哈炫动
+#EXTINF:-1 tvg-name="哈哈炫动" tvg-logo="https://live.fanmingming.com/tv/哈哈炫动.png" group-title="数字",哈哈炫动
 rtp://239.93.0.173:5140
-#EXTINF:-1 tvg-name="游戏风云" tvg-logo="游戏风云.png" group-title="数字",游戏风云
+#EXTINF:-1 tvg-name="游戏风云" tvg-logo="https://live.fanmingming.com/tv/游戏风云.png" group-title="数字",游戏风云
 rtp://239.93.0.136:5140
-#EXTINF:-1 tvg-name="哒啵电竞" tvg-logo="哒啵电竞.png" group-title="数字",哒啵电竞
-
-#EXTINF:-1 tvg-name="哒啵赛事" tvg-logo="哒啵赛事.png" group-title="数字",哒啵赛事
-
-#EXTINF:-1 tvg-name="家庭理财" tvg-logo="家庭理财.png" group-title="数字",家庭理财
-
-#EXTINF:-1 tvg-name="财富天下" tvg-logo="财富天下.png" group-title="数字",财富天下
+#EXTINF:-1 tvg-name="财富天下" tvg-logo="https://live.fanmingming.com/tv/财富天下.png" group-title="数字",财富天下
 rtp://239.93.0.116:9136
-#EXTINF:-1 tvg-name="弈坛春秋" tvg-logo="弈坛春秋.png" group-title="数字",弈坛春秋
-
-#EXTINF:-1 tvg-name="老故事" tvg-logo="老故事.png" group-title="数字",老故事
-
-#EXTINF:-1 tvg-name="置业" tvg-logo="置业频道.png" group-title="数字",置业频道
-
-#EXTINF:-1 tvg-name="中国交通" tvg-logo="zgjt.png"  group-title="数字",中国交通
+#EXTINF:-1 tvg-name="中国交通" tvg-logo="https://live.fanmingming.com/tv/中国交通.png" group-title="数字",中国交通
 rtp://239.93.0.142:5140
-#EXTINF:-1 tvg-name="中国天气" tvg-logo="中国天气.png" group-title="数字",中国天气
+#EXTINF:-1 tvg-name="中国天气" tvg-logo="https://live.fanmingming.com/tv/中国天气.png" group-title="数字",中国天气
 rtp://239.93.42.66:5140
-#EXTINF:-1 tvg-name="兵器科技" tvg-logo="兵器科技.png" group-title="数字",兵器科技
+#EXTINF:-1 tvg-name="兵器科技" tvg-logo="https://live.fanmingming.com/tv/兵器科技.png" group-title="数字",兵器科技
 rtp://239.93.1.235:5140
-#EXTINF:-1 tvg-name="怀旧剧场" tvg-logo="怀旧剧场.png" group-title="数字",怀旧剧场
+#EXTINF:-1 tvg-name="怀旧剧场" tvg-logo="https://live.fanmingming.com/tv/怀旧剧场.png" group-title="数字",怀旧剧场
 rtp://239.93.1.198:5140
-#EXTINF:-1 tvg-name="世界地理" tvg-logo="世界地理.png" group-title="数字",世界地理
+#EXTINF:-1 tvg-name="世界地理" tvg-logo="https://live.fanmingming.com/tv/世界地理.png" group-title="数字",世界地理
 rtp://239.93.1.157:5140
-#EXTINF:-1 tvg-name="文化精品" tvg-logo="文化精品.png" group-title="数字",文化精品
+#EXTINF:-1 tvg-name="文化精品" tvg-logo="https://live.fanmingming.com/tv/文化精品.png" group-title="数字",文化精品
 rtp://239.93.42.47:5140
-#EXTINF:-1 tvg-name="央视台球" tvg-logo="央视台球.png" group-title="数字",央视台球
+#EXTINF:-1 tvg-name="央视台球" tvg-logo="https://live.fanmingming.com/tv/央视台球.png" group-title="数字",央视台球
 rtp://239.93.0.218:5140
-#EXTINF:-1 tvg-name="高尔夫网球" tvg-logo="央视高网.png" group-title="数字",央视高网
+#EXTINF:-1 tvg-name="高尔夫网球" tvg-logo="https://live.fanmingming.com/tv/高尔夫网球.png" group-title="数字",高尔夫网球
 rtp://239.93.1.54:5140
-#EXTINF:-1 tvg-name="风云剧场" tvg-logo="风云剧场.png" group-title="数字",风云剧场
+#EXTINF:-1 tvg-name="风云剧场" tvg-logo="https://live.fanmingming.com/tv/风云剧场.png" group-title="数字",风云剧场
 rtp://239.93.1.156:5140
-#EXTINF:-1 tvg-name="风云音乐" tvg-logo="风云音乐.png" group-title="数字",风云音乐
+#EXTINF:-1 tvg-name="风云音乐" tvg-logo="https://live.fanmingming.com/tv/风云音乐.png" group-title="数字",风云音乐
 rtp://239.93.0.224:5140
-#EXTINF:-1 tvg-name="第一剧场" tvg-logo="第一剧场.png" group-title="数字",第一剧场
+#EXTINF:-1 tvg-name="第一剧场" tvg-logo="https://live.fanmingming.com/tv/第一剧场.png" group-title="数字",第一剧场
 rtp://239.93.1.197:5140
-#EXTINF:-1 tvg-name="女性时尚" tvg-logo="女性时尚.png" group-title="数字",女性时尚
+#EXTINF:-1 tvg-name="女性时尚" tvg-logo="https://live.fanmingming.com/tv/女性时尚.png" group-title="数字",女性时尚
 rtp://239.93.42.62:5140
-#EXTINF:-1 tvg-name="风云足球" tvg-logo="风云足球.png" group-title="数字",风云足球
+#EXTINF:-1 tvg-name="风云足球" tvg-logo="https://live.fanmingming.com/tv/风云足球.png" group-title="数字",风云足球
 rtp://239.93.0.235:5140
-#EXTINF:-1 tvg-name="电视指南" tvg-logo="电视指南.png" group-title="数字",电视指南
-rtp://239.93.0.195:8012
-#EXTINF:-1 tvg-name="东方财经" tvg-logo="东方财经.png" group-title="数字",东方财经
+#EXTINF:-1 tvg-name="东方财经" tvg-logo="https://live.fanmingming.com/tv/东方财经.png" group-title="数字",东方财经
 rtp://239.93.1.165:5140
-#EXTINF:-1 tvg-name="法治天地" tvg-logo="法治天地.png" group-title="数字",法治天地
+#EXTINF:-1 tvg-name="法治天地" tvg-logo="https://live.fanmingming.com/tv/法治天地.png" group-title="数字",法治天地
 rtp://239.93.42.96:5140
-#EXTINF:-1 tvg-name="魅力足球" tvg-logo="meilizuqiu.png" group-title="数字",魅力足球
+#EXTINF:-1 tvg-name="魅力足球" tvg-logo="https://live.fanmingming.com/tv/魅力足球.png" group-title="数字",魅力足球
 rtp://239.93.42.97:5140
-#EXTINF:-1 tvg-name="汽摩" tvg-logo="汽摩.png" group-title="数字",重庆汽摩
-rtp://239.93.0.62:5140
-
-
-#EXTINF:-1 tvg-name="峨眉电影" tvg-logo="四川峨眉电影.png" group-title="四川",峨眉电影
-rtp://239.93.0.252:5140
-#EXTINF:-1 tvg-name="四川文化旅游" tvg-logo="四川文化旅游.png" group-title="四川",四川文化旅游
-rtp://239.93.1.101:5140
-#EXTINF:-1 tvg-name="四川经济" tvg-logo="四川经济.png" group-title="四川",四川经济
-rtp://239.93.1.102:5140
-#EXTINF:-1 tvg-name="四川新闻" tvg-logo="四川新闻.png" group-title="四川",四川新闻
-rtp://239.93.0.47:5140
-#EXTINF:-1 tvg-name="四川影视文艺" tvg-logo="四川影视文艺.png" group-title="四川",四川影视文艺
-rtp://239.93.0.166:5140
-#EXTINF:-1 tvg-name="四川妇女儿童" tvg-logo="四川妇女儿童.png" group-title="四川",四川妇女儿童
-rtp://239.93.1.144:5140
-#EXTINF:-1 tvg-name="SCTV7" tvg-logo="四川峨眉电影.png" group-title="四川",SCTV7
-rtp://239.93.0.219:5140
-#EXTINF:-1 tvg-name="四川科教" tvg-logo="四川经济.png" group-title="四川",四川科教
-rtp://239.93.42.44:5140
-#EXTINF:-1 tvg-name="四川乡村" tvg-logo="四川乡村.png" group-title="四川",四川乡村
-rtp://239.93.0.52:5140
-#EXTINF:-1 tvg-name="IPTV5+" tvg-logo="IPTV5+.png" group-title="四川",IPTV5+
-rtp://239.93.0.135:9008
-#EXTINF:-1 tvg-name="IPTV6+" tvg-logo="IPTV6+.png" group-title="四川",IPTV6+
-rtp://239.93.0.202:9068
-#EXTINF:-1 tvg-name="IPTV8+" tvg-logo="IPTV8+.png" group-title="四川",IPTV8+
-rtp://239.93.0.203:9072
-#EXTINF:-1 tvg-name="IPTV经典电影" tvg-logo="IPTV经典电影.png" group-title="四川",IPTV经典电影
-rtp://239.93.0.57:9024
-#EXTINF:-1 tvg-name="IPTV热播剧场" tvg-logo="IPTV热播剧场.png" group-title="四川",IPTV热播剧场
-rtp://239.93.0.56:9020
-#EXTINF:-1 tvg-name="IPTV少儿动画" tvg-logo="IPTV少儿动画.png" group-title="四川",IPTV少儿动画
-rtp://239.93.0.193:9000
-#EXTINF:-1 tvg-name="IPTV魅力时尚" tvg-logo="IPTV魅力时尚.png" group-title="四川",IPTV魅力时尚
-rtp://239.93.0.190:9012
-#EXTINF:-1 group-title="四川",音乐现场
-rtp://239.93.0.198:9044
-#EXTINF:-1 group-title="四川",戏曲
-rtp://239.93.0.217:9208
-#EXTINF:-1 group-title="四川",睛彩四川
-rtp://239.93.0.126:5140
-#EXTINF:-1 group-title="四川",熊猫新闻
-rtp://239.93.1.112:5140
-#EXTINF:-1 group-title="四川",熊猫体娱
-rtp://239.93.0.94:5140
-#EXTINF:-1 group-title="四川",熊猫少儿
-rtp://239.93.1.189:5140
-#EXTINF:-1 group-title="四川",熊猫影院
-rtp://239.93.0.214:5140
-#EXTINF:-1 group-title="四川",云看熊猫
-rtp://239.93.0.211:9148
-#EXTINF:-1 group-title="四川",金熊猫卡通
-rtp://239.93.1.172:5140
-#EXTINF:-1 group-title="四川",熊猫爱生活
-rtp://239.93.1.190:5140
-#EXTINF:-1 group-title="四川",大爱四川
-rtp://239.93.1.110:5140
-#EXTINF:-1 group-title="四川",大爱旅游
-rtp://239.93.42.70:5140
-#EXTINF:-1 group-title="四川",大爱生活
-rtp://239.93.42.71:5140
-#EXTINF:-1 group-title="四川",大爱时尚
-rtp://239.93.42.72:5140
-#EXTINF:-1 group-title="四川",熊猫24小时
-rtp://239.93.42.72:5140
-#EXTINF:-1 group-title="四川",熊猫24小时
-rtp://239.93.1.178:5140
-
-#EXTINF:-1 tvg-name="成都新闻综合" tvg-logo="cdtv1.png" group-title="地方",CDTV1
-rtp://239.93.0.16:5140
-#EXTINF:-1 tvg-name="成都经济资讯" tvg-logo="cdtv2.png" group-title="地方",CDTV2
-rtp://239.93.0.17:1239
-#EXTINF:-1 tvg-name="成都都市生活" tvg-logo="cdtv3.png" group-title="地方",CDTV3
-rtp://239.93.0.18:1238
-#EXTINF:-1 tvg-name="成都影视文艺" tvg-logo="cdtv4.png" group-title="地方",CDTV4
-rtp://239.93.0.19:1250
-#EXTINF:-1 tvg-name="成都公共" tvg-logo="cdtv5.png" group-title="地方",CDTV5
-rtp://239.93.1.231:5140
-#EXTINF:-1 tvg-name="成都少儿" tvg-logo="cdtv6.png" group-title="地方",CDTV6
-rtp://239.93.0.21:1251
-#EXTINF:-1 group-title="地方",CDTV8
-rtp://239.93.0.22:1252
-#EXTINF:-1 tvg-logo="成都蓉城先锋.jpg" group-title="地方",蓉城先锋
-rtp://239.93.0.91:2101
-#EXTINF:-1 group-title="地方",i成都
-rtp://239.93.1.104:1234
-#EXTINF:-1 group-title="地方",i乐山
-rtp://239.93.1.55:8302
-
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",导视
-rtp://239.93.0.129:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",BesTV-4K
-rtp://239.93.42.75:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",名医话养生
-rtp://239.93.42.84:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",小荧星
-rtp://239.93.42.85:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",华语影院
-rtp://239.93.42.86:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",华语影院
-rtp://239.93.0.138:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",星光院线
-rtp://239.93.42.87:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",星光院线
-rtp://239.93.0.139:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",热门剧场
-rtp://239.93.42.88:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",宝宝动画
-rtp://239.93.42.89:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",全球大片
-rtp://239.93.42.90:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",谍战剧场
-rtp://239.93.42.91:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",全球大片
-rtp://239.93.0.105:5140
-#EXTINF:-1 tvg-logo="dianjingtiantang.png" group-title="BesTV",电竞天堂
-rtp://239.93.1.135:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",戏曲精选
-rtp://239.93.0.144:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",青春动漫
-rtp://239.93.0.146:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",宝宝动画
-rtp://239.93.0.147:5140
-#EXTINF:-1 tvg-logo="bestv.png" group-title="BesTV",热门综艺
-rtp://239.93.0.151:5140
-
-#EXTINF:-1 tvg-logo="IHOT爱喜剧.png" group-title="IHOT",爱喜剧
-rtp://239.93.42.9:5140
-#EXTINF:-1 tvg-logo="IHOT爱科幻.png" group-title="IHOT",爱科幻
-rtp://239.93.42.10:5140
-#EXTINF:-1 tvg-logo="IHOT爱院线.png" group-title="IHOT",爱院线
-rtp://239.93.42.11:5140
-#EXTINF:-1 tvg-logo="IHOT爱悬疑.png" group-title="IHOT",爱悬疑
-rtp://239.93.42.12:5140
-#EXTINF:-1 tvg-logo="IHOT爱历史.png" group-title="IHOT",爱历史
-rtp://239.93.42.13:5140
-#EXTINF:-1 tvg-logo="IHOT爱谍战.png" group-title="IHOT",爱谍战
-rtp://239.93.42.14:5140
-#EXTINF:-1 tvg-logo="IHOT爱旅行.png" group-title="IHOT",爱旅行
-rtp://239.93.42.16:5140
-#EXTINF:-1 tvg-logo="IHOT爱幼教.png" group-title="IHOT",爱幼教
-rtp://239.93.42.17:5140
-#EXTINF:-1 tvg-logo="IHOT爱玩具.png" group-title="IHOT",爱玩具
-rtp://239.93.42.18:5140
-#EXTINF:-1 tvg-logo="IHOT爱体育.png" group-title="IHOT",爱体育
-rtp://239.93.42.19:5140
-#EXTINF:-1 tvg-logo="IHOT爱赛车.png" group-title="IHOT",爱赛车
-rtp://239.93.42.20:5140
-#EXTINF:-1 tvg-logo="IHOT爱浪漫.png" group-title="IHOT",爱浪漫
-rtp://239.93.42.21:5140
-#EXTINF:-1 tvg-logo="IHOT爱奇谈.png" group-title="IHOT",爱奇谈
-rtp://239.93.42.22:5140
-#EXTINF:-1 tvg-logo="IHOT爱动漫.png" group-title="IHOT",爱动漫
-rtp://239.93.42.23:5140
-#EXTINF:-1 tvg-logo="IHOT爱宠宠物.png" group-title="IHOT",爱宠宠物
-rtp://239.93.42.32:5140
-
-
-#EXTINF:-1 tvg-logo="爱上4K.png" group-title="其他",爱上4K
-rtp://239.93.0.97:5140
-#EXTINF:-1 group-title="其他",绚影4K
-rtp://239.93.42.33:5140
-#EXTINF:-1 group-title="其他",4K乐享
-rtp://239.93.0.43:5140
-#EXTINF:-1 group-title="其他",亲子趣学4k
-rtp://239.93.1.191:5140
-#EXTINF:-1 group-title="其他",中录动漫4K
-rtp://239.93.1.188:5140
-#EXTINF:-1 group-title="其他",星空精选
-rtp://239.93.1.171:5140
-#EXTINF:-1 group-title="其他",爱生活
-rtp://239.93.0.206:8028
-#EXTINF:-1 group-title="其他",足球
-rtp://239.93.0.197:9040
-#EXTINF:-1 group-title="其他",解密
-rtp://239.93.0.199:9048
-#EXTINF:-1 group-title="其他",地理
-rtp://239.93.0.200:9052
-#EXTINF:-1 group-title="其他",军事
-rtp://239.93.0.204:9076
-#EXTINF:-1 group-title="其他",墨宝
-rtp://239.93.0.215:9132
-#EXTINF:-1 group-title="其他",来钓鱼吧
-rtp://239.93.42.8:5140
-#EXTINF:-1 group-title="其他",麻辣体育
-rtp://239.93.42.2:5140
-#EXTINF:-1 group-title="其他",动画番剧
-rtp://239.93.1.177:5140
-#EXTINF:-1 group-title="其他",少儿天地
-rtp://239.93.42.34:5140
-#EXTINF:-1 group-title="其他",乐龄学堂
-rtp://239.93.1.179:5140
-#EXTINF:-1 group-title="其他",精彩影视
-rtp://239.93.42.92:5140
-#EXTINF:-1 group-title="其他",劲爆体育
+#EXTINF:-1 tvg-name="劲爆体育" tvg-logo="https://live.fanmingming.com/tv/劲爆体育.png" group-title="数字",劲爆体育
 rtp://239.93.42.98:5140
-#EXTINF:-1 group-title="其他",综艺咖秀
+#EXTINF:-1 tvg-name="重庆汽摩" tvg-logo="https://live.fanmingming.com/tv/重庆汽摩.png" group-title="数字",重庆汽摩
+rtp://239.93.0.62:5140
+#EXTINF:-1 tvg-name="四川卫视" tvg-logo="https://live.fanmingming.com/tv/四川卫视.png" group-title="四川",四川卫视
+rtp://239.93.0.20:1235
+#EXTINF:-1 tvg-name="四川峨眉电影" tvg-logo="https://live.fanmingming.com/tv/四川峨眉电影.png" group-title="四川",四川峨眉电影
+rtp://239.93.0.252:5140
+#EXTINF:-1 tvg-name="四川经济" tvg-logo="https://live.fanmingming.com/tv/四川经济.png" group-title="四川",四川经济
+rtp://239.93.1.101:5140
+#EXTINF:-1 tvg-name="四川文化旅游" tvg-logo="https://live.fanmingming.com/tv/四川文化旅游.png" group-title="四川",四川文化旅游
+rtp://239.93.1.102:5140
+#EXTINF:-1 tvg-name="四川新闻" tvg-logo="https://live.fanmingming.com/tv/四川新闻.png" group-title="四川",四川新闻
+rtp://239.93.0.47:5140
+#EXTINF:-1 tvg-name="四川影视文艺" tvg-logo="https://live.fanmingming.com/tv/四川影视文艺.png" group-title="四川",四川影视文艺
+rtp://239.93.0.166:5140
+#EXTINF:-1 tvg-name="四川妇女儿童" tvg-logo="https://live.fanmingming.com/tv/四川妇女儿童.png" group-title="四川",四川妇女儿童
+rtp://239.93.0.219:5140
+#EXTINF:-1 tvg-name="四川科教" tvg-logo="https://live.fanmingming.com/tv/四川科教.png" group-title="四川",四川科教
+rtp://239.93.42.44:5140
+#EXTINF:-1 tvg-name="四川乡村" tvg-logo="https://live.fanmingming.com/tv/四川乡村.png" group-title="四川",四川乡村
+rtp://239.93.0.52:5140
+#EXTINF:-1 tvg-name="IPTV3+" tvg-logo="https://live.fanmingming.com/tv/IPTV3+.png" group-title="四川",IPTV3+
+rtp://239.93.0.195:8012
+#EXTINF:-1 tvg-name="IPTV5+" tvg-logo="https://live.fanmingming.com/tv/IPTV5+.png" group-title="四川",IPTV5+
+rtp://239.93.0.135:9008
+#EXTINF:-1 tvg-name="IPTV6+" tvg-logo="https://live.fanmingming.com/tv/IPTV6+.png" group-title="四川",IPTV6+
+rtp://239.93.0.202:9068
+#EXTINF:-1 tvg-name="IPTV8+" tvg-logo="https://live.fanmingming.com/tv/IPTV8+.png" group-title="四川",IPTV8+
+rtp://239.93.0.203:9072
+#EXTINF:-1 tvg-name="IPTV经典电影" tvg-logo="https://live.fanmingming.com/tv/IPTV经典电影.png" group-title="四川",IPTV经典电影
+rtp://239.93.0.57:9024
+#EXTINF:-1 tvg-name="IPTV热播剧场" tvg-logo="https://live.fanmingming.com/tv/IPTV热播剧场.png" group-title="四川",IPTV热播剧场
+rtp://239.93.0.56:9020
+#EXTINF:-1 tvg-name="IPTV少儿动画" tvg-logo="https://live.fanmingming.com/tv/IPTV少儿动画.png" group-title="四川",IPTV少儿动画
+rtp://239.93.0.193:9000
+#EXTINF:-1 tvg-name="IPTV魅力时尚" tvg-logo="https://live.fanmingming.com/tv/IPTV魅力时尚.png" group-title="四川",IPTV魅力时尚
+rtp://239.93.0.190:9012
+#EXTINF:-1 tvg-name="音乐现场" tvg-logo="https://live.fanmingming.com/tv/音乐现场.png" group-title="四川",音乐现场
+rtp://239.93.0.198:9044
+#EXTINF:-1 tvg-name="戏曲" tvg-logo="https://live.fanmingming.com/tv/戏曲.png" group-title="四川",戏曲
+rtp://239.93.0.217:9208
+#EXTINF:-1 tvg-name="睛彩四川" tvg-logo="https://live.fanmingming.com/tv/睛彩四川.png" group-title="四川",睛彩四川
+rtp://239.93.0.126:5140
+#EXTINF:-1 tvg-name="熊猫新闻" tvg-logo="https://live.fanmingming.com/tv/熊猫新闻.png" group-title="四川",熊猫新闻
+rtp://239.93.1.112:5140
+#EXTINF:-1 tvg-name="熊猫体娱" tvg-logo="https://live.fanmingming.com/tv/熊猫体娱.png" group-title="四川",熊猫体娱
+rtp://239.93.0.94:5140
+#EXTINF:-1 tvg-name="熊猫少儿" tvg-logo="https://live.fanmingming.com/tv/熊猫少儿.png" group-title="四川",熊猫少儿
+rtp://239.93.1.189:5140
+#EXTINF:-1 tvg-name="熊猫影院" tvg-logo="https://live.fanmingming.com/tv/熊猫影院.png" group-title="四川",熊猫影院
+rtp://239.93.0.214:5140
+#EXTINF:-1 tvg-name="云看熊猫" tvg-logo="https://live.fanmingming.com/tv/云看熊猫.png" group-title="四川",云看熊猫
+rtp://239.93.0.211:9148
+#EXTINF:-1 tvg-name="金熊猫卡通" tvg-logo="https://live.fanmingming.com/tv/金熊猫卡通.png" group-title="四川",金熊猫卡通
+rtp://239.93.1.172:5140
+#EXTINF:-1 tvg-name="熊猫爱生活" tvg-logo="https://live.fanmingming.com/tv/熊猫爱生活.png" group-title="四川",熊猫爱生活
+rtp://239.93.1.190:5140
+#EXTINF:-1 tvg-name="大爱四川" tvg-logo="https://live.fanmingming.com/tv/大爱四川.png" group-title="四川",大爱四川
+rtp://239.93.1.110:5140
+#EXTINF:-1 tvg-name="大爱旅游" tvg-logo="https://live.fanmingming.com/tv/大爱旅游.png" group-title="四川",大爱旅游
+rtp://239.93.42.70:5140
+#EXTINF:-1 tvg-name="大爱生活" tvg-logo="https://live.fanmingming.com/tv/大爱生活.png" group-title="四川",大爱生活
+rtp://239.93.42.71:5140
+#EXTINF:-1 tvg-name="大爱时尚" tvg-logo="https://live.fanmingming.com/tv/大爱时尚.png" group-title="四川",大爱时尚
+rtp://239.93.42.72:5140
+#EXTINF:-1 tvg-name="熊猫24小时" tvg-logo="https://live.fanmingming.com/tv/熊猫24小时.png" group-title="四川",熊猫24小时
+rtp://239.93.42.72:5140
+#EXTINF:-1 tvg-name="熊猫24小时" tvg-logo="https://live.fanmingming.com/tv/熊猫24小时.png" group-title="四川",熊猫24小时
+rtp://239.93.1.178:5140
+#EXTINF:-1 tvg-name="CDTV1" tvg-logo="https://live.fanmingming.com/tv/CDTV1.png" group-title="地方",CDTV1
+rtp://239.93.0.16:5140
+#EXTINF:-1 tvg-name="CDTV2" tvg-logo="https://live.fanmingming.com/tv/CDTV2.png" group-title="地方",CDTV2
+rtp://239.93.0.17:1239
+#EXTINF:-1 tvg-name="CDTV3" tvg-logo="https://live.fanmingming.com/tv/CDTV3.png" group-title="地方",CDTV3
+rtp://239.93.0.18:1238
+#EXTINF:-1 tvg-name="CDTV4" tvg-logo="https://live.fanmingming.com/tv/CDTV4.png" group-title="地方",CDTV4
+rtp://239.93.0.19:1250
+#EXTINF:-1 tvg-name="CDTV5" tvg-logo="https://live.fanmingming.com/tv/CDTV5.png" group-title="地方",CDTV5
+rtp://239.93.1.231:5140
+#EXTINF:-1 tvg-name="CDTV6" tvg-logo="https://live.fanmingming.com/tv/CDTV6.png" group-title="地方",CDTV6
+rtp://239.93.0.21:1251
+#EXTINF:-1 tvg-name="蓉城先锋" tvg-logo="https://live.fanmingming.com/tv/蓉城先锋.png" group-title="地方",蓉城先锋
+rtp://239.93.0.91:2101
+#EXTINF:-1 tvg-name="i成都" tvg-logo="https://live.fanmingming.com/tv/i成都.png" group-title="地方",i成都
+rtp://239.93.1.104:1234
+#EXTINF:-1 tvg-name="i乐山" tvg-logo="https://live.fanmingming.com/tv/i乐山.png" group-title="地方",i乐山
+rtp://239.93.1.55:8302
+#EXTINF:-1 tvg-name="BesTV" tvg-logo="https://live.fanmingming.com/tv/BesTV.png" group-title="BesTV",BesTV
+rtp://239.93.0.129:5140
+#EXTINF:-1 tvg-name="名医话养生" tvg-logo="https://live.fanmingming.com/tv/名医话养生.png" group-title="BesTV",名医话养生
+rtp://239.93.42.84:5140
+#EXTINF:-1 tvg-name="小荧星" tvg-logo="https://live.fanmingming.com/tv/小荧星.png" group-title="BesTV",小荧星
+rtp://239.93.42.85:5140
+#EXTINF:-1 tvg-name="华语影院" tvg-logo="https://live.fanmingming.com/tv/华语影院.png" group-title="BesTV",华语影院
+rtp://239.93.42.86:5140
+#EXTINF:-1 tvg-name="华语影院" tvg-logo="https://live.fanmingming.com/tv/华语影院.png" group-title="BesTV",华语影院
+rtp://239.93.0.138:5140
+#EXTINF:-1 tvg-name="星光院线" tvg-logo="https://live.fanmingming.com/tv/星光院线.png" group-title="BesTV",星光院线
+rtp://239.93.42.87:5140
+#EXTINF:-1 tvg-name="星光院线" tvg-logo="https://live.fanmingming.com/tv/星光院线.png" group-title="BesTV",星光院线
+rtp://239.93.0.139:5140
+#EXTINF:-1 tvg-name="热门剧场" tvg-logo="https://live.fanmingming.com/tv/热门剧场.png" group-title="BesTV",热门剧场
+rtp://239.93.42.88:5140
+#EXTINF:-1 tvg-name="宝宝动画" tvg-logo="https://live.fanmingming.com/tv/宝宝动画.png" group-title="BesTV",宝宝动画
+rtp://239.93.42.89:5140
+#EXTINF:-1 tvg-name="全球大片" tvg-logo="https://live.fanmingming.com/tv/全球大片.png" group-title="BesTV",全球大片
+rtp://239.93.42.90:5140
+#EXTINF:-1 tvg-name="谍战剧场" tvg-logo="https://live.fanmingming.com/tv/谍战剧场.png" group-title="BesTV",谍战剧场
+rtp://239.93.42.91:5140
+#EXTINF:-1 tvg-name="全球大片" tvg-logo="https://live.fanmingming.com/tv/全球大片.png" group-title="BesTV",全球大片
+rtp://239.93.0.105:5140
+#EXTINF:-1 tvg-name="电竞天堂" tvg-logo="https://live.fanmingming.com/tv/电竞天堂.png" group-title="BesTV",电竞天堂
+rtp://239.93.1.135:5140
+#EXTINF:-1 tvg-name="戏曲精选" tvg-logo="https://live.fanmingming.com/tv/戏曲精选.png" group-title="BesTV",戏曲精选
+rtp://239.93.0.144:5140
+#EXTINF:-1 tvg-name="青春动漫" tvg-logo="https://live.fanmingming.com/tv/青春动漫.png" group-title="BesTV",青春动漫
+rtp://239.93.0.146:5140
+#EXTINF:-1 tvg-name="宝宝动画" tvg-logo="https://live.fanmingming.com/tv/宝宝动画.png" group-title="BesTV",宝宝动画
+rtp://239.93.0.147:5140
+#EXTINF:-1 tvg-name="热门综艺" tvg-logo="https://live.fanmingming.com/tv/热门综艺.png" group-title="BesTV",热门综艺
+rtp://239.93.0.151:5140
+#EXTINF:-1 tvg-name="IHOT爱喜剧" tvg-logo="https://live.fanmingming.com/tv/IHOT爱喜剧.png" group-title="IHOT",IHOT爱喜剧
+rtp://239.93.42.9:5140
+#EXTINF:-1 tvg-name="IHOT爱科幻" tvg-logo="https://live.fanmingming.com/tv/IHOT爱科幻.png" group-title="IHOT",IHOT爱科幻
+rtp://239.93.42.10:5140
+#EXTINF:-1 tvg-name="IHOT爱院线" tvg-logo="https://live.fanmingming.com/tv/IHOT爱院线.png" group-title="IHOT",IHOT爱院线
+rtp://239.93.42.11:5140
+#EXTINF:-1 tvg-name="IHOT爱悬疑" tvg-logo="https://live.fanmingming.com/tv/IHOT爱悬疑.png" group-title="IHOT",IHOT爱悬疑
+rtp://239.93.42.12:5140
+#EXTINF:-1 tvg-name="IHOT爱历史" tvg-logo="https://live.fanmingming.com/tv/IHOT爱历史.png" group-title="IHOT",IHOT爱历史
+rtp://239.93.42.13:5140
+#EXTINF:-1 tvg-name="IHOT爱谍战" tvg-logo="https://live.fanmingming.com/tv/IHOT爱谍战.png" group-title="IHOT",IHOT爱谍战
+rtp://239.93.42.14:5140
+#EXTINF:-1 tvg-name="IHOT爱旅行" tvg-logo="https://live.fanmingming.com/tv/IHOT爱旅行.png" group-title="IHOT",IHOT爱旅行
+rtp://239.93.42.16:5140
+#EXTINF:-1 tvg-name="IHOT爱幼教" tvg-logo="https://live.fanmingming.com/tv/IHOT爱幼教.png" group-title="IHOT",IHOT爱幼教
+rtp://239.93.42.17:5140
+#EXTINF:-1 tvg-name="IHOT爱玩具" tvg-logo="https://live.fanmingming.com/tv/IHOT爱玩具.png" group-title="IHOT",IHOT爱玩具
+rtp://239.93.42.18:5140
+#EXTINF:-1 tvg-name="IHOT爱体育" tvg-logo="https://live.fanmingming.com/tv/IHOT爱体育.png" group-title="IHOT",IHOT爱体育
+rtp://239.93.42.19:5140
+#EXTINF:-1 tvg-name="IHOT爱赛车" tvg-logo="https://live.fanmingming.com/tv/IHOT爱赛车.png" group-title="IHOT",IHOT爱赛车
+rtp://239.93.42.20:5140
+#EXTINF:-1 tvg-name="IHOT爱浪漫" tvg-logo="https://live.fanmingming.com/tv/IHOT爱浪漫.png" group-title="IHOT",IHOT爱浪漫
+rtp://239.93.42.21:5140
+#EXTINF:-1 tvg-name="IHOT爱奇谈" tvg-logo="https://live.fanmingming.com/tv/IHOT爱奇谈.png" group-title="IHOT",IHOT爱奇谈
+rtp://239.93.42.22:5140
+#EXTINF:-1 tvg-name="IHOT爱动漫" tvg-logo="https://live.fanmingming.com/tv/IHOT爱动漫.png" group-title="IHOT",IHOT爱动漫
+rtp://239.93.42.23:5140
+#EXTINF:-1 tvg-name="欢笑剧场" tvg-logo="https://live.fanmingming.com/tv/欢笑剧场.png" group-title="其他",欢笑剧场
+rtp://239.93.0.145:5140
+#EXTINF:-1 tvg-name="爱上4K" tvg-logo="https://live.fanmingming.com/tv/爱上4K.png" group-title="其他",爱上4K
+rtp://239.93.0.97:5140
+#EXTINF:-1 tvg-name="绚影4K" tvg-logo="https://live.fanmingming.com/tv/绚影4K.png" group-title="其他",绚影4K
+rtp://239.93.42.33:5140
+#EXTINF:-1 tvg-name="4K乐享" tvg-logo="https://live.fanmingming.com/tv/4K乐享.png" group-title="其他",4K乐享
+rtp://239.93.0.43:5140
+#EXTINF:-1 tvg-name="BesTV-4k" tvg-logo="https://live.fanmingming.com/tv/BesTV-4k.png" group-title="其他",BesTV-4k
+rtp://239.93.42.75:5140
+#EXTINF:-1 tvg-name="亲子趣学4k" tvg-logo="https://live.fanmingming.com/tv/亲子趣学4k.png" group-title="其他",亲子趣学4k
+rtp://239.93.1.191:5140
+#EXTINF:-1 tvg-name="中录动漫4K" tvg-logo="https://live.fanmingming.com/tv/中录动漫4K.png" group-title="其他",中录动漫4K
+rtp://239.93.1.188:5140
+#EXTINF:-1 tvg-name="星空精选" tvg-logo="https://live.fanmingming.com/tv/星空精选.png" group-title="其他",星空精选
+rtp://239.93.1.171:5140
+#EXTINF:-1 tvg-name="爱宠宠物" tvg-logo="https://live.fanmingming.com/tv/爱宠宠物.png" group-title="其他",爱宠宠物
+rtp://239.93.42.32:5140
+#EXTINF:-1 tvg-name="爱生活" tvg-logo="https://live.fanmingming.com/tv/爱生活.png" group-title="其他",爱生活
+rtp://239.93.0.206:8028
+#EXTINF:-1 tvg-name="足球" tvg-logo="https://live.fanmingming.com/tv/足球.png" group-title="其他",足球
+rtp://239.93.0.197:9040
+#EXTINF:-1 tvg-name="解密" tvg-logo="https://live.fanmingming.com/tv/解密.png" group-title="其他",解密
+rtp://239.93.0.199:9048
+#EXTINF:-1 tvg-name="地理" tvg-logo="https://live.fanmingming.com/tv/地理.png" group-title="其他",地理
+rtp://239.93.0.200:9052
+#EXTINF:-1 tvg-name="军事" tvg-logo="https://live.fanmingming.com/tv/军事.png" group-title="其他",军事
+rtp://239.93.0.204:9076
+#EXTINF:-1 tvg-name="墨宝" tvg-logo="https://live.fanmingming.com/tv/墨宝.png" group-title="其他",墨宝
+rtp://239.93.0.215:9132
+#EXTINF:-1 tvg-name="来钓鱼吧" tvg-logo="https://live.fanmingming.com/tv/来钓鱼吧.png" group-title="其他",来钓鱼吧
+rtp://239.93.42.8:5140
+#EXTINF:-1 tvg-name="麻辣体育" tvg-logo="https://live.fanmingming.com/tv/麻辣体育.png" group-title="其他",麻辣体育
+rtp://239.93.42.2:5140
+#EXTINF:-1 tvg-name="动画番剧" tvg-logo="https://live.fanmingming.com/tv/动画番剧.png" group-title="其他",动画番剧
+rtp://239.93.1.177:5140
+#EXTINF:-1 tvg-name="少儿天地" tvg-logo="https://live.fanmingming.com/tv/少儿天地.png" group-title="其他",少儿天地
+rtp://239.93.42.34:5140
+#EXTINF:-1 tvg-name="乐龄学堂" tvg-logo="https://live.fanmingming.com/tv/乐龄学堂.png" group-title="其他",乐龄学堂
+rtp://239.93.1.179:5140
+#EXTINF:-1 tvg-name="精彩影视" tvg-logo="https://live.fanmingming.com/tv/精彩影视.png" group-title="其他",精彩影视
+rtp://239.93.42.92:5140
+#EXTINF:-1 tvg-name="综艺咖秀" tvg-logo="https://live.fanmingming.com/tv/综艺咖秀.png" group-title="其他",综艺咖秀
 rtp://239.93.1.175:5140
-#EXTINF:-1 group-title="其他",红色经典
+#EXTINF:-1 tvg-name="红色经典" tvg-logo="https://live.fanmingming.com/tv/红色经典.png" group-title="其他",红色经典
 rtp://239.93.1.176:5140
-#EXTINF:-1 group-title="其他",睛彩竞技
-rtp://239.93.1.187:5140
-#EXTINF:-1 group-title="其他",精彩推荐
+#EXTINF:-1 tvg-name="四川星空购物" tvg-logo="https://live.fanmingming.com/tv/sichuan.png" group-title="其他",四川星空购物
+rtp://239.93.1.144:5140
+#EXTINF:-1 tvg-name="成都购物" tvg-logo="https://live.fanmingming.com/tv/sichuan.png" group-title="其他",成都购物
+rtp://239.93.0.22:1252
+#EXTINF:-1 tvg-name="精彩推荐" tvg-logo="https://live.fanmingming.com/tv/精彩推荐.png" group-title="其他",精彩推荐
 rtp://239.93.1.5:5140
-#EXTINF:-1 group-title="其他",直播-红原日干乔
+#EXTINF:-1 tvg-name="直播-红原日干乔" tvg-logo="https://live.fanmingming.com/tv/直播-红原日干乔.png" group-title="其他",直播-红原日干乔
 rtp://239.93.0.178:5140
-#EXTINF:-1 group-title="其他",直播-红原月亮湾
+#EXTINF:-1 tvg-name="直播-红原月亮湾" tvg-logo="https://live.fanmingming.com/tv/直播-红原月亮湾.png" group-title="其他",直播-红原月亮湾
 rtp://239.93.0.209:5140
-#EXTINF:-1 group-title="其他",直播-三星堆
+#EXTINF:-1 tvg-name="直播-三星堆" tvg-logo="https://live.fanmingming.com/tv/直播-三星堆.png" group-title="其他",直播-三星堆
 rtp://239.93.0.188:2201
-#EXTINF:-1 group-title="其他",四川发布
+#EXTINF:-1 tvg-name="四川发布" tvg-logo="https://live.fanmingming.com/tv/四川发布.png" group-title="其他",四川发布
 rtp://239.93.1.37:5140
