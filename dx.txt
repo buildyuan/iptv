@@ -22,6 +22,21 @@ CCTV4K,rtp://239.93.42.41:5140
 CCTV4K,rtp://239.93.42.42:5140
 
 卫视,#genre#
+HBO,http://ss.iptviptv.site:9694/hls/1001/index.m3u8
+今日俄罗斯,http://ss.iptviptv.site:9694/hls/1003/index.m3u8
+日本NHK,http://ss.iptviptv.site:9694/hls/1004/index.m3u8
+韩国KBS,http://ss.iptviptv.site:9694/hls/1005/index.m3u8
+翡翠台(广电),http://ss.iptviptv.site:9694/hls/99/index.m3u8
+明珠台,http://ss.iptviptv.site:9694/hls/103/index.m3u8
+翡翠台(原版),http://ss.iptviptv.site:9694/hls/98/index.m3u8
+千禧经典台,http://ss.iptviptv.site:9694/hls/901/index.m3u8
+翡翠台4k,http://ss.iptviptv.site:9694/hls/902/index.m3u8
+Animax,http://ss.iptviptv.site:9694/hls/903/index.m3u8
+美亚电影台,http://ss.iptviptv.site:9694/hls/904/index.m3u8
+TVB PLUS,http://ss.iptviptv.site:9694/hls/905/index.m3u8
+无线新闻台,http://ss.iptviptv.site:9694/hls/906/index.m3u8
+天映經典頻道,http://ss.iptviptv.site:9694/hls/914/index.m3u8
+黃金翡翠台,http://ss.iptviptv.site:9694/hls/916/index.m3u8
 翡翠台,http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct3
 翡翠台,http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct4
 凤凰中文,rtp://239.93.0.162:2192
