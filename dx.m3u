@@ -173,6 +173,84 @@ rtp://239.94.1.19:5140
 rtp://239.94.1.20:5140
 #EXTINF:-1 tvg-name="山东教育" group-title="卫视" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228651/681124173.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",山东教育
 rtp://239.94.0.106:5140
+#EXTINF:-1 tvg-name="凤凰中文" group-title="卫视",凤凰中文
+rtp://239.94.2.52:5140
+#EXTINF:-1 tvg-name="凤凰资讯" group-title="卫视",凤凰资讯
+rtp://239.94.2.49:5140
+#EXTINF:-1 tvg-name="四川卫视" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228857/785001316.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川卫视
+rtp://239.94.0.121:5140
+#EXTINF:-1 tvg-name="四川卫视" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228857/785001316.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川卫视
+rtp://239.94.0.115:5140
+#EXTINF:-1 tvg-name="四川卫视" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221227981/10000100000000060000000003732199_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川卫视
+rtp://239.94.0.59:5140
+#EXTINF:-1 tvg-name="峨眉电影" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221226951/10000100000000060000000000712272_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",峨眉电影
+rtp://239.94.0.103:5140
+#EXTINF:-1 tvg-name="四川经济" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221227905/10000100000000060000000003706211_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川经济
+rtp://239.94.0.70:5140
+#EXTINF:-1 tvg-name="四川文旅体育" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221227904/10000100000000060000000003706213_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川文旅体育
+rtp://239.94.0.71:5140
+#EXTINF:-1 tvg-name="四川新闻" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228363/10000100000000060000000005212704_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川新闻
+rtp://239.94.0.72:5140
+#EXTINF:-1 tvg-name="四川影视文艺" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221227947/10000100000000060000000003734394_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川影视文艺
+rtp://239.94.0.73:5140
+#EXTINF:-1 tvg-name="四川妇儿" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228366/10000100000000060000000004584332_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川妇儿
+rtp://239.94.0.75:5140
+#EXTINF:-1 tvg-name="四川科教" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228514/657294250.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川科教
+rtp://239.94.0.76:5140
+#EXTINF:-1 tvg-name="四川乡村" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888888/224/3221228445/596286934.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川乡村
+rtp://239.94.0.77:5140
+#EXTINF:-1 tvg-name="成都新闻综合" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228528/676981477.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",成都新闻综合
+rtp://239.94.0.154:5140
+#EXTINF:-1 tvg-name="成都经济资讯服务" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228899/783239783.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",成都经济资讯服务
+rtp://239.94.0.165:5140
+#EXTINF:-1 tvg-name="成都都市生活" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228921/783240124.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",成都都市生活
+rtp://239.94.0.174:5140
+#EXTINF:-1 tvg-name="成都影视文艺" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228847/783241004.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",成都影视文艺
+rtp://239.94.0.177:5140
+#EXTINF:-1 tvg-name="成都公共" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228926/783240120.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",成都公共
+rtp://239.94.0.184:5140
+#EXTINF:-1 tvg-name="成都少儿" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228788/783240132.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",成都少儿
+rtp://239.94.0.185:5140
+#EXTINF:-1 tvg-name="蓉城先锋" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888895/224/3221226330/10000100000000060000000000507274_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",蓉城先锋
+rtp://239.94.1.57:5140
+#EXTINF:-1 tvg-name="i成都" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228398/647574497.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",i成都
+rtp://239.94.2.1:5140
+#EXTINF:-1 tvg-name="爱乐山" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228461/653208236.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",爱乐山
+rtp://239.94.2.2:5140
+#EXTINF:-1 tvg-name="乐山新闻综合" group-title="地方",乐山新闻综合
+rtp://239.94.0.162:5140
+#EXTINF:-1 tvg-name="泸州新闻综合" group-title="地方",泸州新闻综合
+rtp://239.94.0.163:5140
+#EXTINF:-1 tvg-name="内江综合" group-title="地方",内江综合
+rtp://239.94.0.164:5140
+#EXTINF:-1 tvg-name="雅安新闻综合" group-title="地方",雅安新闻综合
+rtp://239.94.0.166:5140
+#EXTINF:-1 tvg-name="广元综合" group-title="地方",广元综合
+rtp://239.94.0.167:5140
+#EXTINF:-1 tvg-name="攀枝花新闻综合" group-title="地方",攀枝花新闻综合
+rtp://239.94.0.168:5140
+#EXTINF:-1 tvg-name="自贡综合" group-title="地方",自贡综合
+rtp://239.94.0.169:5140
+#EXTINF:-1 tvg-name="眉山综合" group-title="地方",眉山综合
+rtp://239.94.0.170:5140
+#EXTINF:-1 tvg-name="凉山新闻综合" group-title="地方",凉山新闻综合
+rtp://239.94.0.171:5140
+#EXTINF:-1 tvg-name="宜宾科教文旅" group-title="地方",宜宾科教文旅
+rtp://239.94.0.172:5140
+#EXTINF:-1 tvg-name="凉山彝语综合" group-title="地方",凉山彝语综合
+rtp://239.94.0.175:5140
+#EXTINF:-1 tvg-name="德阳新闻综合" group-title="地方",德阳新闻综合
+rtp://239.94.0.176:5140
+#EXTINF:-1 tvg-name="自贡文化生活" group-title="地方",自贡文化生活
+rtp://239.94.0.178:5140
+#EXTINF:-1 tvg-name="雅安文化生活" group-title="地方",雅安文化生活
+rtp://239.94.0.180:5140
+#EXTINF:-1 tvg-name="内江科教生活" group-title="地方",内江科教生活
+rtp://239.94.0.181:5140
+#EXTINF:-1 tvg-name="泸州科教生活" group-title="地方",泸州科教生活
+rtp://239.94.0.182:5140
+#EXTINF:-1 tvg-name="资阳新闻综合" group-title="地方",资阳新闻综合
+rtp://239.94.0.183:5140
 #EXTINF:-1 tvg-name="CHC动作电影" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228552/675981650.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",CHC动作电影
 rtp://239.94.1.175:5140
 #EXTINF:-1 tvg-name="CHC家庭电影" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228547/675977248.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",CHC家庭电影
@@ -227,46 +305,6 @@ rtp://239.94.1.166:5140
 rtp://239.94.1.168:5140
 #EXTINF:-1 tvg-name="动漫秀场" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228618/735197809.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",动漫秀场
 rtp://239.94.1.171:5140
-#EXTINF:-1 tvg-name="四川卫视" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228857/785001316.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川卫视
-rtp://239.94.0.121:5140
-#EXTINF:-1 tvg-name="四川卫视" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228857/785001316.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川卫视
-rtp://239.94.0.115:5140
-#EXTINF:-1 tvg-name="四川卫视" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221227981/10000100000000060000000003732199_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川卫视
-rtp://239.94.0.59:5140
-#EXTINF:-1 tvg-name="峨嵋电影" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221226951/10000100000000060000000000712272_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",峨嵋电影
-rtp://239.94.0.103:5140
-#EXTINF:-1 tvg-name="SCTV3" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221227905/10000100000000060000000003706211_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",SCTV3
-rtp://239.94.0.70:5140
-#EXTINF:-1 tvg-name="SCTV2" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221227904/10000100000000060000000003706213_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",SCTV2
-rtp://239.94.0.71:5140
-#EXTINF:-1 tvg-name="SCTV4" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228363/10000100000000060000000005212704_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",SCTV4
-rtp://239.94.0.72:5140
-#EXTINF:-1 tvg-name="SCTV5" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221227947/10000100000000060000000003734394_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",SCTV5
-rtp://239.94.0.73:5140
-#EXTINF:-1 tvg-name="SCTV7" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228366/10000100000000060000000004584332_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",SCTV7
-rtp://239.94.0.75:5140
-#EXTINF:-1 tvg-name="SCTV8" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228514/657294250.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",SCTV8
-rtp://239.94.0.76:5140
-#EXTINF:-1 tvg-name="四川乡村" group-title="四川" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888888/224/3221228445/596286934.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川乡村
-rtp://239.94.0.77:5140
-#EXTINF:-1 tvg-name="CDTV1" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228528/676981477.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",CDTV1
-rtp://239.94.0.154:5140
-#EXTINF:-1 tvg-name="CDTV2" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228899/783239783.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",CDTV2
-rtp://239.94.0.165:5140
-#EXTINF:-1 tvg-name="CDTV3" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228921/783240124.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",CDTV3
-rtp://239.94.0.174:5140
-#EXTINF:-1 tvg-name="CDTV4" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228847/783241004.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",CDTV4
-rtp://239.94.0.177:5140
-#EXTINF:-1 tvg-name="CDTV5" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228926/783240120.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",CDTV5
-rtp://239.94.0.184:5140
-#EXTINF:-1 tvg-name="CDTV6" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228788/783240132.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",CDTV6
-rtp://239.94.0.185:5140
-#EXTINF:-1 tvg-name="蓉城先锋" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888895/224/3221226330/10000100000000060000000000507274_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",蓉城先锋
-rtp://239.94.1.57:5140
-#EXTINF:-1 tvg-name="i成都" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228398/647574497.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",i成都
-rtp://239.94.2.1:5140
-#EXTINF:-1 tvg-name="爱乐山" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228461/653208236.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",爱乐山
-rtp://239.94.2.2:5140
 #EXTINF:-1 tvg-name="华语影院" group-title="BesTV" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888893/224/3221228639/734609091.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",华语影院
 rtp://239.94.1.22:5140
 #EXTINF:-1 tvg-name="星光院线" group-title="BesTV" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888893/224/3221228603/734609085.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",星光院线
@@ -323,6 +361,8 @@ rtp://239.94.1.150:5140
 rtp://239.94.1.162:5140
 #EXTINF:-1 tvg-name="亲子趣学4K" group-title="其他" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228553/687288414.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",亲子趣学4K
 rtp://239.94.1.156:5140
+#EXTINF:-1 tvg-name="爱体育专区" group-title="其他",爱体育专区
+rtp://239.94.1.44:5140
 #EXTINF:-1 tvg-name="经典电影" group-title="其他" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888888/224/3221226042/10000100000000060000000000076468_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",经典电影
 rtp://239.94.1.21:5140
 #EXTINF:-1 tvg-name="热播剧场" group-title="其他" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888888/224/3221226501/10000100000000060000000000076467_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",热播剧场
