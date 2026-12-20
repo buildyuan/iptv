@@ -27,7 +27,8 @@
 
 - `router-scripts/`：认证重放抓取、列表解析清洗、依赖安装脚本
 - `config/`：配置模板（全占位符；真实配置、令牌与清洗规则只存路由器本地，不入库）
-- `docs/00-router-ops.md`：路由器端部署、运行与排障说明；`docs/01`–`07` 为环境、流程、经验与安全文档
+- `docs/00-router-ops.md`：路由器端部署、运行与排障说明；`docs/01`–`08` 为环境、流程、经验、安全与网络拓扑文档
+- `docs/08-network-topology.md`：光猫到路由器的网络拓扑接线图、两种接入方案对比与不采用单线复用的原因
 - `examples/daily-run-walkthrough.md`：从零部署到一次完整定时运行的示例
 - 协作与脱敏约定见 `AGENTS.md`
 

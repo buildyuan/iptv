@@ -4,7 +4,8 @@
 「重放认证拉取官方数据 → 解析清洗 → 按远程基线增量更新 → 推送回代码托管仓库」的完整闭环，并保留
 状态、日志与失败保护。
 
-> 本文档说明 `buildyuan/iptv` 仓库中**路由器端如何跑数据任务**（`router-scripts/`）。路由器侧 IPTV 网络隔离与回看路由见
+> 本文档说明 `buildyuan/iptv` 仓库中**路由器端如何跑数据任务**（`router-scripts/`）。光猫到路由器的网络拓扑与接线说明见
+> `docs/08-network-topology.md`；路由器侧 IPTV 网络隔离与回看路由见
 > `openwrt-iptv-playbook`；PC 侧抓包、解析、重放、差异核对工具链见 `openwrt-iptv-pc-tools`。
 
 ## 1. 项目目的
@@ -59,7 +60,7 @@ buildyuan/iptv/
 │   │   └── build-playlist.py      · 按规则清洗 + 基线增量合并 → dx.txt / dx.m3u
 │   └── install/
 │       └── bootstrap-packages.sh  · 路由器依赖安装与运行环境自检（幂等）
-├── docs/                          · 00（本指南）以及 01–07
+├── docs/                          · 00（本指南）以及 01–08；images/ 为文档插图（SVG）
 └── examples/
     └── daily-run-walkthrough.md   · 从零部署到一次完整定时运行的示例流程
 ```

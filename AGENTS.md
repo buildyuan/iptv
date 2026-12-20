@@ -64,7 +64,8 @@ config/                         仅 *.example.json 模板，全占位符
 router-scripts/router/          主流程与抓取（run-daily.py、fetch-channels.py）
 router-scripts/playlist/        列表解析与清洗构建（parse-channel-list.py、build-playlist.py）
 router-scripts/install/         路由器依赖安装/自检（bootstrap-packages.sh）
-docs/                           编号文档：00-router-ops.md（总览）、01–07
+docs/                           编号文档：00-router-ops.md（总览）、01–08
+docs/images/                    文档插图（SVG）：network-topology.svg、script-upstream-downstream.svg
 examples/                       daily-run-walkthrough.md（端到端示例，全占位符）
 ```
 
@@ -75,6 +76,16 @@ examples/                       daily-run-walkthrough.md（端到端示例，全
   由 `docs/00-router-ops.md` §6.3 的拷贝步骤从本仓库文件组装（`bin/` 取自 `router-scripts/router/`、
   `scripts/` 取自 `router-scripts/playlist/`）。
 - 文件编码 UTF-8 无 BOM；脚本/文档/JSON 与订阅数据文件均用 LF（`.gitattributes` 已声明并强制）。
+
+### 3.1 与 openwrt-iptv-pc-tools 的上下游关系（同源文件，必须同步）
+
+![脚本与配置模板上下游关系](docs/images/script-upstream-downstream.svg)
+
+- **上游源码**：`openwrt-iptv-pc-tools` 仓库的 `scripts/iptv/parse-channel-list.py`、`scripts/iptv/build-playlist.py`、`config/playlist-rules.example.json`、`config/stb-auth-params.example.json`。
+- **本仓副本**：`router-scripts/playlist/` 两个同名脚本与 `config/` 两个同名模板，是面向路由器独立运行的**部署副本**（路由器无 git，必须自包含，不能删除或改成引用上游）。
+- **同步规则**：修改任一处必须同步另一处。两份脚本除用法示例路径（`scripts/iptv/...` ↔ `router-scripts/playlist/...`）外保持一致（路径归一后 `diff` 应为空）；两份配置模板保持字节一致。只改上游不改本仓（或反之）都视为未完成。
+- **范围**：仅上列 2 个脚本 + 2 个模板同源；本仓的 `router/`、`install/` 脚本仅在本仓，`openwrt-iptv-pc-tools` 的抓包/重放/差异脚本仅在上游。
+- 维护顺序：先改上游 `openwrt-iptv-pc-tools` → 同步到本仓 → 按 `docs/00-router-ops.md` §6.3 部署到路由器 `/etc/iptv`。
 
 ## 4. 脚本修改规范
 
@@ -176,7 +187,8 @@ git diff --exit-code -- dx.txt dx.m3u telecom.m3u && echo data-unchanged
 - 根 `README.md`：只维护「路由器端自动更新（维护）」小节与新入口（不改写订阅说明正文）
 - `docs/00-router-ops.md`（原独立仓库 README）：目录结构、脚本用途表、配置字段表、环境变量表、使用方法、FAQ
 - `AGENTS.md`：红线、契约、验证方式、文件组织规则变化
-- `docs/01`–`07`：对应主题；踩坑与经验追加到 `docs/06-lessons-and-pitfalls.md`（现象→原因→处理）
+- `docs/01`–`08`：对应主题；踩坑与经验追加到 `docs/06-lessons-and-pitfalls.md`（现象→原因→处理）
+- `docs/08-network-topology.md` 与 `docs/images/`：光猫到路由器的网络拓扑接线图、两种接入方案对比与单线复用取舍；接线/方案变化同步更新
 - `config/*.example.json`：新增/改名配置字段与占位符同步
 - `examples/daily-run-walkthrough.md`：流程实质变化时同步
 

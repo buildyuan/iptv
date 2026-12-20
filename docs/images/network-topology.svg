@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080" role="img" aria-label="光猫到 OpenWrt 路由器的网络拓扑接线图：直接双线连接与加入 OpenWrt 隔离两种方案对比">
+  <defs>
+    <marker id="mBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="mAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#D97706"/>
+    </marker>
+    <marker id="mGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16A34A"/>
+    </marker>
+    <marker id="mSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="1080" fill="#FFFFFF"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif">
+    <text x="44" y="52" font-size="30" font-weight="700" fill="#0F172A">光猫 → OpenWrt 路由器：网络拓扑接线图</text>
+    <text x="44" y="82" font-size="15" fill="#64748B">两种方案的物理接线相同（两根网线），差别在路由器上是否用 OpenWrt 做 ITV 隔离与回看策略路由</text>
+
+    <!-- ================= 方案一（左） ================= -->
+    <rect x="36" y="108" width="674" height="760" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="60" y="128" width="466" height="34" rx="17" fill="#FEE2E2"/>
+    <text x="76" y="151" font-size="15.5" font-weight="700" fill="#991B1B">方案一 · 直接双线连接（未做 ITV 隔离）</text>
+    <rect x="540" y="128" width="98" height="34" rx="17" fill="#DC2626"/>
+    <text x="589" y="151" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">不采用</text>
+    <text x="60" y="186" font-size="12.8" fill="#64748B">lan1 与 lan2 / lan3 / Wi-Fi 同桥在 br-lan：光猫 iTV 口的组播直接泛洪到整个局域网</text>
+
+    <!-- 光猫 -->
+    <rect x="60" y="204" width="156" height="190" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="138" y="236" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">光猫 ONT</text>
+    <text x="138" y="256" font-size="12" fill="#64748B" text-anchor="middle">桥接模式 · 零改动</text>
+    <rect x="76" y="278" width="124" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="138" y="300" font-size="12.8" fill="#1E40AF" text-anchor="middle">LAN1（上网）</text>
+    <rect x="76" y="336" width="124" height="34" rx="8" fill="#FEF3C7" stroke="#FDE68A"/>
+    <text x="138" y="358" font-size="12.8" fill="#92400E" text-anchor="middle">LAN2（iTV）</text>
+
+    <!-- 路由器 -->
+    <rect x="318" y="196" width="352" height="470" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="494" y="226" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">路由器（Redmi AX6）</text>
+    <text x="494" y="247" font-size="12.5" fill="#64748B" text-anchor="middle">OpenWrt 仅作普通交换 / 桥接</text>
+    <text x="336" y="300" font-size="12.5" fill="#1E40AF">WAN（PPPoE 上网）</text>
+
+    <!-- 外部连线：光猫 → 路由器 -->
+    <line x1="216" y1="295" x2="316" y2="295" stroke="#2563EB" stroke-width="2.5" marker-end="url(#mBlue)"/>
+    <text x="224" y="286" font-size="10.8" fill="#1D4ED8">① 上网线</text>
+    <polyline points="216,353 252,353 252,430 312,430" fill="none" stroke="#D97706" stroke-width="2.5" marker-end="url(#mAmber)"/>
+    <text x="222" y="345" font-size="10.8" fill="#B45309">② iTV 线</text>
+
+    <!-- 路由器内：lan1 与 br-lan -->
+    <rect x="330" y="415" width="50" height="30" rx="7" fill="#FEF3C7" stroke="#FDE68A"/>
+    <text x="355" y="435" font-size="12.5" font-weight="700" fill="#92400E" text-anchor="middle">lan1</text>
+    <line x1="380" y1="430" x2="390" y2="430" stroke="#D97706" stroke-width="2" marker-end="url(#mAmber)"/>
+
+    <rect x="392" y="394" width="262" height="180" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-dasharray="6 4" stroke-width="1.5"/>
+    <text x="523" y="417" font-size="13" font-weight="700" fill="#9A3412" text-anchor="middle">br-lan（同一个 L2 广播域）</text>
+    <rect x="408" y="436" width="106" height="34" rx="7" fill="#FEF3C7" stroke="#F59E0B"/>
+    <text x="461" y="458" font-size="11.8" font-weight="700" fill="#92400E" text-anchor="middle">lan1 · iTV</text>
+    <rect x="530" y="436" width="106" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="583" y="458" font-size="11.8" fill="#475569" text-anchor="middle">lan2</text>
+    <rect x="408" y="486" width="106" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="461" y="508" font-size="11.8" fill="#475569" text-anchor="middle">lan3</text>
+    <rect x="530" y="486" width="106" height="34" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="583" y="508" font-size="11.3" fill="#475569" text-anchor="middle">Wi-Fi 2.4G / 5G</text>
+    <text x="523" y="552" font-size="12.3" font-weight="700" fill="#B91C1C" text-anchor="middle">组播 → 泛洪到所有 LAN 口 + Wi-Fi</text>
+
+    <text x="494" y="602" font-size="12.8" fill="#64748B" text-anchor="middle">没有 itv 接口 / 路由表 100 策略路由</text>
+    <text x="494" y="626" font-size="12.8" fill="#DC2626" text-anchor="middle">回看 RTSP 走不了 ITV 专网 → 无法回放</text>
+
+    <!-- 终端 -->
+    <rect x="60" y="462" width="170" height="96" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="145" y="490" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="middle">电视 / 电脑 / 手机</text>
+    <text x="145" y="510" font-size="11.5" fill="#64748B" text-anchor="middle">Wi-Fi 或 LAN 接入</text>
+    <text x="145" y="531" font-size="11.8" fill="#B45309" text-anchor="middle">只能看组播直播</text>
+    <line x1="390" y1="510" x2="234" y2="510" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mSlate)"/>
+    <text x="248" y="501" font-size="10.8" fill="#64748B">LAN / Wi-Fi</text>
+
+    <!-- 结果 -->
+    <rect x="56" y="690" width="634" height="154" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
+    <text x="76" y="719" font-size="14.5" font-weight="700" fill="#991B1B">结果（直接双线、未隔离）</text>
+    <text x="76" y="748" font-size="13.3" fill="#92400E">△ 可看组播直播，但组播泛洪到所有 LAN 口与 Wi-Fi</text>
+    <text x="76" y="777" font-size="13.3" fill="#B91C1C">✗ 无法看回放：回看 RTSP 只走 ITV 专网，没有 itv 接口承接</text>
+    <text x="76" y="806" font-size="13.3" fill="#B91C1C">✗ 影响 Wi-Fi 网速：组播占满空口，一开电视全屋卡</text>
+
+    <!-- ================= 方案二（右） ================= -->
+    <rect x="730" y="108" width="674" height="760" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="754" y="128" width="552" height="34" rx="17" fill="#DCFCE7"/>
+    <text x="770" y="151" font-size="15.5" font-weight="700" fill="#166534">方案二 · 加入 OpenWrt：ITV 隔离 + 策略路由</text>
+    <rect x="1318" y="128" width="74" height="34" rx="17" fill="#16A34A"/>
+    <text x="1355" y="151" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">采用</text>
+    <text x="754" y="186" font-size="12.8" fill="#64748B">lan1 移出 br-lan 建独立 br-itv；组播按需转发，回看走路由表 100</text>
+
+    <!-- 光猫 -->
+    <rect x="754" y="204" width="156" height="190" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="832" y="236" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">光猫 ONT</text>
+    <text x="832" y="256" font-size="12" fill="#64748B" text-anchor="middle">桥接模式 · 零改动</text>
+    <rect x="770" y="278" width="124" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="832" y="300" font-size="12.8" fill="#1E40AF" text-anchor="middle">LAN1（上网）</text>
+    <rect x="770" y="336" width="124" height="34" rx="8" fill="#FEF3C7" stroke="#FDE68A"/>
+    <text x="832" y="358" font-size="12.8" fill="#92400E" text-anchor="middle">LAN2（iTV）</text>
+
+    <!-- 路由器 -->
+    <rect x="1012" y="196" width="364" height="482" rx="14" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+    <text x="1194" y="226" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">路由器（Redmi AX6）</text>
+    <text x="1194" y="247" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">OpenWrt 24.10.8 · fw4</text>
+
+    <!-- 外部连线：光猫 → 路由器 -->
+    <line x1="910" y1="297" x2="1028" y2="297" stroke="#2563EB" stroke-width="2.5" marker-end="url(#mBlue)"/>
+    <text x="920" y="288" font-size="10.8" fill="#1D4ED8">① PPPoE 上网</text>
+    <polyline points="910,353 950,353 950,372 1022,372" fill="none" stroke="#D97706" stroke-width="2.5" marker-end="url(#mAmber)"/>
+    <text x="914" y="345" font-size="10.8" fill="#B45309">② iTV 专网</text>
+
+    <!-- WAN -->
+    <rect x="1030" y="281" width="210" height="32" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="1135" y="302" font-size="12" fill="#1E40AF" text-anchor="middle">pppoe-wan（主路由表）</text>
+
+    <!-- ITV 隔离链路 -->
+    <rect x="1026" y="357" width="72" height="30" rx="7" fill="#FEF3C7" stroke="#FDE68A"/>
+    <text x="1062" y="377" font-size="12.5" font-weight="700" fill="#92400E" text-anchor="middle">lan1</text>
+    <line x1="1098" y1="372" x2="1110" y2="372" stroke="#D97706" stroke-width="2" marker-end="url(#mAmber)"/>
+    <rect x="1112" y="354" width="244" height="36" rx="8" fill="#FEF3C7" stroke="#FDE68A"/>
+    <text x="1234" y="377" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">br-itv（仅 lan1 · 克隆机顶盒 MAC）</text>
+    <line x1="1234" y1="390" x2="1234" y2="410" stroke="#16A34A" stroke-width="2" marker-end="url(#mGreen)"/>
+    <rect x="1104" y="414" width="260" height="48" rx="8" fill="#ECFDF5" stroke="#86EFAC"/>
+    <text x="1234" y="434" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">itv 接口（DHCP / IPoE）</text>
+    <text x="1234" y="452" font-size="11.3" fill="#166534" text-anchor="middle">默认路由 → 路由表 100</text>
+    <line x1="1234" y1="462" x2="1234" y2="484" stroke="#16A34A" stroke-width="2" marker-end="url(#mGreen)"/>
+    <rect x="1104" y="488" width="260" height="54" rx="8" fill="#ECFDF5" stroke="#86EFAC"/>
+    <text x="1234" y="511" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">igmpproxy 按需转发</text>
+    <text x="1234" y="530" font-size="11.3" fill="#166534" text-anchor="middle">只转发客户端点播的组播组</text>
+    <line x1="1234" y1="542" x2="1234" y2="562" stroke="#16A34A" stroke-width="2" marker-end="url(#mGreen)"/>
+
+    <rect x="1028" y="566" width="330" height="64" rx="8" fill="#F0F9FF" stroke="#93C5FD"/>
+    <text x="1193" y="584" font-size="12.3" font-weight="700" fill="#1D4ED8" text-anchor="middle">br-lan（lan2 / lan3 / Wi-Fi）</text>
+    <text x="1193" y="601" font-size="10.8" fill="#1D4ED8" text-anchor="middle">igmp_snooping · multicast_querier</text>
+    <text x="1193" y="618" font-size="10.6" fill="#1D4ED8" text-anchor="middle">Wi-Fi：组播转单播（multicast_to_unicast_all）</text>
+
+    <text x="1194" y="648" font-size="10.9" fill="#1D4ED8" text-anchor="middle">回看 RTSP：ip rule 目的回看网段 → lookup 表 100</text>
+    <text x="1194" y="664" font-size="10.9" fill="#1D4ED8" text-anchor="middle">→ br-itv → 光猫 iTV 口（默认路由由 itv DHCP 维护）</text>
+
+    <!-- 终端 -->
+    <rect x="744" y="552" width="184" height="88" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="836" y="573" font-size="12.3" font-weight="700" fill="#0F172A" text-anchor="middle">电视（Wi-Fi）</text>
+    <text x="836" y="590" font-size="12.3" font-weight="700" fill="#0F172A" text-anchor="middle">电脑（有线）</text>
+    <text x="836" y="610" font-size="12" fill="#166534" text-anchor="middle">组播直播 + 回看</text>
+    <text x="836" y="628" font-size="11" fill="#64748B" text-anchor="middle">不再收到泛洪组播</text>
+    <line x1="1028" y1="598" x2="932" y2="598" stroke="#64748B" stroke-width="2" marker-end="url(#mSlate)"/>
+    <text x="938" y="590" font-size="10.8" fill="#64748B">LAN / Wi-Fi</text>
+
+    <!-- 结果 -->
+    <rect x="744" y="692" width="640" height="152" rx="12" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.5"/>
+    <text x="764" y="720" font-size="14.5" font-weight="700" fill="#166534">结果（加入 OpenWrt 隔离后）</text>
+    <text x="764" y="749" font-size="13.2" fill="#166534">✓ 组播直播：按需转发，未点播时全屋组播 ≈ 0</text>
+    <text x="764" y="778" font-size="13.2" fill="#166534">✓ 回放可用：回看网段查表 100 走 ITV 专网，与组播同时可用</text>
+    <text x="764" y="807" font-size="13.2" fill="#166534">✓ 不泛洪、不拖 Wi-Fi：组播转单播，上网仍走主路由表</text>
+
+    <!-- 底部说明：单线复用取舍 -->
+    <rect x="36" y="886" width="1368" height="152" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+    <text x="62" y="918" font-size="16.5" font-weight="700" fill="#92400E">为什么不用单线复用？</text>
+    <text x="62" y="948" font-size="13.5" fill="#78350F">① 单线复用需要修改光猫的上网 / IPTV VLAN 与端口绑定，必须使用光猫超级密码。</text>
+    <text x="62" y="976" font-size="13.5" fill="#78350F">② 不为省一根线去改光猫配置，避免日后故障与电信装维责任不清（扯皮）；光猫全程只读、零改动。</text>
+    <text x="62" y="1004" font-size="13.5" fill="#78350F">③ 代价只是多接一根网线（光猫 LAN2 → 路由器 lan1）；路由器侧配置可备份、可验证、可回滚。</text>
+
+    <text x="40" y="1062" font-size="11.5" fill="#94A3B8">说明：图中不包含真实 MAC / STBID / 账号与节点地址；部署、验证与回滚步骤见 openwrt-iptv-playbook，本文档对应 docs/08-network-topology.md。</text>
+  </g>
+</svg>
