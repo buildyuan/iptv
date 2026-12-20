@@ -21,6 +21,16 @@
   - m3u：`https://raw.githubusercontent.com/buildyuan/iptv/main/dx.m3u`
   - txt：`https://raw.githubusercontent.com/buildyuan/iptv/main/dx.txt`
 
+## 路由器端自动更新（维护）
+
+本仓库的 `dx.txt` / `dx.m3u` 由路由器端定时任务每日自动增量更新（有变化才提交，无变化保持静默），不依赖电脑常开。
+
+- `router-scripts/`：认证重放抓取、列表解析清洗、依赖安装脚本
+- `config/`：配置模板（全占位符；真实配置、令牌与清洗规则只存路由器本地，不入库）
+- `docs/00-router-ops.md`：路由器端部署、运行与排障说明；`docs/01`–`07` 为环境、流程、经验与安全文档
+- `examples/daily-run-walkthrough.md`：从零部署到一次完整定时运行的示例
+- 协作与脱敏约定见 `AGENTS.md`
+
 ## 分组介绍
 
 共 8 个分组，顺序即播放器里的显示顺序：

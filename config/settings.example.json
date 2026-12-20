@@ -1,0 +1,9 @@
+{
+  "repo": "OWNER/REPO",
+  "branch": "main",
+  "itv_table": "100",
+  "rule_prio": "999",
+  "guard_max_add_addresses": 40,
+  "guard_max_add_channels": 20,
+  "guard_min_addresses": 50
+}
