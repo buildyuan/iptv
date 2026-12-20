@@ -73,9 +73,9 @@
 ## 11. 输出行尾与重建顺序
 
 - 现象：手改 `dx.txt` 后 m3u 不一致、或脚本在 Linux 上执行异常
-- 原因：列表产物固定为 CRLF；m3u 应由 txt 重建；仓库文本文件应为 LF
-- 处理：只通过 `build-playlist.py` 生成产物；`router-scripts/`、`docs/` 等代码文档由 `.gitattributes` 统一为 LF，
-  `dx.txt` / `dx.m3u` / `telecom.m3u` 用 `-text` 保持仓库原字节（CRLF），不要手工编辑生成物
+- 原因：m3u 应由 txt 重建；仓库文本文件应统一为 LF（2026-12-20 起全部文本含列表产物均为 LF）
+- 处理：只通过 `build-playlist.py` 生成产物；`.gitattributes` 用 `* text=auto eol=lf` 统一全部文本为 LF，
+  `dx.txt` / `dx.m3u` / `telecom.m3u` 同样存 LF，不要手工把换行改回 CRLF
 
 ## 12. 锁与原子写
 

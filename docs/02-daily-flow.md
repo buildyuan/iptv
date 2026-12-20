@@ -43,7 +43,7 @@ crond (run-daily.py)
      （`extra_backup` 对应地址插第 2 位，其余追加到末尾）
    - 基线有、抓取表没有的频道：**原样保留**（本地台、第三方源等）
    - 抓取表有、基线没有的新官方频道：追加到对应分组（组名经 `baseline_group_map` 映射）
-3. 写出 `dx.txt`（CRLF，`分组,#genre#` + `名称,地址`）并以它为准重建 `dx.m3u`（CRLF）：
+3. 写出 `dx.txt`（LF，`分组,#genre#` + `名称,地址`）并以它为准重建 `dx.m3u`（LF）：
    每个基线地址沿用原有 `catchup-source` 与 `tvg-name`；新地址回退到同频道已有回看源或 `replay_*` 规则
 4. 安全闸通过后，如果新内容与基线字节相同 → `PUSH no-change`；否则逐文件 PUT
 

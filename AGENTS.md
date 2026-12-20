@@ -19,8 +19,8 @@
 
 1. **不要手工编辑/格式化** `dx.txt`、`dx.m3u`；列表变更只能通过清洗规则 + `router-scripts/playlist/build-playlist.py`
    或路由器端定时任务产生。不要改文件名、移出根目录或更改订阅 URL 路径。
-2. `.gitattributes` 对 `dx.txt` / `dx.m3u` / `telecom.m3u` 使用 `-text`，**禁止**添加会改变其换行字节的规则
-   （如全局 `* text=auto eol=lf`）；列表产物保持 CRLF 字节。脚本与文档为 LF。
+2. `.gitattributes` 以 `* text=auto eol=lf` 统一所有文本文件为 LF；**禁止**恢复 `-text` 或任何会让仓库/工作区产出 CRLF 的规则。
+   `dx.txt`、`dx.m3u`、`telecom.m3u` 与脚本/文档一样均存 LF。
 3. 自动推送只允许写 `dx.txt` 与 `dx.m3u` 两个固定远端路径；**不得**把推送路径/文件列表改为可配置后覆盖
    代码目录（本仓库与代码同仓，令牌可写整个仓库）。
 4. 不要删除或重写 `telecom.m3u` 存档；不要覆盖根 `README.md` 的订阅说明内容（只维护新增小节）。
@@ -74,7 +74,7 @@ examples/                       daily-run-walkthrough.md（端到端示例，全
 - 不在仓库中保存运行时目录；路由器上的运行布局是 `/etc/iptv/{bin,scripts,config,last,state,logs}`，
   由 `docs/00-router-ops.md` §6.3 的拷贝步骤从本仓库文件组装（`bin/` 取自 `router-scripts/router/`、
   `scripts/` 取自 `router-scripts/playlist/`）。
-- 文件编码 UTF-8 无 BOM；脚本/文档/JSON 用 LF；订阅数据文件保持原 CRLF 字节（`.gitattributes` 已声明）。
+- 文件编码 UTF-8 无 BOM；脚本/文档/JSON 与订阅数据文件均用 LF（`.gitattributes` 已声明并强制）。
 
 ## 4. 脚本修改规范
 
@@ -105,7 +105,7 @@ examples/                       daily-run-walkthrough.md（端到端示例，全
 | `router-scripts/router/run-daily.py` | `IPTV_BASE` 下 4 个私有配置、环境变量 | `last/dx.{txt,m3u}`、`state/status.json`、`logs/iptv.log`，按需 PUT 远端（仅 `dx.txt`/`dx.m3u`） | 0 成功/跳过；1 失败 |
 | `router-scripts/router/fetch-channels.py` | `--params` JSON（`epg.node`、`tempKey`、`form.*`） | `--out` 页面 HTML；临时规则、Cookie 清理 | 0；1 认证失败；2 配置/规则失败；3 列表失败 |
 | `router-scripts/playlist/parse-channel-list.py` | 频道列表页面 HTML | `--out` 目录下 `channels.json`、`channels-{all,main}.m3u`、`channels-main.txt`（均脱敏） | 0；1 输入/解析失败；2 参数错误 |
-| `router-scripts/playlist/build-playlist.py` | `channels.json` + `--rules` JSON +（可选）`--baseline-dir` | `--out-dir` 下 `dx.txt`、`dx.m3u`（CRLF） | 0；1 输入错误；2 规则/参数错误 |
+| `router-scripts/playlist/build-playlist.py` | `channels.json` + `--rules` JSON +（可选）`--baseline-dir` | `--out-dir` 下 `dx.txt`、`dx.m3u`（LF） | 0；1 输入错误；2 规则/参数错误 |
 | `router-scripts/install/bootstrap-packages.sh` | 无（root 运行） | 装包并校验；无网络配置改动 | 0；非 0 缺失 |
 
 ### 4.3 修改约束（不得随意弱化）
@@ -116,7 +116,7 @@ examples/                       daily-run-walkthrough.md（端到端示例，全
 - **方案 B 语义**：`--baseline-dir` 必须保留基线独有频道、已有地址与顺序，只做增量补充；不要改回全量覆盖。
   `address_names` 多目标时按地址拆频道块的行为不要回退。
 - **输出格式**：`dx.txt` 为 `分组,#genre#` + `名称,地址`；`dx.m3u` 以 txt 为准重建并保留基线
-  `catchup-source` / `tvg-name`；行尾 CRLF。改前备份样例，改后核对 txt/m3u 一致性及与远端差异。
+  `catchup-source` / `tvg-name`；行尾 LF。改前备份样例，改后核对 txt/m3u 一致性及与远端差异。
 - **认证链顺序**：同一 cookie jar 先 `ValidAuthentication` 再 `getchannellist`；规则必须请求前添加、之后删除；
   不记录 `tempKey` / `form` 内容。
 - **联网写操作**：除 `run-daily.py` 正常「有变化才 PUT」外，任何新增逻辑都不得在测试中写远端；测试只用独立

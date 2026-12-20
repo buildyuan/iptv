@@ -1,14 +1,16 @@
-# 代码与新增文档统一 LF
-*.py text eol=lf
-*.sh text eol=lf
-*.json text eol=lf
-/AGENTS.md text eol=lf
-/docs/*.md text eol=lf
-/examples/*.md text eol=lf
-.gitignore text eol=lf
+# 所有受版本控制的文本文件统一 LF（仓库与工作区一致）
+* text=auto eol=lf
 .gitattributes text eol=lf
-# 订阅数据产物及原有 README 保持仓库既有字节（CRLF 等），不做换行转换
-/dx.txt -text
-/dx.m3u -text
-/telecom.m3u -text
-/README.md -text
+
+# 二进制文件禁止任何换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.7z binary
+*.pcap binary
+*.bin binary
