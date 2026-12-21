@@ -49,7 +49,8 @@ buildyuan/iptv/
 ├── AGENTS.md                      · 仓库协作总则（数据文件 + 路由器脚本）
 ├── LICENSE                        · MIT（全仓统一）
 ├── .gitignore / .gitattributes
-├── dx.txt / dx.m3u / telecom.m3u  · 订阅数据（自动生成/维护，勿手工改写格式）
+├── dx.txt / dx.m3u               · 订阅数据（自动生成/维护，勿手工改写格式）
+├── telecom.m3u                   · 历史地址归档（全部出现过地址去重、名称取最新，勿手工编辑）
 ├── config/                        · 配置模板（全占位符；真实配置本地私有）
 ├── router-scripts/
 │   ├── router/
