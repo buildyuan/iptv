@@ -28,9 +28,17 @@
 - `router-scripts/`：认证重放抓取、列表解析清洗、依赖安装脚本
 - `config/`：配置模板（全占位符；真实配置、令牌与清洗规则只存路由器本地，不入库）
 - `docs/00-router-ops.md`：路由器端部署、运行与排障说明；`docs/01`–`08` 为环境、流程、经验、安全与网络拓扑文档
-- `docs/08-network-topology.md`：光猫到路由器的网络拓扑接线图、两种接入方案对比与不采用单线复用的原因
+- `docs/08-network-topology.md`：光猫到路由器的网络拓扑接线图、两种接入方案对比（方案一可用 / 方案二推荐）与单线复用取舍
 - `examples/daily-run-walkthrough.md`：从零部署到一次完整定时运行的示例
 - 协作与脱敏约定见 `AGENTS.md`
+
+### 网络拓扑接线图（方案一可用，方案二推荐）
+
+![光猫到 OpenWrt 路由器的网络拓扑接线图](docs/images/network-topology.svg)
+
+### 与 `openwrt-iptv-pc-tools` 的脚本上下游关系
+
+![脚本与配置模板上下游关系](docs/images/script-upstream-downstream.svg)
 
 ## 分组介绍
 

@@ -18,15 +18,15 @@
 
   <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif">
     <text x="44" y="52" font-size="30" font-weight="700" fill="#0F172A">光猫 → OpenWrt 路由器：网络拓扑接线图</text>
-    <text x="44" y="82" font-size="15" fill="#64748B">两种方案的物理接线相同（两根网线），差别在路由器上是否用 OpenWrt 做 ITV 隔离与回看策略路由</text>
+    <text x="44" y="82" font-size="15" fill="#64748B">两种方案的物理接线相同（两根网线）：方案一可用（不刷机的原厂路由也能看直播）；方案二推荐（OpenWrt 做 ITV 隔离与回看路由）</text>
 
     <!-- ================= 方案一（左） ================= -->
     <rect x="36" y="108" width="674" height="760" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
-    <rect x="60" y="128" width="466" height="34" rx="17" fill="#FEE2E2"/>
-    <text x="76" y="151" font-size="15.5" font-weight="700" fill="#991B1B">方案一 · 直接双线连接（未做 ITV 隔离）</text>
-    <rect x="540" y="128" width="98" height="34" rx="17" fill="#DC2626"/>
-    <text x="589" y="151" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">不采用</text>
-    <text x="60" y="186" font-size="12.8" fill="#64748B">lan1 与 lan2 / lan3 / Wi-Fi 同桥在 br-lan：光猫 iTV 口的组播直接泛洪到整个局域网</text>
+    <rect x="60" y="128" width="466" height="34" rx="17" fill="#E0F2FE"/>
+    <text x="76" y="151" font-size="15.5" font-weight="700" fill="#075985">方案一 · 直接双线连接（未做 ITV 隔离）</text>
+    <rect x="540" y="128" width="98" height="34" rx="17" fill="#0284C7"/>
+    <text x="589" y="151" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">可用</text>
+    <text x="60" y="186" font-size="12.8" fill="#64748B">lan1 与 lan2 / lan3 / Wi-Fi 同在 br-lan（原厂路由不刷机即如此）：iTV 组播泛洪到整个局域网</text>
 
     <!-- 光猫 -->
     <rect x="60" y="204" width="156" height="190" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
@@ -40,7 +40,7 @@
     <!-- 路由器 -->
     <rect x="318" y="196" width="352" height="470" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
     <text x="494" y="226" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">路由器（Redmi AX6）</text>
-    <text x="494" y="247" font-size="12.5" fill="#64748B" text-anchor="middle">OpenWrt 仅作普通交换 / 桥接</text>
+    <text x="494" y="247" font-size="12.5" fill="#64748B" text-anchor="middle">路由器仅作普通交换 / 桥接（原厂系统或 OpenWrt 均可）</text>
     <text x="336" y="300" font-size="12.5" fill="#1E40AF">WAN（PPPoE 上网）</text>
 
     <!-- 外部连线：光猫 → 路由器 -->
@@ -78,18 +78,18 @@
     <text x="248" y="501" font-size="10.8" fill="#64748B">LAN / Wi-Fi</text>
 
     <!-- 结果 -->
-    <rect x="56" y="690" width="634" height="154" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
-    <text x="76" y="719" font-size="14.5" font-weight="700" fill="#991B1B">结果（直接双线、未隔离）</text>
-    <text x="76" y="748" font-size="13.3" fill="#92400E">△ 可看组播直播，但组播泛洪到所有 LAN 口与 Wi-Fi</text>
-    <text x="76" y="777" font-size="13.3" fill="#B91C1C">✗ 无法看回放：回看 RTSP 只走 ITV 专网，没有 itv 接口承接</text>
-    <text x="76" y="806" font-size="13.3" fill="#B91C1C">✗ 影响 Wi-Fi 网速：组播占满空口，一开电视全屋卡</text>
+    <rect x="56" y="690" width="634" height="154" rx="12" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+    <text x="76" y="719" font-size="14.5" font-weight="700" fill="#075985">结果（方案一：直接双线、未隔离 · 可用）</text>
+    <text x="76" y="748" font-size="13.3" fill="#0369A1">✓ 可看组播直播：不刷机、原厂路由系统也能用，至少解决看直播</text>
+    <text x="76" y="777" font-size="13.3" fill="#92400E">△ 组播泛洪到所有 LAN 口与 Wi-Fi，一开电视全屋占空口</text>
+    <text x="76" y="806" font-size="13.3" fill="#B91C1C">✗ 无法看回放：回看 RTSP 只走 ITV 专网，没有 itv 接口承接</text>
 
     <!-- ================= 方案二（右） ================= -->
     <rect x="730" y="108" width="674" height="760" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
     <rect x="754" y="128" width="552" height="34" rx="17" fill="#DCFCE7"/>
     <text x="770" y="151" font-size="15.5" font-weight="700" fill="#166534">方案二 · 加入 OpenWrt：ITV 隔离 + 策略路由</text>
     <rect x="1318" y="128" width="74" height="34" rx="17" fill="#16A34A"/>
-    <text x="1355" y="151" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">采用</text>
+    <text x="1355" y="151" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">推荐</text>
     <text x="754" y="186" font-size="12.8" fill="#64748B">lan1 移出 br-lan 建独立 br-itv；组播按需转发，回看走路由表 100</text>
 
     <!-- 光猫 -->
