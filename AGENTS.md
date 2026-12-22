@@ -115,7 +115,7 @@ examples/                       daily-run-walkthrough.md（端到端示例，全
 
 | 脚本 | 输入 | 输出 / 副作用 | 退出码 |
 |---|---|---|---|
-| `router-scripts/router/run-daily.py` | `IPTV_BASE` 下 4 个私有配置、环境变量 | `last/dx.{txt,m3u}`、`state/status.json`、`logs/iptv.log`，按需 PUT 远端（仅 `dx.txt`/`dx.m3u`） | 0 成功/跳过；1 失败 |
+| `router-scripts/router/run-daily.py` | `IPTV_BASE` 下 4 个私有配置、环境变量 | `last/dx.{txt,m3u}`、`state/status.json`、`state/history.jsonl`、`logs/iptv.log`，按需 PUT 远端（仅 `dx.txt`/`dx.m3u`；顺序 dx.m3u→dx.txt，推后回读校验） | 0 成功/跳过；1 失败 |
 | `router-scripts/router/fetch-channels.py` | `--params` JSON（`epg.node`、`tempKey`、`form.*`） | `--out` 页面 HTML；临时规则、Cookie 清理 | 0；1 认证失败；2 配置/规则失败；3 列表失败 |
 | `router-scripts/playlist/parse-channel-list.py` | 频道列表页面 HTML | `--out` 目录下 `channels.json`、`channels-{all,main}.m3u`、`channels-main.txt`（均脱敏） | 0；1 输入/解析失败；2 参数错误 |
 | `router-scripts/playlist/build-playlist.py` | `channels.json` + `--rules` JSON +（可选）`--baseline-dir` | `--out-dir` 下 `dx.txt`、`dx.m3u`（LF） | 0；1 输入错误；2 规则/参数错误 |
@@ -125,7 +125,9 @@ examples/                       daily-run-walkthrough.md（端到端示例，全
 
 - **安全闸**：`guard_min_addresses` / `guard_max_add_*` 是防止写坏远端的最后屏障，保持可配置；调阈值需说明理由，
   不得放宽为「输出为空也推送」。`status.json` 字段保持向后兼容（`ok`、`time`、`stage`/`error`、`updated`、
-  `channels`、`addrs`、`groups`）。
+  `channels`、`addrs`、`groups`），2026-12-22 起新增 `last_ok_time`、`last_attempt_time`、`duration_ms`、
+  `sha256`、`next_retry`、`error_class`（失败时 `last_ok_time` 保留最近成功时间）；外部步骤重试最多 3 次
+  （`IPTV_RETRY_DELAYS` 默认 `30,60,120` 秒 + 抖动），认证/配置错误不重试。
 - **方案 B 语义**：`--baseline-dir` 必须保留基线独有频道、已有地址与顺序，只做增量补充；不要改回全量覆盖。
   `address_names` 多目标时按地址拆频道块的行为不要回退。
 - **输出格式**：`dx.txt` 为 `分组,#genre#` + `名称,地址`；`dx.m3u` 以 txt 为准重建并保留基线

@@ -9,12 +9,22 @@
   4. build-playlist.py --baseline-dir 按本地规则增量清洗 → 临时目录的新 dx.txt / dx.m3u
   5. 安全闸：新地址/频道数不得少于基线、也不得异常暴增；不通过则中止且不改远程仓库
   6. 与远程基线比较，仅当内容变化时用内容 API（PUT contents）更新发生变化的文件
-  7. 保存 last 缓存、state/status.json，全程写 logs/iptv.log
+  7. 保存 last 缓存、state/status.json、state/history.jsonl，全程写 logs/iptv.log
+
+2026-12-22 加固（参考 rtp2httpd 的退避重试 / 失败保留旧数据 / 可观测思路）：
+  - 拉基线、抓官方列表、推送三类外部操作各有最多 3 次退避重试（默认 30/60/120 秒 + 20% 随机抖动，
+    IPTV_RETRY_DELAYS 环境变量可覆盖）；认证失败（FAIL_AUTH/FAIL_CONFIG）不重试、单独标记为 auth/config
+  - 抓取工具自适应：curl 优先，GET 缺失时回退 wget / uclient-fetch（PUT 仍依赖 curl 并明确报错）
+  - 推送顺序固定 dx.m3u -> dx.txt，逐个 PUT 后立即回读校验字节一致，不一致/失败触发重试
+  - status.json 增加 last_ok_time / last_attempt_time / duration_ms / sha256 / next_retry / error_class，
+    失败时保留最近成功时间；state/history.jsonl 追加每次运行摘要（>256KB 截取最近 200 行）
+  - 支持 --retry-if-needed：仅当今天还没有成功记录才执行（供 03:40/04:40 补跑 cron 使用）
 
 可配置项（环境变量，均有默认值）：
   IPTV_BASE       运行目录，默认 /etc/iptv
   IPTV_WORK       临时工作目录，默认 /tmp/iptv_run（运行时自动清理）
   GITEE_API_BASE  内容 API 前缀，默认 https://gitee.com/api/v5
+  IPTV_RETRY_DELAYS 重试等待秒数，逗号分隔，默认 30,60,120
 
 运行目录布局（IPTV_BASE 下）：
   config/settings.json          仓库、分支、路由表号、规则优先级与安全闸阈值
@@ -31,8 +41,10 @@
 安全：令牌只从 config/gitee.token 读取，不写入日志/argv；异常信息中出现令牌会被遮蔽。
 """
 import base64
+import hashlib
 import json
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -58,7 +70,11 @@ PARAMS_FILE = os.path.join(CFG, "stb-auth-params.json")
 RULES_FILE = os.path.join(CFG, "playlist-rules.json")
 LOG_FILE = os.path.join(LOGS, "iptv.log")
 STATUS_FILE = os.path.join(STATE, "status.json")
+HISTORY_FILE = os.path.join(STATE, "history.jsonl")
 UA = "iptv-router/1.0"
+
+# 补跑 cron 时隙（与 crontab 中 03:00 / 03:40 / 04:40 对应）
+RETRY_SLOTS = [(3, 0), (3, 40), (4, 40)]
 
 # 安全闸默认阈值（可在 settings.json 用同名键覆盖）
 DEFAULT_GUARD = {
@@ -67,6 +83,28 @@ DEFAULT_GUARD = {
     "guard_min_addresses": 50,
 }
 PLACEHOLDER_MARKERS = ("OWNER/REPO", "YOUR_", "REPLACE", "CHANGE_ME")
+
+
+class StageError(RuntimeError):
+    """带错误分类与是否可重试标记的阶段异常"""
+
+    def __init__(self, msg, error_class="internal", retryable=True):
+        RuntimeError.__init__(self, msg)
+        self.error_class = error_class
+        self.retryable = retryable
+
+
+def _retry_delays():
+    raw = os.environ.get("IPTV_RETRY_DELAYS") or "30,60,120"
+    out = []
+    for part in raw.split(","):
+        try:
+            v = float(part.strip())
+            if v >= 0:
+                out.append(v)
+        except ValueError:
+            pass
+    return tuple(out) if out else (30.0, 60.0, 120.0)
 
 
 def log(msg):
@@ -94,12 +132,46 @@ def rotate_log():
         pass
 
 
+def load_prev_status():
+    try:
+        with open(STATUS_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
 def write_status(obj):
     os.makedirs(STATE, exist_ok=True)
     tmp = STATUS_FILE + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
     os.replace(tmp, STATUS_FILE)
+
+
+def append_history(obj):
+    os.makedirs(STATE, exist_ok=True)
+    try:
+        with open(HISTORY_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+        if os.path.getsize(HISTORY_FILE) > 256 * 1024:
+            with open(HISTORY_FILE, encoding="utf-8", errors="replace") as f:
+                lines = f.read().splitlines()
+            with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines[-200:]) + "\n")
+    except OSError:
+        pass
+
+
+def next_retry_str(now=None):
+    """下一次补跑时隙（今天更晚的 03:00/03:40/04:40，否则明天 03:00）"""
+    st = now or time.localtime()
+    now_ts = time.mktime(st)
+    for h, m in RETRY_SLOTS:
+        t = time.mktime((st.tm_year, st.tm_mon, st.tm_mday, h, m, 0, 0, 0, -1))
+        if t > now_ts:
+            return time.strftime("%Y-%m-%d %H:%M", time.localtime(t))
+    t = time.mktime((st.tm_year, st.tm_mon, st.tm_mday + 1, 3, 0, 0, 0, 0, -1))
+    return time.strftime("%Y-%m-%d %H:%M", time.localtime(t))
 
 
 def run(cmd, timeout=90):
@@ -114,24 +186,49 @@ def run(cmd, timeout=90):
     )
 
 
-def curl_bytes(args, timeout=30):
-    rc, out, err = run(["curl", "-sS", "-m", str(timeout), "-A", UA] + list(args), timeout + 15)
-    return rc, out, err
+def _which(name):
+    for d in ("/usr/sbin", "/usr/bin", "/sbin", "/bin"):
+        p = os.path.join(d, name)
+        if os.path.exists(p) and os.access(p, os.X_OK):
+            return p
+    return shutil.which(name)
+
+
+def http_get(url, timeout=25):
+    """HTTP GET 文本：curl 优先，缺失时回退 wget / uclient-fetch"""
+    curl = _which("curl")
+    if curl:
+        return run([curl, "-sS", "-L", "-m", str(timeout), "-A", UA, url], timeout + 15)
+    for tool in ("wget", "uclient-fetch"):
+        exe = _which(tool)
+        if exe:
+            cmd = [exe, "-q", "-T", str(timeout), "-O", "-", url]
+            return run(cmd, timeout + 15)
+    raise StageError("no HTTP tool (curl/wget/uclient-fetch)", "tool", retryable=False)
+
+
+def http_put_json(url, payload_path, timeout=45):
+    curl = _which("curl")
+    if not curl:
+        raise StageError("curl not found; PUT requires curl", "tool", retryable=False)
+    return run([curl, "-sS", "-m", str(timeout), "-A", UA,
+                "-X", "PUT", "-H", "Content-Type: application/json",
+                "--data-binary", "@" + payload_path, "-w", "\n%{http_code}", url], timeout + 15)
 
 
 def contents_url(repo, path):
     return "%s/repos/%s/contents/%s" % (API_BASE, repo, path)
 
 
-def fetch_remote(repo, branch, path):
-    rc, out, err = curl_bytes([contents_url(repo, path) + "?ref=" + branch], timeout=25)
+def fetch_remote(repo, branch, path, timeout=25):
+    rc, out, err = http_get(contents_url(repo, path) + "?ref=" + branch, timeout=timeout)
     if rc != 0:
-        raise RuntimeError("curl rc=%d %s" % (rc, err.strip()[:120]))
+        raise RuntimeError("get %s rc=%d %s" % (path, rc, err.strip()[:120]))
     try:
         j = json.loads(out)
         return base64.b64decode(j["content"]), j["sha"]
     except Exception:
-        raise RuntimeError("bad content api response")
+        raise RuntimeError("bad content api response for %s" % path)
 
 
 def put_remote(repo, branch, path, content, sha, message, token):
@@ -146,20 +243,16 @@ def put_remote(repo, branch, path, content, sha, message, token):
     with open(pf, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False)
     try:
-        rc, out, err = curl_bytes([
-            "-X", "PUT", "-H", "Content-Type: application/json",
-            "--data-binary", "@" + pf, "-w", "\n%{http_code}",
-            contents_url(repo, path),
-        ], timeout=45)
+        rc, out, err = http_put_json(contents_url(repo, path), pf)
     finally:
         try:
             os.remove(pf)
         except OSError:
             pass
     body, _, code = out.rpartition("\n")
-    ok = rc == 0 and code.strip() in ("200", "201")
-    if not ok:
-        raise RuntimeError("push %s failed http=%s rc=%d" % (path, code.strip(), rc))
+    code = code.strip()
+    if not (rc == 0 and code in ("200", "201")):
+        raise RuntimeError("push %s failed http=%s rc=%d %s" % (path, code, rc, err.strip()[:80]))
     # 确认响应里是文件对象（含 sha）而非错误 message
     try:
         j = json.loads(body)
@@ -188,10 +281,39 @@ def count_dx(raw):
 
 def reject_placeholder(value, what):
     if not value:
-        raise RuntimeError("%s 未配置" % what)
+        raise StageError("%s 未配置" % what, "config", retryable=False)
     up = value.upper()
     if any(m in up for m in PLACEHOLDER_MARKERS):
-        raise RuntimeError("%s 仍为占位符，请先在私有配置中填写真实值" % what)
+        raise StageError("%s 仍为占位符，请先在私有配置中填写真实值" % what, "config", retryable=False)
+
+
+def classify_fetch(out, err, rc):
+    text = (out or "") + "\n" + (err or "")
+    for tag, cls in (("FAIL_AUTH", "auth"), ("FAIL_CONFIG", "config"),
+                     ("FAIL_RULE", "rule"), ("FAIL_LIST", "list")):
+        if tag in text:
+            return cls
+    return "fetch" if rc else None
+
+
+def with_retries(label, fn, delays=None):
+    """对可重试阶段执行最多 len(delays)+1 次尝试；StageError(retryable=False) 直接抛出"""
+    delays = _retry_delays() if delays is None else delays
+    last = None
+    for attempt in range(len(delays) + 1):
+        try:
+            return fn(attempt)
+        except Exception as e:
+            last = e
+            if isinstance(e, StageError) and not e.retryable:
+                raise
+            if attempt >= len(delays):
+                break
+            wait = float(delays[attempt]) * (0.8 + 0.4 * random.random())
+            log("RETRY %s attempt=%d/%d wait=%.0fs err=%s" %
+                (label, attempt + 1, len(delays) + 1, wait, str(e)[:120]))
+            time.sleep(wait)
+    raise last
 
 
 def main():
@@ -199,6 +321,12 @@ def main():
     os.makedirs(LAST, exist_ok=True)
     os.makedirs(STATE, exist_ok=True)
     rotate_log()
+
+    if "--retry-if-needed" in sys.argv[1:]:
+        prev = load_prev_status()
+        if (prev.get("last_ok_time") or "").startswith(time.strftime("%Y-%m-%d")):
+            log("SKIP already-ok-today (last_ok_time=%s)" % prev.get("last_ok_time"))
+            return 0
 
     # 单实例锁（mkdir 原子）；超过 2 小时的锁视为残留进程遗留
     try:
@@ -219,14 +347,30 @@ def main():
         log("SKIP already-running")
         return 0
 
+    t_start = time.time()
+    prev_status = load_prev_status()
     stage = "init"
-    updated = []
+    updated = []          # 已成功 PUT 的文件（跨重试保留）
+    baseline_source = ""
+    new = {}
+
+    def base_status(ok):
+        return {
+            "ok": ok,
+            "time": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "last_attempt_time": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "last_ok_time": time.strftime("%Y-%m-%d %H:%M:%S") if ok else (prev_status.get("last_ok_time") or ""),
+            "duration_ms": int((time.time() - t_start) * 1000),
+            "baseline_source": baseline_source,
+            "updated": list(updated),
+        }
+
     try:
         settings = json.load(open(SETTINGS_FILE, encoding="utf-8"))
         repo = str(settings.get("repo", "")).strip()
         reject_placeholder(repo, "settings.repo")
         if "/" not in repo:
-            raise RuntimeError("settings.repo 应为 owner/repo 形式")
+            raise StageError("settings.repo 应为 owner/repo 形式", "config", retryable=False)
         branch = str(settings.get("branch", "main")).strip() or "main"
         table = str(settings.get("itv_table", "100"))
         prio = str(settings.get("rule_prio", "999"))
@@ -235,11 +379,11 @@ def main():
             if k in settings:
                 guard[k] = int(settings[k])
         if not os.path.exists(PARAMS_FILE):
-            raise RuntimeError("missing auth params file")
+            raise StageError("missing auth params file", "config", retryable=False)
         if not os.path.exists(RULES_FILE):
-            raise RuntimeError("missing playlist rules file")
+            raise StageError("missing playlist rules file", "config", retryable=False)
         if not os.path.exists(TOKEN_FILE):
-            raise RuntimeError("missing token file")
+            raise StageError("missing token file", "config", retryable=False)
 
         if os.path.isdir(WORK):
             shutil.rmtree(WORK, ignore_errors=True)
@@ -247,46 +391,56 @@ def main():
             os.makedirs(os.path.join(WORK, d), exist_ok=True)
         log("START")
 
-        # 1. 基线：远端仓库现有 dx.txt / dx.m3u，失败回退 last 缓存
+        # 1. 基线：远端仓库 dx.txt / dx.m3u（带退避重试），全部失败才回退 last 缓存
         stage = "baseline"
-        baseline_source = "remote"
-        base = {}
-        for name in ("dx.txt", "dx.m3u"):
-            dest = os.path.join(WORK, "baseline", name)
-            try:
+        def fetch_baseline(attempt):
+            got = {}
+            for name in ("dx.txt", "dx.m3u"):
                 raw, _sha = fetch_remote(repo, branch, name)
                 if not raw:
-                    raise RuntimeError("empty remote file")
-                with open(dest, "wb") as f:
-                    f.write(raw)
-                base[name] = raw
-            except Exception as e:
-                log("WARN baseline %s remote failed: %s" % (name, str(e)[:120]))
-                baseline_source = "last"
+                    raise RuntimeError("empty remote file %s" % name)
+                got[name] = raw
+            return got
+        try:
+            base = with_retries("baseline", fetch_baseline)
+            baseline_source = "remote"
+        except Exception as e:
+            log("WARN baseline remote failed after retries: %s" % str(e)[:160])
+            baseline_source = "last"
+            base = {}
+            for name in ("dx.txt", "dx.m3u"):
                 cached = os.path.join(LAST, name)
                 if not os.path.exists(cached):
-                    raise RuntimeError("no baseline for %s and no last cache" % name)
-                shutil.copyfile(cached, dest)
-                with open(dest, "rb") as f:
+                    raise StageError("no baseline for %s and no last cache" % name, "baseline")
+                with open(cached, "rb") as f:
                     base[name] = f.read()
+        for name in ("dx.txt", "dx.m3u"):
+            with open(os.path.join(WORK, "baseline", name), "wb") as f:
+                f.write(base[name])
         log("BASELINE source=%s txt=%s m3u=%s" % (baseline_source, len(base["dx.txt"]), len(base["dx.m3u"])))
 
-        # 2. 本机重放拉取官方频道列表
+        # 2. 本机重放拉取官方频道列表（认证失败不重试；网络/列表失败退避重试）
         stage = "fetch"
         list_html = os.path.join(WORK, "list.html")
-        rc, out, err = run([
-            sys.executable or "/usr/bin/python3",
-            os.path.join(BIN, "fetch-channels.py"),
-            "--params", PARAMS_FILE,
-            "--out", list_html,
-            "--table", table,
-            "--prio", prio,
-            "--workdir", os.path.join(WORK, "fetch"),
-        ], timeout=90)
-        tail = " | ".join([l for l in (out + "\n" + err).splitlines() if l.strip()][-4:])
+        def try_fetch(attempt):
+            rc, out, err = run([
+                sys.executable or "/usr/bin/python3",
+                os.path.join(BIN, "fetch-channels.py"),
+                "--params", PARAMS_FILE,
+                "--out", list_html,
+                "--table", table,
+                "--prio", prio,
+                "--workdir", os.path.join(WORK, "fetch"),
+            ], timeout=90)
+            text = out + "\n" + err
+            tail = " | ".join([l for l in text.splitlines() if l.strip()][-4:])
+            if rc != 0 or not os.path.exists(list_html):
+                cls = classify_fetch(out, err, rc) or "fetch"
+                retryable = cls not in ("auth", "config")
+                raise StageError("FETCH rc=%d %s" % (rc, tail[:300]), cls, retryable=retryable)
+            return rc, tail
+        rc, tail = with_retries("fetch", try_fetch)
         log("FETCH rc=%d %s" % (rc, tail[:300]))
-        if rc != 0 or not os.path.exists(list_html):
-            raise RuntimeError("fetch failed rc=%d %s" % (rc, tail[:160]))
 
         # 3. 解析频道列表页面
         stage = "parse"
@@ -299,7 +453,7 @@ def main():
         log("PARSE rc=%d %s" % (rc, tail[:260]))
         ch_path = os.path.join(WORK, "parsed", "channels.json")
         if rc != 0 or not os.path.exists(ch_path):
-            raise RuntimeError("parse failed rc=%d" % rc)
+            raise StageError("parse failed rc=%d" % rc, "parse")
 
         # 4. 清洗并做基线增量合并
         stage = "build"
@@ -316,7 +470,7 @@ def main():
         new_txt_p = os.path.join(WORK, "out", "dx.txt")
         new_m3u_p = os.path.join(WORK, "out", "dx.m3u")
         if rc != 0 or not os.path.exists(new_txt_p) or not os.path.exists(new_m3u_p):
-            raise RuntimeError("build failed rc=%d" % rc)
+            raise StageError("build failed rc=%d" % rc, "build")
         with open(new_txt_p, "rb") as f:
             new_txt = f.read()
         with open(new_m3u_p, "rb") as f:
@@ -328,35 +482,41 @@ def main():
         bc, nc = count_dx(base["dx.txt"]), count_dx(new["dx.txt"])
         log("GUARD base=%s new=%s" % (bc, nc))
         if nc["addrs"] < bc["addrs"] or nc["channels"] < bc["channels"]:
-            raise RuntimeError("output shrank vs baseline")
+            raise StageError("output shrank vs baseline", "guard")
         if nc["addrs"] > bc["addrs"] + guard["guard_max_add_addresses"] or \
                 nc["channels"] > bc["channels"] + guard["guard_max_add_channels"]:
-            raise RuntimeError("output grew abnormally")
+            raise StageError("output grew abnormally", "guard")
         if nc["groups"] < 1 or nc["addrs"] < guard["guard_min_addresses"]:
-            raise RuntimeError("output structure invalid")
+            raise StageError("output structure invalid", "guard")
 
-        # 6. 推送（仅变化文件；PUT 前重新取远端 sha 并比对）
+        # 6. 推送（仅变化文件；固定先 dx.m3u 后 dx.txt，每次 PUT 后回读校验，失败退避重试）
         stage = "push"
         with open(TOKEN_FILE, encoding="utf-8") as f:
             token = f.read().strip()
         reject_placeholder(token, "token")
-        changed = [n for n in ("dx.txt", "dx.m3u") if new[n] != base[n]]
+        changed = [n for n in ("dx.m3u", "dx.txt") if new[n] != base[n]]
         if not changed:
             log("PUSH no-change")
         else:
             msg = "chore: auto-update dx.txt / dx.m3u (%s)" % time.strftime("%Y-%m-%d")
-            for name in changed:
-                content = new[name]
-                try:
+            def push_all(attempt):
+                for name in changed:
+                    content = new[name]
                     cur_raw, cur_sha = fetch_remote(repo, branch, name)
                     if cur_raw == content:
                         log("PUSH %s already-up-to-date" % name)
+                        if name not in updated:
+                            updated.append(name)
                         continue
-                except Exception as e:
-                    raise RuntimeError("fetch current %s failed: %s" % (name, str(e)[:100]))
-                put_remote(repo, branch, name, content, cur_sha, msg, token)
-                updated.append(name)
-                log("PUSH %s OK sha_old=%s" % (name, cur_sha[:10]))
+                    put_remote(repo, branch, name, content, cur_sha, msg, token)
+                    chk_raw, _ = fetch_remote(repo, branch, name)
+                    if chk_raw != content:
+                        raise RuntimeError("verify mismatch after put %s" % name)
+                    if name not in updated:
+                        updated.append(name)
+                    log("PUSH %s OK sha_old=%s" % (name, cur_sha[:10]))
+                return list(updated)
+            updated = with_retries("push", push_all)
 
         # 7. 保存 last 缓存与状态
         stage = "save"
@@ -365,17 +525,24 @@ def main():
             with open(tmp, "wb") as f:
                 f.write(new[name])
             os.replace(tmp, os.path.join(LAST, name))
-        status = {
-            "ok": True,
-            "time": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "baseline_source": baseline_source,
+        status = base_status(True)
+        status.update({
             "updated": updated,
             "channels": nc["channels"],
             "addrs": nc["addrs"],
             "groups": nc["groups"],
-        }
+            "sha256": {n: hashlib.sha256(new[n]).hexdigest() for n in ("dx.txt", "dx.m3u")},
+            "next_retry": "",
+            "error_class": "",
+        })
         write_status(status)
-        log("DONE updated=%s channels=%d addrs=%d" % (",".join(updated) or "none", nc["channels"], nc["addrs"]))
+        append_history({
+            "ts": status["time"], "ok": True, "duration_ms": status["duration_ms"],
+            "baseline_source": baseline_source, "updated": updated,
+            "channels": nc["channels"], "addrs": nc["addrs"], "groups": nc["groups"],
+        })
+        log("DONE updated=%s channels=%d addrs=%d duration_ms=%d" %
+            (",".join(updated) or "none", nc["channels"], nc["addrs"], status["duration_ms"]))
         return 0
     except Exception as e:
         msg = "%s: %s" % (type(e).__name__, str(e)[:200])
@@ -386,17 +553,24 @@ def main():
                 msg = msg.replace(tok, "***")
         except Exception:
             pass
-        log("FAIL stage=%s %s" % (stage, msg))
+        err_class = getattr(e, "error_class", None) or ("internal")
+        log("FAIL stage=%s class=%s %s" % (stage, err_class, msg))
         try:
-            write_status({
-                "ok": False,
-                "time": time.strftime("%Y-%m-%d %H:%M:%S"),
+            st = base_status(False)
+            st.update({
                 "stage": stage,
                 "error": msg,
-                "updated": updated,
+                "error_class": err_class,
+                "updated": list(updated),
+                "next_retry": next_retry_str(),
             })
-        except Exception:
-            pass
+            write_status(st)
+            append_history({
+                "ts": st["time"], "ok": False, "stage": stage, "error_class": err_class,
+                "duration_ms": st["duration_ms"], "error": msg[:160],
+            })
+        except Exception as e2:
+            log("STATUS_WRITE_ERR %s: %s" % (type(e2).__name__, str(e2)[:160]))
         return 1
     finally:
         shutil.rmtree(WORK, ignore_errors=True)

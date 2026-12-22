@@ -6,8 +6,15 @@ OpenWrt 使用 procd 管理 BusyBox crond，读 `/etc/crontabs/root`。推荐条
 
 ```cron
 0 3 * * * /usr/bin/python3 /etc/iptv/bin/run-daily.py >> /etc/iptv/logs/cron.log 2>&1
+40 3 * * * /usr/bin/python3 /etc/iptv/bin/run-daily.py --retry-if-needed >> /etc/iptv/logs/cron.log 2>&1
+40 4 * * * /usr/bin/python3 /etc/iptv/bin/run-daily.py --retry-if-needed >> /etc/iptv/logs/cron.log 2>&1
 ```
 
+- 03:00 为主任务；03:40 / 04:40 为**补跑**：带 `--retry-if-needed`，仅当 `status.json` 的
+  `last_ok_time` 不是今天才真正执行，今天已成功则输出 `SKIP already-ok-today` 直接返回 0。
+- 单次运行内部还会对「拉基线 / 抓官方列表 / 推送」各做最多 3 次退避重试（默认 30/60/120 秒 + 随机抖动，
+  环境变量 `IPTV_RETRY_DELAYS` 可覆盖）；`FAIL_AUTH`/`FAIL_CONFIG` 认证配置类错误不重试并立即标记
+  `error_class=auth/config`。
 - 修改后执行 `/etc/init.d/cron restart`（或 `reload`），确认 `ps | grep crond` 存在。
 - 使用绝对路径：cron 默认 `PATH` 很短；`run-daily.py` 内部已补 `PATH=/usr/sbin:/usr/bin:/sbin:/bin:…`，
   但 `python3` 本身仍建议绝对路径。
@@ -20,7 +27,8 @@ OpenWrt 使用 procd 管理 BusyBox crond，读 `/etc/crontabs/root`。推荐条
 |---|---|---|
 | `logs/iptv.log` | 每阶段一行摘要（`START`/`BASELINE`/`FETCH`/`PARSE`/`BUILD`/`GUARD`/`PUSH`/`DONE`/`FAIL`） | 超过 256 KB 自动只保留最近 500 行 |
 | `logs/cron.log` | 每日 cron 执行时 stdout 的追加输出（与 iptv.log 内容相同） | 手动按需清理；增长很慢（约每天十几行） |
-| `state/status.json` | 最近一次运行结果摘要 | 原子替换写入 |
+| `state/status.json` | 最近一次运行结果摘要（失败时保留 `last_ok_time`） | 原子替换写入 |
+| `state/history.jsonl` | 每次运行一行摘要（时间/成败/阶段/耗时/更新文件），便于看趋势 | 追加写；超 256 KB 截取最近 200 行 |
 
 `status.json` 成功示例：
 
@@ -28,11 +36,17 @@ OpenWrt 使用 procd 管理 BusyBox crond，读 `/etc/crontabs/root`。推荐条
 {
  "ok": true,
  "time": "1970-01-01 03:00:02",
+ "last_ok_time": "1970-01-01 03:00:02",
+ "last_attempt_time": "1970-01-01 03:00:02",
+ "duration_ms": 0,
  "baseline_source": "remote",
  "updated": [],
  "channels": 0,
  "addrs": 0,
- "groups": 0
+ "groups": 0,
+ "sha256": {"dx.txt": "…", "dx.m3u": "…"},
+ "next_retry": "",
+ "error_class": ""
 }
 ```
 
@@ -42,18 +56,25 @@ OpenWrt 使用 procd 管理 BusyBox crond，读 `/etc/crontabs/root`。推荐条
 {
  "ok": false,
  "time": "1970-01-01 03:00:01",
+ "last_ok_time": "1970-01-01 03:00:00",
+ "last_attempt_time": "1970-01-01 03:00:01",
+ "duration_ms": 0,
  "stage": "fetch",
- "error": "RuntimeError: fetch failed rc=1 FAIL_AUTH rc=0 size=0000",
- "updated": []
+ "error": "StageError: FETCH rc=1 … FAIL_AUTH rc=0 size=0000",
+ "error_class": "auth",
+ "updated": [],
+ "next_retry": "1970-01-01 03:40"
 }
 ```
 
-判断规则：`ok=true` 且 `updated=[]` 表示无变化；`updated=["dx.txt","dx.m3u"]` 表示已推送；`ok=false` 看
-`stage` 与 `error`。
+判断规则：`ok=true` 且 `updated=[]` 表示无变化；`updated=["dx.m3u","dx.txt"]` 表示已推送（按此顺序逐个 PUT
+并回读校验）；`ok=false` 看 `stage`、`error_class`（`auth`/`config`/`fetch`/`guard`/`push` 等）与 `next_retry`；
+`last_ok_time` 始终保留最近一次成功时间，可用于判断是否已超过 24 小时未成功。
 
 ## 3. 日志格式约定
 
 - 每行：`YYYY-MM-DD HH:MM:SS <TAG> ...`（本地时间）
+- `RETRY <阶段> attempt=n/m wait=Ns err=...` 表示阶段重试；`FAIL stage=... class=<error_class> ...` 表示失败
 - `FETCH` 行只输出状态标记：`AUTH_OK=1`、`SIZE=<字节>`、`CHANNELCOUNT=<数字>`、`FETCH_OK=1`；失败为
   `FAIL_AUTH` / `FAIL_LIST` / `FAIL_RULE`
 - `BUILD` 行输出规则摘要与 `CHANNELS=... ADDRS=... GROUPS=...`
@@ -92,5 +113,6 @@ rm -f /tmp/crontab.bak /tmp/cron_probe.out
 - 本仓库不内置外部推送告警；最直接的“告警”是 `status.json` 的 `ok=false` 与 `logs/iptv.log` 的 `FAIL`
 - 可选扩展（自行评估开销）：失败时将 `status.json` 附带说明提交到另一个私有仓库/分支、或接 Webhook；
   任何扩展都不得把令牌/认证参数写进日志或仓库
-- 观察指标：连续失败次数、`baseline_source=last` 持续出现、`updated` 长期为空但官方应有变化、
-  日志中 `FAIL_AUTH` 出现
+- 观察指标：`last_ok_time` 是否超过 24 小时未更新、`error_class` 分布（`auth`/`config` 需人工处理，
+  `fetch`/`push` 多为网络问题）、`baseline_source=last` 持续出现、`updated` 长期为空但官方应有变化、
+  日志中 `FAIL_AUTH` 或 `RETRY` 频繁出现、`state/history.jsonl` 的成功率趋势

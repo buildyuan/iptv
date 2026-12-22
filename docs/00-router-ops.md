@@ -138,7 +138,7 @@ chmod 700 "$IPTV_BASE/config" && chmod 600 "$IPTV_BASE/config/"*
 ├── scripts/    parse-channel-list.py、build-playlist.py
 ├── config/     settings.json、gitee.token、stb-auth-params.json、playlist-rules.json（700/600）
 ├── last/       最近一次成功的 dx.txt / dx.m3u 缓存（远端不可用时的基线回退）
-├── state/      status.json（最近一次运行结果）
+├── state/      status.json（最近一次运行结果，失败保留 last_ok_time）、history.jsonl（每次运行摘要）
 └── logs/       iptv.log（主日志，>256KB 自动截尾）、cron.log（cron 标准输出重定向）
 ```
 
@@ -160,8 +160,11 @@ tail -20 /etc/iptv/logs/iptv.log
 
 ```cron
 0 3 * * * /usr/bin/python3 /etc/iptv/bin/run-daily.py >> /etc/iptv/logs/cron.log 2>&1
+40 3 * * * /usr/bin/python3 /etc/iptv/bin/run-daily.py --retry-if-needed >> /etc/iptv/logs/cron.log 2>&1
+40 4 * * * /usr/bin/python3 /etc/iptv/bin/run-daily.py --retry-if-needed >> /etc/iptv/logs/cron.log 2>&1
 ```
 
+03:40 / 04:40 为补跑：`--retry-if-needed` 仅在今天尚无成功记录时执行，当天已成功会输出 `SKIP already-ok-today` 跳过。
 重启 cron：`/etc/init.d/cron restart`。在 `/etc/sysupgrade.conf` 追加需要固件升级后保留的路径：
 
 ```text
@@ -176,6 +179,7 @@ tail -20 /etc/iptv/logs/iptv.log
 | `IPTV_BASE` | `/etc/iptv` | 运行目录（配置、脚本、last/state/logs 的根） |
 | `IPTV_WORK` | `/tmp/iptv_run` | 当次运行的临时目录（结束自动清理） |
 | `GITEE_API_BASE` | `https://gitee.com/api/v5` | 内容 API 前缀（迁移到兼容 API 的环境时覆盖） |
+| `IPTV_RETRY_DELAYS` | `30,60,120` | 外部步骤（拉基线/抓列表/推送）的重试等待秒数，逗号分隔；实际等待再加 0–40% 抖动 |
 
 `run-daily.py` 会主动补齐 `PATH=/usr/sbin:/usr/bin:/sbin:/bin:…`，避免 cron 极简环境下找不到 `curl/wget/ip`。
 
@@ -186,8 +190,10 @@ tail -20 /etc/iptv/logs/iptv.log
 - **方案 B 增量**：抓取解析后的列表不直接覆盖远端，而是与基线逐频道合并——基线已有地址与顺序全部保留，
   只补充抓取表中新出现的官方地址/频道；基线独有频道（本地台、第三方源等）原样保留
 - **安全闸**：地址/频道数不得低于基线、不得异常暴增、结构下限校验；不通过直接失败且不触碰远端
-- **写入条件**：仅当新内容与基线字节不同才 PUT；无变化输出 `PUSH no-change`，不产生空提交
-- **本地留痕**：成功后写 `last/`（当前生效版本）与 `state/status.json`（结果摘要）；完整过程见 `logs/iptv.log`
+- **写入条件**：仅当新内容与基线字节不同才 PUT；无变化输出 `PUSH no-change`，不产生空提交；固定先推
+  `dx.m3u` 再推 `dx.txt`，每次 PUT 后立即回读校验字节一致，失败/不一致按退避重试
+- **本地留痕**：成功后写 `last/`（当前生效版本）、`state/status.json`（结果摘要，含 `last_ok_time`/`sha256`）
+  并追加 `state/history.jsonl`；完整过程见 `logs/iptv.log`
 - **不得入库**：真实 `config/*`、令牌、认证参数、清洗规则、`last/`、`state/`、`logs/`、页面/抓包等
   一律不入库（见 `.gitignore` 与 `docs/07-security-and-redaction.md`）
 
@@ -227,6 +233,8 @@ tail -20 /etc/iptv/logs/iptv.log
 **Q5. cron 到点没执行？**
 检查 `/etc/init.d/cron restart` 是否执行、`logread | grep crond` 是否有记录、脚本路径是否为绝对路径、
 cron 行内是否带重定向；`run-daily.py` 已补 `PATH`，但 `python3` 建议写绝对路径（如 `/usr/bin/python3`）。
+若 03:00 失败但 03:40/04:40 补跑未生效，确认 crontab 中包含两条 `--retry-if-needed` 行且 `state/status.json`
+的 `last_ok_time` 不是今天。
 
 **Q6. 固件升级后任务不跑了？**
 重新执行 `bootstrap-packages.sh`，确认 `sysupgrade.conf` 含 `/etc/iptv/` 与 `/etc/crontabs/root`，
