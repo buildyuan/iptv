@@ -267,7 +267,7 @@ rtp://239.94.1.175:5140
 rtp://239.94.1.173:5140
 #EXTINF:-1 tvg-id="CHC影迷电影" tvg-name="CHC高清电影" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CHC%E5%BD%B1%E8%BF%B7%E7%94%B5%E5%BD%B1.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228571/675977226.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",CHC影迷电影
 rtp://239.94.1.174:5140
-#EXTINF:-1 tvg-name="欢笑剧场" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E6%AC%A2%E7%AC%91%E5%89%A7%E5%9C%BA.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228675/735169480.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",欢笑剧场
+#EXTINF:-1 tvg-id="360" tvg-name="多彩文体" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%A4%9A%E5%BD%A9%E6%96%87%E4%BD%93.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228675/735169480.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",多彩文体
 rtp://239.94.1.176:5140
 #EXTINF:-1 tvg-id="371" tvg-name="求索记录" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E6%B1%82%E7%B4%A2%E8%AE%B0%E5%BD%95.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228494/654861653.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",求索记录
 rtp://239.94.1.142:5140
