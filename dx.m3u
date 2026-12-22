@@ -225,9 +225,9 @@ rtp://239.94.0.185:5140
 rtp://239.94.1.57:5140
 #EXTINF:-1 tvg-name="i成都" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228398/647574497.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",i成都
 rtp://239.94.2.1:5140
-#EXTINF:-1 tvg-name="自贡综合" group-title="地方",自贡综合
+#EXTINF:-1 tvg-name="四川自贡" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%9B%9B%E5%B7%9D%E8%87%AA%E8%B4%A1.png" group-title="地方",四川自贡
 rtp://239.94.0.169:5140
-#EXTINF:-1 tvg-name="自贡文化生活" group-title="地方",自贡文化生活
+#EXTINF:-1 tvg-name="四川自贡文化生活" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%9B%9B%E5%B7%9D%E8%87%AA%E8%B4%A1.png" group-title="地方",四川自贡文化生活
 rtp://239.94.0.178:5140
 #EXTINF:-1 tvg-name="攀枝花新闻综合" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E6%94%80%E6%9E%9D%E8%8A%B1%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png" group-title="地方",攀枝花新闻综合
 rtp://239.94.0.168:5140
@@ -237,29 +237,29 @@ rtp://239.94.0.163:5140
 rtp://239.94.0.182:5140
 #EXTINF:-1 tvg-name="德阳新闻综合" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%BE%B7%E9%98%B3%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png" group-title="地方",德阳新闻综合
 rtp://239.94.0.176:5140
-#EXTINF:-1 tvg-name="广元综合" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%B9%BF%E5%85%83%E7%BB%BC%E5%90%88.png" group-title="地方",广元综合
+#EXTINF:-1 tvg-name="广元新闻综合" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%B9%BF%E5%85%83%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png" group-title="地方",广元新闻综合
 rtp://239.94.0.167:5140
 #EXTINF:-1 tvg-name="内江综合" group-title="地方",内江综合
 rtp://239.94.0.164:5140
 #EXTINF:-1 tvg-name="内江科教生活" group-title="地方",内江科教生活
 rtp://239.94.0.181:5140
-#EXTINF:-1 tvg-name="爱乐山" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228461/653208236.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",爱乐山
+#EXTINF:-1 tvg-name="四川乐山" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%9B%9B%E5%B7%9D%E4%B9%90%E5%B1%B1.png" group-title="地方" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888896/224/3221228461/653208236.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",四川乐山
 rtp://239.94.2.2:5140
 #EXTINF:-1 tvg-name="乐山新闻综合" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E4%B9%90%E5%B1%B1%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png" group-title="地方",乐山新闻综合
 rtp://239.94.0.162:5140
-#EXTINF:-1 tvg-name="资阳新闻综合" group-title="地方",资阳新闻综合
+#EXTINF:-1 tvg-name="四川资阳" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%9B%9B%E5%B7%9D%E8%B5%84%E9%98%B3.png" group-title="地方",四川资阳
 rtp://239.94.0.183:5140
-#EXTINF:-1 tvg-name="宜宾科教文旅" group-title="地方",宜宾科教文旅
+#EXTINF:-1 tvg-name="宜宾新闻综合" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%AE%9C%E5%AE%BE%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png" group-title="地方",宜宾新闻综合
 rtp://239.94.0.172:5140
 #EXTINF:-1 tvg-name="雅安新闻综合" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E9%9B%85%E5%AE%89%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png" group-title="地方",雅安新闻综合
 rtp://239.94.0.166:5140
-#EXTINF:-1 tvg-name="雅安文化生活" group-title="地方",雅安文化生活
+#EXTINF:-1 tvg-name="四川雅安" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%9B%9B%E5%B7%9D%E9%9B%85%E5%AE%89.png" group-title="地方",四川雅安
 rtp://239.94.0.180:5140
 #EXTINF:-1 tvg-name="凉山新闻综合" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%87%89%E5%B1%B1%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png" group-title="地方",凉山新闻综合
 rtp://239.94.0.171:5140
-#EXTINF:-1 tvg-name="凉山彝语综合" group-title="地方",凉山彝语综合
+#EXTINF:-1 tvg-name="四川凉山" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%9B%9B%E5%B7%9D%E5%87%89%E5%B1%B1.png" group-title="地方",四川凉山
 rtp://239.94.0.175:5140
-#EXTINF:-1 tvg-name="眉山综合" group-title="地方",眉山综合
+#EXTINF:-1 tvg-name="四川眉山" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/%E5%9B%9B%E5%B7%9D%E7%9C%89%E5%B1%B1.png" group-title="地方",四川眉山
 rtp://239.94.0.170:5140
 #EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CHC%E5%8A%A8%E4%BD%9C%E7%94%B5%E5%BD%B1.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228552/675981650.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",CHC动作电影
 rtp://239.94.1.175:5140
