@@ -97,13 +97,25 @@ m3u 里 13 个本地台的 `tvg-name`（EPG 匹配键）与显示名（行尾）
 
 ## 使用前提
 
-1. 光猫的 ITV/IPTV 口接路由器 WAN 口（或路由器支持 IGMP Proxy / udpxy 转发组播）
+1. 光猫的 ITV/IPTV 口接路由器 WAN 口（或路由器支持 IGMP Proxy 转发组播）
 2. 观看设备与路由器 LAN 口互通，且支持组播（`rtp://239.94.x.x:5140`）
 3. 擅自把 ITV 口当普通网口用会不通，请先确认接线
 
+## 为什么不用 udpxy（2026-12-23 评估结论）
+
+本仓库继续使用原生 `rtp://` 组播，路由器不部署 udpxy，`dx.m3u` / `dx.txt` 都保持组播地址。实测与源码分析后不采用转单播方案的原因：
+
+- **换台不会更快**：原生组播首包实测 1–51 ms，udpxy 首字节典型 50–100 ms、冷加入 150–340 ms，多了一跳；换台主要耗时在等关键帧和播放器起播前缓冲，不在组播传输。
+- **检测“超时”只是误报**：myTV-Android 的线路延迟检测发普通 HTTP 请求，`rtp://` 构造请求即异常显示“超时”；而它的探测只等 HTTP 响应头就取消，udpxy 在收到组播数据前就先回 200，看到的是到路由器的 HTTP 往返时间，不能证明源真的有流，反而会掩盖真实故障。
+- **不修复上游问题**：源站无流、抖动、关键帧间隔都不会因转单播改善；udpxy 的缓冲只是入站抖动缓冲，不是回放缓存。
+- **额外依赖与单点**：需要安装 udpxy、放行 itv 到本机的组播 UDP、固件升级后恢复配置；udpxy 进程/端口成为额外单点，路由器还要承担每客户端一路单播转发（4K 约 25 Mbps/路）。
+- **订阅可移植性**：udpxy 地址绑定家庭路由器的 LAN 地址，离开家庭网络不可用；原生组播列表在支持组播的局域网设备上通用。
+
+如果以后有设备不支持组播或 WiFi 组播不稳，可在本地单独生成一份 udpxy 播放列表作为补充，不必替换本仓库的组播基线。
+
 ## 播放器与 EPG
 
-- 推荐 **myTV-Android（我的电视）**：m3u 订阅 `dx.m3u`，EPG 填 `https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz`（即 `dx.m3u` 头部 `x-tvg-url` 指向的节目单）。已按它写入 **tvg-id（128 个频道）** 与 **tvg-logo（154 个频道，myTVlogo）**，开箱即用。
+- 推荐 **myTV-Android（我的电视）**：m3u 订阅 `dx.m3u`，EPG 填 `https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz`（即 `dx.m3u` 头部 `x-tvg-url` 指向的节目单）。已按它写入 **tvg-id（128 个频道）** 与 **tvg-logo（162 个频道，myTVlogo）**，开箱即用。
 - 安装包：<https://github.com/mytv-android/mytv-android/releases>（稳定版 V3.0.0.252，armeabi-v7a SDK23 适用于 Redmi MAX 86）；文档：<https://mytv-android.github.io/mytv-doc/>。myTV-Android 主打低配老电视流畅直播与当天节目单，不支持回放。
 - 旧方案 **酷9 + 老张 e1**（`http://epg.51zmt.top:8000/e1.xml.gz`）仍可作为备用：上游体量波动较大（2026-12-19 实测 278 频道 / 16,142 条，2026-12-22 实测 163 频道 / 9,651 条）。本地 `epg/epg_coverage.py` 仍以 e1 为对照口径，逐组覆盖与丢失名单写入 `reports/epg-coverage-latest.md`（带 last-good 缓存与上游缩水守卫）。
 - 本仓库 `tvg-name` 也兼容老张 e1 的 14 个例外（13 个本地台与 CHC影迷电影），切换 EPG 时显示名仍是台标名。
