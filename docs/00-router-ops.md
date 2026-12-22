@@ -77,7 +77,7 @@ buildyuan/iptv/
 | `router-scripts/router/run-daily.py` | 路由器 | 编排全流程：取基线、调抓取、解析、清洗、安全闸、按需 PUT 远端、落 last/状态/日志；加单实例锁并清理临时目录 | 环境变量 `IPTV_BASE`（默认 `/etc/iptv`）、`IPTV_WORK`（默认 `/tmp/iptv_run`）、`GITEE_API_BASE` | 0 成功（含无变化/跳过）/ 1 失败 |
 | `router-scripts/router/fetch-channels.py` | 路由器 | 临时加策略路由 → wget 带 cookie 会话重放两级认证 → 拉频道列表页 → 清理规则与临时文件 | `--params`、`--out`、`--node`、`--table`、`--prio`、`--workdir`、`--timeout` | 0 成功 / 1 认证失败 / 2 配置或规则错误 / 3 列表请求失败 |
 | `router-scripts/playlist/parse-channel-list.py` | 路由器/PC | 解析频道列表页面，输出去令牌化的 `channels.json` 与列表文件 | `页面路径 --out <目录>` | 0 / 1 / 2 |
-| `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--include-pip` | 0 / 1 输入错误 / 2 规则或参数错误 |
+| `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--include-pip`、`--epg-file`、`--logo-index-file`（rules 新增 `epg_lookup`、`epg_aliases`、`logo_provider`、`logo_index_url`、`logo_names`） | 0 / 1 输入错误 / 2 规则或参数错误 |
 | `router-scripts/install/bootstrap-packages.sh` | 路由器 | 幂等安装 `python3-light`、`python3-urllib`、`curl`、`ca-bundle`（必要时 `wget-ssl`），校验模块/工具/`ip rule`/存储 | 无 | 0 成功 / 非 0 缺失 |
 
 ## 6. 使用方法
