@@ -30,7 +30,7 @@
 | CPU / 架构 | ARM64 / ARM / MIPS 均可 | 任务为短时单进程，无架构相关代码 |
 | 内存 | 建议空闲 ≥ 50 MB；无 swap 也可运行 | 脚本串行执行、单进程，峰值低 |
 | 存储 | overlay 剩余 ≥ 25 MB（装完依赖后仍留 ≥ 10 MB） | 仅安装 Python 精简包，不装 git |
-| Python | `python3-light` + `python3-urllib`（3.11 基线） | 只用标准库，不引入第三方 pip 包 |
+| Python | `python3-light` + `python3-urllib` + `python3-xml` + `python3-openssl` + `python3-idna`（3.11 基线） | 只用标准库，不引入第三方 pip 包；在线 EPG/台标查询需要 HTTPS/XML/IDNA |
 | 外部命令 | GNU `wget`（支持 `--post-data` / `--save-cookies`）、`curl`、`ip rule`、`logger`、`crond` | 见 `router-scripts/install/bootstrap-packages.sh` |
 | 网络接口 | 已有一个独立的 iTV 侧网桥/接口（能拿到运营商内网地址），且已有回看策略路由 | 由 `openwrt-iptv-playbook` 搭建 |
 | 策略路由 | 通过 `itv_table`（默认 `100`）与临时规则优先级 `rule_prio` 把认证/抓取流量导到 iTV 接口 | 脚本执行期间临时 `ip rule add`，结束必删 |
@@ -78,7 +78,7 @@ buildyuan/iptv/
 | `router-scripts/router/fetch-channels.py` | 路由器 | 临时加策略路由 → wget 带 cookie 会话重放两级认证 → 拉频道列表页 → 清理规则与临时文件 | `--params`、`--out`、`--node`、`--table`、`--prio`、`--workdir`、`--timeout` | 0 成功 / 1 认证失败 / 2 配置或规则错误 / 3 列表请求失败 |
 | `router-scripts/playlist/parse-channel-list.py` | 路由器/PC | 解析频道列表页面，输出去令牌化的 `channels.json` 与列表文件 | `页面路径 --out <目录>` | 0 / 1 / 2 |
 | `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--include-pip`、`--epg-file`、`--logo-index-file`（rules 新增 `epg_lookup`、`epg_aliases`、`logo_provider`、`logo_index_url`、`logo_names`） | 0 / 1 输入错误 / 2 规则或参数错误 |
-| `router-scripts/install/bootstrap-packages.sh` | 路由器 | 幂等安装 `python3-light`、`python3-urllib`、`curl`、`ca-bundle`（必要时 `wget-ssl`），校验模块/工具/`ip rule`/存储 | 无 | 0 成功 / 非 0 缺失 |
+| `router-scripts/install/bootstrap-packages.sh` | 路由器 | 幂等安装 `python3-light`、`python3-urllib`、`python3-xml`、`python3-openssl`、`python3-idna`、`curl`、`ca-bundle`（必要时 `wget-ssl`），校验模块/工具/`ip rule`/存储 | 无 | 0 成功 / 非 0 缺失 |
 
 ## 6. 使用方法
 

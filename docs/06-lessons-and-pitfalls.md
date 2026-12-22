@@ -13,7 +13,7 @@
 
 - 现象：可写空间有限，装 `git` 等大包后余量紧张
 - 原因：路由器闪存 overlay 仅几十 MB
-- 处理：只装 `python3-light`/`python3-urllib`/`curl`/`ca-bundle`（必要时 `wget-ssl`）；不装 git，推送用内容 API；
+- 处理：只装 `python3-light`/`python3-urllib`/`python3-xml`/`python3-openssl`/`python3-idna`/`curl`/`ca-bundle`（必要时 `wget-ssl`）；不装 git，推送用内容 API；
   固件升级后重跑 bootstrap
 
 ## 3. cron 环境极简

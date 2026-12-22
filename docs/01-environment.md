@@ -18,7 +18,10 @@
 | 包 | 用途 | 备注 |
 |---|---|---|
 | `python3-light` + 依赖 | 运行解析/清洗/主流程脚本 | 无第三方库；仅标准库 |
-| `python3-urllib` | 补齐 `urllib.parse` 等（拆分打包） | 依赖 `python3-email`，体积很小 |
+| `python3-urllib` | 补齐 `urllib.parse` / `urllib.request` 等（拆分打包） | 依赖 `python3-email`，体积很小 |
+| `python3-xml` | 提供 `xml.etree.ElementTree`，解析 EPG XMLTV | 在线 EPG 匹配 tvg-id/icon 必需 |
+| `python3-openssl` | 提供 `ssl` 模块，支持 HTTPS | 拉取 Gitee 上的 EPG / 台标清单必需 |
+| `python3-idna` | 提供 IDNA 编码，解析 HTTPS 域名 | 依赖 `python3-codecs`；缺失时 urllib 报 `unknown encoding: idna` |
 | `curl` | 调用内容 API 读写远端、更新内容 | 需支持 `-X PUT`、`--data-binary` |
 | `ca-bundle` | TLS 根证书 | 访问 HTTPS 必需 |
 | `wget-ssl` | 支持 `--post-data` / `--save-cookies` / `--load-cookies` | 若系统自带 wget 不支持 cookie 则补装 |

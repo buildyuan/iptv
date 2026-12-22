@@ -3,7 +3,7 @@
 #
 # 用法：sh bootstrap-packages.sh
 # 作用：
-#   - 安装 python3-light / python3-urllib（含依赖）与 curl / ca-bundle
+#   - 安装 python3-light / python3-urllib / python3-xml / python3-openssl / python3-idna（含依赖）与 curl / ca-bundle
 #   - 若现有 wget 不支持 --save-cookies（非 GNU wget），补装 wget-ssl
 #   - 校验运行时需要的 Python 标准库模块、命令行工具、ip rule 支持与 overlay 余量
 # 注意：
@@ -30,7 +30,7 @@ install_if_missing() {
     fi
 }
 
-for pkg in python3-light python3-urllib curl ca-bundle; do
+for pkg in python3-light python3-urllib python3-xml python3-openssl python3-idna curl ca-bundle; do
     install_if_missing "$pkg"
 done
 
@@ -47,7 +47,8 @@ import sys
 mods = [
     "argparse", "base64", "collections", "datetime", "gzip", "hashlib",
     "json", "os", "pathlib", "re", "shutil", "subprocess", "sys",
-    "time", "urllib.parse",
+    "time", "urllib.parse", "urllib.request", "http.client", "ssl",
+    "xml.etree.ElementTree",
 ]
 missing = [m for m in mods if u.find_spec(m) is None]
 if missing:

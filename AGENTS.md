@@ -93,7 +93,7 @@ examples/                       daily-run-walkthrough.md（端到端示例，全
 
 ### 4.1 通用红线
 
-1. **只用标准库**：运行环境是 `python3-light` + `python3-urllib`，禁止第三方依赖（`requests` 等）、pip、`git`。
+1. **只用标准库**：运行环境是 `python3-light` + `python3-urllib` + `python3-xml` + `python3-openssl` + `python3-idna`，禁止第三方依赖（`requests` 等）、pip、`git`。
    Shell 脚本只用 `/bin/sh` + BusyBox/基础 GNU 工具。
 2. **可配置化**：主机名、IP、端口、仓库、分支、路由表/优先级、路径、阈值、频道名/地址/URL 都必须来自环境变量、
    命令行参数或本地私有 JSON，**禁止写死**。新增配置项先更新 `config/*.example.json` 或环境变量表，再同步
