@@ -477,3 +477,11 @@ rtp://239.94.2.139:5140
 rtp://239.94.2.140:5140
 #EXTINF:-1 tvg-name="925-全网组播" group-title="其他" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/89888988/224/3221228816/763896993.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",925-全网组播
 rtp://239.94.2.137:5140
+#EXTINF:-1 tvg-name="剧有引力" group-title="其他",剧有引力
+rtp://239.94.1.71:5140
+#EXTINF:-1 tvg-name="视界综合" group-title="其他",视界综合
+rtp://239.94.1.72:5140
+#EXTINF:-1 tvg-name="悦享剧场" group-title="其他",悦享剧场
+rtp://239.94.1.73:5140
+#EXTINF:-1 tvg-name="悠享生活" group-title="其他",悠享生活
+rtp://239.94.1.74:5140
