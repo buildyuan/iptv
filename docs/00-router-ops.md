@@ -77,7 +77,7 @@ buildyuan/iptv/
 | `router-scripts/router/run-daily.py` | 路由器 | 编排全流程：取基线、调抓取、解析、清洗、安全闸、按需 PUT 远端、落 last/状态/日志；加单实例锁并清理临时目录 | 环境变量 `IPTV_BASE`（默认 `/etc/iptv`）、`IPTV_WORK`（默认 `/tmp/iptv_run`）、`GITEE_API_BASE` | 0 成功（含无变化/跳过）/ 1 失败 |
 | `router-scripts/router/fetch-channels.py` | 路由器 | 临时加策略路由 → wget 带 cookie 会话重放两级认证 → 拉频道列表页 → 清理规则与临时文件 | `--params`、`--out`、`--node`、`--table`、`--prio`、`--workdir`、`--timeout` | 0 成功 / 1 认证失败 / 2 配置或规则错误 / 3 列表请求失败 |
 | `router-scripts/playlist/parse-channel-list.py` | 路由器/PC | 解析频道列表页面，输出去令牌化的 `channels.json` 与列表文件 | `页面路径 --out <目录>` | 0 / 1 / 2 |
-| `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--include-pip`、`--epg-file`、`--logo-index-file`（rules 新增 `epg_lookup`、`epg_aliases`、`logo_provider`、`logo_index_url`、`logo_names`） | 0 / 1 输入错误 / 2 规则或参数错误 |
+| `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--include-pip`、`--epg-file`、`--logo-index-file`（rules 新增 `epg_lookup`、`epg_aliases`、`logo_provider`、`logo_index_url`、`logo_names`、`m3u_addr_template`） | 0 / 1 输入错误 / 2 规则或参数错误 |
 | `router-scripts/install/bootstrap-packages.sh` | 路由器 | 幂等安装 `python3-light`、`python3-urllib`、`python3-xml`、`python3-openssl`、`python3-idna`、`curl`、`ca-bundle`（必要时 `wget-ssl`），校验模块/工具/`ip rule`/存储 | 无 | 0 成功 / 非 0 缺失 |
 
 ## 6. 使用方法
@@ -183,6 +183,66 @@ tail -20 /etc/iptv/logs/iptv.log
 
 `run-daily.py` 会主动补齐 `PATH=/usr/sbin:/usr/bin:/sbin:/bin:…`，避免 cron 极简环境下找不到 `curl/wget/ip`。
 
+### 6.7 部署 rtp2httpd + FCC（dx.m3u 单播）
+
+`dx.m3u` 通过路由器上的 [rtp2httpd](https://github.com/stackia/rtp2httpd) 转为单播，并启用运营商 FCC 快速换台；
+`dx.txt` 始终保持原生 `rtp://` 组播作为兜底。`build-playlist.py` 按私有规则 `m3u_addr_template` 渲染 m3u 地址行，
+内部主键与 txt 仍为组播 `IP:端口`，因此基线合并、回看继承、归档去重均不受影响。
+
+安装（OpenWrt 24.10 / `aarch64_cortex-a53` 示例，其它架构取 GitHub Release 对应 ipk）：
+
+```sh
+# 官方源无此包，从 Release 下载对应架构 ipk（纯 C，仅依赖 libc）
+curl -sSL -o /tmp/rtp2httpd.ipk \
+  https://github.com/stackia/rtp2httpd/releases/download/v3.18.1/rtp2httpd_3.18.1-r1_aarch64_cortex-a53.ipk
+opkg install /tmp/rtp2httpd.ipk
+
+cat > /etc/config/rtp2httpd <<'EOF'
+config rtp2httpd
+	option disabled "0"
+	option respawn "1"
+	option verbose "1"
+	list listen "<ROUTER_LAN_IP>:5140"
+	option upstream_interface "br-itv"
+	option maxclients "8"
+	option workers "1"
+	option fcc_listen_port_range "40000-40100"
+EOF
+/etc/init.d/rtp2httpd restart
+```
+
+防火墙（**`itv` 区域 `input=REJECT` 会丢弃本机入站的组播 UDP，必须放行**；注意不要设置 `dest`，否则 fw4 不生效）：
+
+```sh
+# 放行 itv → 本机组播 UDP:5140，以及 FCC 单播回包 UDP:40000-40100
+uci add firewall rule; idx=$(uci show firewall | grep -oE 'firewall\.@rule\[[0-9]+\]=rule' | tail -1 | grep -oE '[0-9]+')
+uci set firewall.@rule[$idx].name='Allow-rtp2httpd-multicast-itv'
+uci set firewall.@rule[$idx].src='itv'; uci set firewall.@rule[$idx].proto='udp'
+uci set firewall.@rule[$idx].dest_ip='239.0.0.0/16'; uci set firewall.@rule[$idx].dest_port='5140'
+uci set firewall.@rule[$idx].family='ipv4'; uci set firewall.@rule[$idx].target='ACCEPT'
+# 同理添加 Allow-rtp2httpd-fcc-itv（src=itv, proto=udp, dest_port=40000-40100, target=ACCEPT）
+uci commit firewall; /etc/init.d/firewall reload
+```
+
+私有 `/etc/iptv/config/playlist-rules.json` 增加（示例为本机实测值，勿入库）：
+
+```json
+"m3u_addr_template": "http://<ROUTER_LAN_IP>:5140/rtp/{addr}?fcc=<FCC_IP>:8027&fcc-type=huawei"
+```
+
+验证（**必须以实际收到的字节数为准**，`HTTP 200` 不算）：
+
+```sh
+curl -sS -m 5 -o /dev/null -w '%{http_code} %{size_download}\n' \
+  'http://<ROUTER_LAN_IP>:5140/rtp/239.0.0.1:5140?fcc=<FCC_IP>:8027&fcc-type=huawei'
+nft list chain inet fw4 input_itv | grep rtp2httpd   # 检查计数器有包
+http://<ROUTER_LAN_IP>:5140/status                      # 状态页
+```
+
+FCC 说明：成都电信 FCC 服务器 `<FCC_IP>:8027`（华为协议，来自机顶盒频道表 `ChannelFCCIP`/`ChannelFCCPort`，
+203/299 条频道 `FCCEnable=2`）；实测首个 IDR 关键帧由原生组播的 640–800 ms 降至 27–44 ms。未启用 FCC 的频道
+带该参数会回退到组播，不影响播放。`igmpproxy` 保留用于 `dx.txt` 的 rtp 兜底。
+
 ## 7. 数据存放与同步方式
 
 - **基线来源**：每轮先通过内容 API GET 目标仓库的 `dx.txt` / `dx.m3u`；若远端暂时不可用则回退 `last/`
@@ -208,7 +268,8 @@ tail -20 /etc/iptv/logs/iptv.log
 - **临时规则必清理**：`fetch-channels.py` 在 `finally` 中 `ip rule del`；异常后可用 `ip rule | grep <rule_prio>`
   核查是否残留
 - **固件升级**：`/etc/iptv/` 与 crontab 可保留（需写入 `sysupgrade.conf`），但 `python3-light` 等软件包
-  通常不保留，升级后重跑 `bootstrap-packages.sh`
+  与 `rtp2httpd` 通常不保留，升级后重跑 `bootstrap-packages.sh`，并按 6.7 重装 `rtp2httpd`、恢复
+  `/etc/config/rtp2httpd` 与两条 itv 防火墙规则
 - **不装 git**：推送走内容 API，只装 Python/curl，节省十几 MB overlay；无需维护本地仓库副本
 - **日志容量**：`iptv.log` 超 256KB 自动截尾；系统 syslog 为内存环形缓冲，若有高频告警（如组播转发
   告警、每分钟任务日志）保留窗口可能只有数小时，排查时以 `logs/` 为准
