@@ -295,7 +295,7 @@ http://192.168.31.1:5140/rtp/239.94.1.167:5140?fcc=220.167.81.247:8027&fcc-type=
 http://192.168.31.1:5140/rtp/239.94.1.46:5140?fcc=220.167.81.247:8027&fcc-type=huawei
 #EXTINF:-1 tvg-name="家庭理财" tvg-logo="https://gitee.com/buildyuan/myTVlogo/raw/main/img/%E5%AE%B6%E5%BA%AD%E7%90%86%E8%B4%A2.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888893/224/3221228766/757343144.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",家庭理财
 http://192.168.31.1:5140/rtp/239.94.1.50:5140?fcc=220.167.81.247:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="378" tvg-name="生活时尚" tvg-logo="https://gitee.com/buildyuan/myTVlogo/raw/main/img/%E7%94%9F%E6%B4%BB%E6%97%B6%E5%B0%9A.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228497/656044375.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",生活时尚
+#EXTINF:-1 tvg-id="智力体育" tvg-name="智力体育" tvg-logo="https://gitee.com/buildyuan/myTVlogo/raw/main/img/%E6%99%BA%E5%8A%9B%E4%BD%93%E8%82%B2.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228497/656044375.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",智力体育
 http://192.168.31.1:5140/rtp/239.94.1.146:5140?fcc=220.167.81.247:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="环球旅游" tvg-name="环球旅游" tvg-logo="https://gitee.com/buildyuan/myTVlogo/raw/main/img/%E7%8E%AF%E7%90%83%E6%97%85%E6%B8%B8.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228471/656044603.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",环球旅游
 http://192.168.31.1:5140/rtp/239.94.1.147:5140?fcc=220.167.81.247:8027&fcc-type=huawei
