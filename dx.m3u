@@ -291,7 +291,7 @@ http://192.168.31.1:5140/rtp/239.94.1.67:5140?fcc=220.167.81.247:8027&fcc-type=h
 http://192.168.31.1:5140/rtp/239.94.0.87:5140?fcc=220.167.81.247:8027&fcc-type=huawei
 #EXTINF:-1 tvg-id="中国天气" tvg-name="中国天气" tvg-logo="https://gitee.com/buildyuan/myTVlogo/raw/main/img/%E4%B8%AD%E5%9B%BD%E5%A4%A9%E6%B0%94.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/446/224/3221228684/736360167.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",中国天气
 http://192.168.31.1:5140/rtp/239.94.1.167:5140?fcc=220.167.81.247:8027&fcc-type=huawei
-#EXTINF:-1 tvg-id="469430083" tvg-name="游戏风云" tvg-logo="https://gitee.com/buildyuan/myTVlogo/raw/main/img/%E6%B8%B8%E6%88%8F%E9%A3%8E%E4%BA%91.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888888/224/3221226193/00000100000000060000000000035189_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",游戏风云
+#EXTINF:-1 tvg-id="374" tvg-name="游戏风云" tvg-logo="https://gitee.com/buildyuan/myTVlogo/raw/main/img/%E6%B8%B8%E6%88%8F%E9%A3%8E%E4%BA%91.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888888/224/3221226193/00000100000000060000000000035189_0.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",游戏风云
 http://192.168.31.1:5140/rtp/239.94.1.46:5140?fcc=220.167.81.247:8027&fcc-type=huawei
 #EXTINF:-1 tvg-name="家庭理财" tvg-logo="https://gitee.com/buildyuan/myTVlogo/raw/main/img/%E5%AE%B6%E5%BA%AD%E7%90%86%E8%B4%A2.png" group-title="数字" catchup="default" catchup-source="rtsp://182.139.234.40/PLTV/88888893/224/3221228766/757343144.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}",家庭理财
 http://192.168.31.1:5140/rtp/239.94.1.50:5140?fcc=220.167.81.247:8027&fcc-type=huawei
