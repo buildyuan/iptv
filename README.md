@@ -153,22 +153,29 @@ m3u 里 13 个本地台的 `tvg-name`（EPG 匹配键）与显示名（行尾）
 - `dx.m3u` 写死家庭 LAN 地址 `<ROUTER_LAN_IP>:5140`，**离开家庭网络不可播放**；外网或支持组播的设备请订阅 `dx.txt`。
 - 路由器多一层 rtp2httpd 进程与两条防火墙规则；`itv` 区域默认 `input=REJECT`，**若不放行组播 UDP 与 FCC 回包 UDP，表现为无流/`503`**。
 - 不在 OpenWrt 官方源，固件升级后需重装 ipk，并恢复 `/etc/config/rtp2httpd` 与防火墙规则（见 `docs/00-router-ops.md` §6.7、§8）。
-- FCC 只对开启 FCC 的频道生效；普通播放器没有快速起播优化时，FCC 收益不如 myTV-Android 明显。
+- FCC 只对开启 FCC 的频道生效；普通播放器没有快速起播优化时，FCC 收益不如 TiviMini 明显。
 - 回看当前仍由播放器直连原 `catchup-source`（rtsp playseek），未经过 rtp2httpd。
 
 路由器部署、防火墙与排障命令见 `docs/00-router-ops.md` §6.7。
 
 ## 播放器与 EPG
 
-- 推荐 **myTV-Android（我的电视）**：m3u 订阅 `dx.m3u`，EPG 填 `https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz`（即 `dx.m3u` 头部 `x-tvg-url` 指向的节目单）。已按它写入 **tvg-id（128 个频道）** 与 **tvg-logo（162 个频道，myTVlogo）**，开箱即用。
-- 安装包：<https://github.com/mytv-android/mytv-android/releases>（稳定版 V3.0.0.252，armeabi-v7a SDK23 适用于 Redmi MAX 86）；文档：<https://mytv-android.github.io/mytv-doc/>。myTV-Android 主打低配老电视流畅直播与当天节目单，不支持回放。
-- 旧方案 **酷9 + 老张 e1**（`http://epg.51zmt.top:8000/e1.xml.gz`）仍可作为备用：上游体量波动较大（2026-12-19 实测 278 频道 / 16,142 条，2026-12-22 实测 163 频道 / 9,651 条）。本地 `epg/epg_coverage.py` 仍以 e1 为对照口径，逐组覆盖与丢失名单写入 `reports/epg-coverage-latest.md`（带 last-good 缓存与上游缩水守卫）。
+- 推荐 **[TiviMini](https://tivimini.app/zh-hans/)**（电视端 Android 6+，官网直装 APK，约 4 MB）：m3u 订阅 `dx.m3u`，EPG 填 `https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz`（即 `dx.m3u` 头部 `x-tvg-url` 指向的节目单）。已按它写入 **tvg-id（128 个频道）** 与 **tvg-logo（162 个频道，myTVlogo）**，开箱即用。
+  - **为什么推荐**：
+    - **界面简单、符合国人电视使用习惯**：节目单优先的首页，遥控器全键操作、数字键换台，手机扫码即可把订阅地址推到电视，老人也会用；
+    - **FCC 跳转效果好**：Android TV 版原生支持组播与 FCC，配合本仓库 `?fcc=<FCC_IP>:8027&fcc-type=huawei` 地址，换台即点即播，不额外依赖 udpxy；
+    - **免费够用、付费良心**：免费版添加 1 个源即可日常观看；Pro 免费试用 15 天，需要回看/节目指南/多源再升级，**一次买断 ¥19.9**，不是订阅。
+  - **不再推荐**：
+    - **酷9**：对 FCC 的支持不好，换台速度上不去；
+    - **myTV 直播（myTV-Android）**：功能堆得太多、界面冗杂，低配电视上反而不利索（2027-01-01 起电视端已卸载）；
+    - **Web 播放器**：浏览器场景用不上组播/FCC，本项目不需要。
+- 回看：用 m3u 自带的 `catchup-source`（rtsp playseek），txt 无回看；TiviMini 等支持 catchup 的播放器可直接使用。
+- EPG 备用：老张 `e1`（`http://epg.51zmt.top:8000/e1.xml.gz`）仍可作为备用对照：上游体量波动较大（2026-12-19 实测 278 频道 / 16,142 条，2026-12-22 实测 163 频道 / 9,651 条）。本地 `epg/epg_coverage.py` 仍以 e1 为对照口径，逐组覆盖与丢失名单写入 `reports/epg-coverage-latest.md`（带 last-good 缓存与上游缩水守卫）。
 - 本仓库 `tvg-name` 也兼容老张 e1 的 14 个例外（13 个本地台与 CHC影迷电影），切换 EPG 时显示名仍是台标名。
-- 回看：用 m3u 自带的 `catchup-source`（rtsp playseek），txt 无回看；myTV-Android 仅展示当天节目单，不使用回看地址。
 
 ## 备用 EPG 对比（老张 e1 / e）
 
-下表是 2026-12-19 23:53 对老张 EPG 两份订阅的实测，**仅作备用参考**；当前推荐见上一节的 myTV-Android + myepg。
+下表是 2026-12-19 23:53 对老张 EPG 两份订阅的实测，**仅作备用参考**；当前推荐见上一节的 TiviMini + myepg。
 
 | 项目 | `e.xml.gz`（轻量版） | `e1.xml.gz`（完整版） |
 |---|---|---|
@@ -187,7 +194,7 @@ m3u 里 13 个本地台的 `tvg-name`（EPG 匹配键）与显示名（行尾）
 
 **结论 / 使用建议**
 
-- **优先使用 myepg**：`dx.m3u` 已带 tvg-id/tvg-logo，myTV-Android 导入即可匹配节目单与台标。
+- **优先使用 myepg**：`dx.m3u` 已带 tvg-id/tvg-logo，TiviMini 导入即可匹配节目单与台标。
 - **备用且只看央视/卫视**：`http://epg.51zmt.top:8000/e.xml.gz`。仅 98 KB，下载/解析最快，已覆盖 19/25 央视、41/43 卫视。
 - **备用且需省级频道完整节目单**：`http://epg.51zmt.top:8000/e1.xml.gz`。四川台 9/9、成都台 CDTV1–6 都有节目单，数字台命中 22/26；体量与波动见上表。
 - 若切回老张 EPG，本仓库 `tvg-name` 的 14 个例外仍按 e1 对齐（13 个本地台用 SCTV2–SCTV8、峨嵋电影、CDTV1–CDTV6，CHC影迷电影用 CHC高清电影）；若改用 e.xml.gz，这些本地台与部分数字台会没有节目单。
