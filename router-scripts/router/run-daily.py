@@ -4,7 +4,7 @@
 
 流程：
   1. 从代码托管平台 API 拉取目标仓库的 dx.txt / dx.m3u / fcc.m3u 作为基线；失败时回退到本地 last 缓存
-     （fcc.m3u 远端缺失/拉取失败不阻塞，视为新文件）
+     （fcc.m3u 远端不存在——404 或空数组——按新文件处理不阻塞；网络/API 故障会重试，全部失败才回退 last）
   2. 调 fetch-channels.py 在路由器本机重放认证，拉取官方频道列表页面（临时策略路由，自动清理）
   3. parse-channel-list.py 解析 → channels.json（脱敏）
   4. build-playlist.py --baseline-dir 按本地规则增量清洗 → 临时目录的新 dx.txt / dx.m3u / fcc.m3u
@@ -312,22 +312,28 @@ def canonical_addr(addr):
 
 
 def fcc_consistent(m3u_raw, fcc_raw):
-    """fcc.m3u 与 dx.m3u 除地址行外必须逐行一致；且地址行 dx 必须是 rtp:// 组播、
-    fcc 必须是 http 单播并指向同一 IP:端口（防止两份单播互相"通过"校验）。"""
-    a = m3u_raw.decode("utf-8", "replace").splitlines()
-    b = fcc_raw.decode("utf-8", "replace").splitlines()
+    """fcc.m3u 与 dx.m3u 必须同构但地址协议不同：注释/EXTINF 行逐字节一致；每个地址行
+    dx 必须是 rtp:// 组播、fcc 必须是含 fcc= 的 http 单播且归一后同址。没有 la == lb
+    短路——两份完全相同的内容（同单播或全组播）一律不通过；空行跳过。"""
+    a = [l for l in m3u_raw.decode("utf-8", "replace").splitlines() if l.strip()]
+    b = [l for l in fcc_raw.decode("utf-8", "replace").splitlines() if l.strip()]
     if len(a) != len(b):
         return False
+    n_addr = 0
     for la, lb in zip(a, b):
-        if la == lb:
-            continue
         if la.startswith("#"):
-            return False  # 注释/EXTINF 行必须逐字节一致
-        if not la.startswith("rtp://") or not lb.startswith(("http://", "https://")):
+            if la != lb:
+                return False  # 注释/EXTINF 行必须逐字节一致
+            continue
+        # 地址行：无论两边是否相等都必须满足协议契约（防两份同单播/全 rtp 短路通过）
+        if not la.startswith("rtp://"):
+            return False
+        if not lb.startswith(("http://", "https://")) or "fcc=" not in lb:
             return False
         if canonical_addr(la) != canonical_addr(lb):
             return False
-    return True
+        n_addr += 1
+    return n_addr > 0  # 至少要有一条 FCC 单播地址行
 
 
 def reject_placeholder(value, what):
@@ -553,7 +559,7 @@ def main():
             raise StageError("output grew abnormally", "guard")
         if nc["groups"] < 1 or nc["addrs"] < guard["guard_min_addresses"]:
             raise StageError("output structure invalid", "guard")
-        # fcc.m3u 必须非空且与 dx.m3u 除地址行外逐行一致；为空视为规则漏配（防覆盖远端）
+        # fcc.m3u 必须非空且与 dx.m3u 同构（注释行一致、地址行 rtp ↔ http+FCC 同址）；为空视为规则漏配（防覆盖远端）
         if not new["fcc.m3u"]:
             raise StageError("fcc.m3u empty: fcc_m3u_addr_template 未配置或输出为空", "guard")
         if not fcc_consistent(new["dx.m3u"], new["fcc.m3u"]):

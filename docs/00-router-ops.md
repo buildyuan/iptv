@@ -77,7 +77,7 @@ buildyuan/iptv/
 | `router-scripts/router/run-daily.py` | 路由器 | 编排全流程：取基线、调抓取、解析、清洗、安全闸、按需 PUT 远端、落 last/状态/日志；加单实例锁并清理临时目录 | 环境变量 `IPTV_BASE`（默认 `/etc/iptv`）、`IPTV_WORK`（默认 `/tmp/iptv_run`）、`GITEE_API_BASE` | 0 成功（含无变化/跳过）/ 1 失败 |
 | `router-scripts/router/fetch-channels.py` | 路由器 | 临时加策略路由 → wget 带 cookie 会话重放两级认证 → 拉频道列表页 → 清理规则与临时文件 | `--params`、`--out`、`--node`、`--table`、`--prio`、`--workdir`、`--timeout` | 0 成功 / 1 认证失败 / 2 配置或规则错误 / 3 列表请求失败 |
 | `router-scripts/playlist/parse-channel-list.py` | 路由器/PC | 解析频道列表页面，输出去令牌化的 `channels.json` 与列表文件 | `页面路径 --out <目录>` | 0 / 1 / 2 |
-| `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--include-pip`、`--epg-file`、`--logo-index-file`（rules 新增 `epg_lookup`、`epg_aliases`、`logo_provider`、`logo_index_url`、`logo_names`、`m3u_addr_template`、`fcc_m3u_addr_template`（输出 dx.txt / dx.m3u / fcc.m3u）） | 0 / 1 输入错误 / 2 规则或参数错误 |
+| `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--include-pip`、`--epg-file`、`--logo-index-file`（rules 新增 `epg_lookup`、`epg_aliases`、`logo_provider`、`logo_index_url`、`logo_names`、`fcc_m3u_addr_template`（输出 dx.txt / dx.m3u / fcc.m3u；m3u_addr_template 已废弃）） | 0 / 1 输入错误 / 2 规则或参数错误 |
 | `router-scripts/install/bootstrap-packages.sh` | 路由器 | 幂等安装 `python3-light`、`python3-urllib`、`python3-xml`、`python3-openssl`、`python3-idna`、`curl`、`ca-bundle`（必要时 `wget-ssl`），校验模块/工具/`ip rule`/存储 | 无 | 0 成功 / 非 0 缺失 |
 
 ## 6. 使用方法
@@ -187,7 +187,7 @@ tail -20 /etc/iptv/logs/iptv.log
 
 `fcc.m3u` 通过路由器上的 [rtp2httpd](https://github.com/stackia/rtp2httpd) 转为单播，并启用运营商 FCC 快速换台；
 `dx.m3u`（2027-01-01 起回落原生 `rtp://` 组播 + rtsp 回看）与 `dx.txt` 保持原生组播，供支持组播的设备直接播放/兜底。
-`build-playlist.py` 按私有规则 `fcc_m3u_addr_template` 渲染 fcc.m3u 地址行（`m3u_addr_template` 留空则 dx.m3u 直出 `rtp://`），
+`build-playlist.py` 按私有规则 `fcc_m3u_addr_template` 渲染 fcc.m3u 地址行（dx.m3u 固定直出 `rtp://`，原 `m3u_addr_template` 已废弃、配置非空值会报错），
 内部主键与 txt 仍为组播 `IP:端口`，因此基线合并、回看继承、归档去重均不受影响。
 
 安装（OpenWrt 24.10 / `aarch64_cortex-a53` 示例，其它架构取 GitHub Release 对应 ipk）：
@@ -228,7 +228,6 @@ uci commit firewall; /etc/init.d/firewall reload
 私有 `/etc/iptv/config/playlist-rules.json` 增加（示例为本机实测值，勿入库）：
 
 ```json
-"m3u_addr_template": "",
 "fcc_m3u_addr_template": "http://<ROUTER_LAN_IP>:5140/rtp/{addr}?fcc=<FCC_IP>:8027&fcc-type=huawei"
 ```
 
