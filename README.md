@@ -2,28 +2,31 @@
 
 成都电信 IPTV 组播频道表（214 频道 / 243 地址 / 8 分组），按天探测后更新。
 数据来源：电信官方组播列表 + 本机实测（无流地址剔除）+ 恩山 E 独有候选实机截图核对；EPG 推荐 myepg，老张 e1 作备用对照。
-最近更新：2026-12-28
+最近更新：2027-01-01
 
 ## 文件说明
 
 | 文件 | 用途 | 说明 |
 |---|---|---|
-| `dx.m3u` | 首选播放列表（家庭局域网 rtp2httpd + FCC 单播） | 地址行经路由器 [rtp2httpd](https://github.com/stackia/rtp2httpd) 转为 `http://<ROUTER_LAN_IP>:5140/rtp/<组播IP>:<端口>?fcc=<FCC_IP>:8027&fcc-type=huawei`，启用运营商 FCC 快速换台（首个关键帧 27–44 ms，原生组播需 640–800 ms）；含回看（catchup + playseek），4K 源优先；`tvg-name` 对齐 myepg，13 个本地台及 CHC影迷电影 `tvg-name` 与显示名分离。**地址绑定家庭路由器 LAN，离开家庭网络不可播放** |
-| `dx.txt` | 分组文本（原生 `rtp://` 组播兜底） | 8 分组，见「分组介绍」；无回看；不含 FCC 参数，供支持组播的设备/外网兜底 |
+| `fcc.m3u` | **首选播放列表（家庭局域网 rtp2httpd + FCC 单播）** | 地址行经路由器 [rtp2httpd](https://github.com/stackia/rtp2httpd) 转为 `http://<ROUTER_LAN_IP>:5140/rtp/<组播IP>:<端口>?fcc=<FCC_IP>:8027&fcc-type=huawei`，启用运营商 FCC 快速换台（首个关键帧 27–44 ms，原生组播需 640–800 ms）；含回看（catchup + playseek），4K 源优先；`tvg-name` 对齐 myepg，13 个本地台及 CHC影迷电影 `tvg-name` 与显示名分离。**地址绑定家庭路由器 LAN，离开家庭网络不可播放** |
+| `dx.m3u` | 组播直连播放列表（原生 `rtp://` + rtsp 回看） | 2027-01-01 起回落原生组播：地址行 `rtp://<组播IP>:<端口>`，内网支持组播的设备（经 `igmpproxy` 转发）可直接播放；元数据、回看（catchup + playseek）、台标与 `fcc.m3u` 完全一致，仅地址行不同，不依赖 rtp2httpd |
+| `dx.txt` | 分组文本（原生 `rtp://` 组播兜底） | 8 分组，见「分组介绍」；无回看；供支持组播的设备/外网兜底 |
 | `telecom.m3u` | 历史归档 | 汇总所有曾经出现过的频道组播播放地址，按地址去重（每个地址仅一条记录），同一地址有多个历史名称时取最新版本；仅作备份参考 |
 
 ## 订阅地址
 
 - Gitee（国内访问快，推荐订阅这个）
-  - m3u：`https://gitee.com/buildyuan/iptv/raw/main/dx.m3u`
+  - fcc.m3u：`https://gitee.com/buildyuan/iptv/raw/main/fcc.m3u`（rtp2httpd + FCC，换台最快）
+  - m3u：`https://gitee.com/buildyuan/iptv/raw/main/dx.m3u`（rtp 组播直连）
   - txt：`https://gitee.com/buildyuan/iptv/raw/main/dx.txt`
 - GitHub（备用镜像）
+  - fcc.m3u：`https://raw.githubusercontent.com/buildyuan/iptv/main/fcc.m3u`
   - m3u：`https://raw.githubusercontent.com/buildyuan/iptv/main/dx.m3u`
   - txt：`https://raw.githubusercontent.com/buildyuan/iptv/main/dx.txt`
 
 ## 路由器端自动更新（维护）
 
-本仓库的 `dx.txt` / `dx.m3u` 由路由器端定时任务每日自动增量更新（有变化才提交，无变化保持静默），不依赖电脑常开。
+本仓库的 `dx.txt` / `dx.m3u` / `fcc.m3u` 由路由器端定时任务每日自动增量更新（有变化才提交，无变化保持静默），不依赖电脑常开。
 
 - `router-scripts/`：认证重放抓取、列表解析清洗、依赖安装脚本
 - `config/`：配置模板（全占位符；真实配置、令牌与清洗规则只存路由器本地，不入库）
@@ -66,7 +69,7 @@ m3u 里 13 个本地台的 `tvg-name`（EPG 匹配键）与显示名（行尾）
 1. **分组顺序固定**：央视 → 卫视 → 四川 → 地方 → 数字 → BesTV → iHOT专区 → 其他，仅出现新分组时才追加到末尾。
 2. **组内顺序**：沿用基线 `dx.txt` 顺序（央视按 CCTV 编号，卫视先主要卫视后其余；**地方分组按所属市州车牌字母序排列，同市州的频道归并相邻**：川A 成都 → 川C 自贡 → 川D 攀枝花 → 川E 泸州 → 川F 德阳 → 川H 广元 → 川K 内江 → 川L 乐山 → 川M 资阳 → 川Q 宜宾 → 川T 雅安 → 川W 凉山 → 川Z 眉山，`蓉城先锋`/`i成都` 归成都、`四川乐山` 归乐山）；官方新上的频道追加到所在分组末尾。
 3. **同频道多源**：4K 源排第一（原「XX卫视4K」独立条目并入基频道，不再单列），其余源按原顺序保留（高清在前、历史备用源在后）；同一地址只留一次。
-4. **txt / m3u 一致**：txt 一行一地址；m3u 由 txt 重建，每地址一条 `#EXTINF`，显示名（行尾）与分组、地址顺序和 txt 逐条对应；`tvg-name` 默认等于显示名，仅 13 个本地台与 CHC影迷电影用节目单里的名字（见上），用于 EPG 匹配。m3u 地址行按 `m3u_addr_template` 渲染为 rtp2httpd 单播地址，归一回 `IP:端口` 后与 txt 的组播主键逐条一致；`dx.txt` 始终保留 `rtp://`。
+4. **txt / m3u 一致**：txt 一行一地址；m3u 由 txt 重建，每地址一条 `#EXTINF`，显示名（行尾）与分组、地址顺序和 txt 逐条对应；`tvg-name` 默认等于显示名，仅 13 个本地台与 CHC影迷电影用节目单里的名字（见上），用于 EPG 匹配。`dx.m3u` 地址行直出 `rtp://` 组播，`fcc.m3u` 地址行按 `fcc_m3u_addr_template` 渲染为 rtp2httpd+FCC 单播地址，两者归一回 `IP:端口` 后均与 txt 的组播主键逐条一致；`dx.txt` 始终保留 `rtp://`。
 5. **回看**：m3u 每条源带 `catchup="default"` + `catchup-source`（rtsp playseek）；源自身无回看地址时，借用同频道其他源的回看地址（取首个有 replay_url 的源）；2026-12-19 新增的 20 个源（凤凰中文/凤凰资讯/爱体育专区/17 个市州台）无回看地址，不带 catchup。
 
 ## 4K 覆盖说明
@@ -98,13 +101,14 @@ m3u 里 13 个本地台的 `tvg-name`（EPG 匹配键）与显示名（行尾）
 ## 使用前提
 
 1. 光猫的 ITV/IPTV 口接路由器 WAN 口（或路由器支持 IGMP Proxy 转发组播）
-2. **订阅 `dx.m3u`**：路由器已启用 **rtp2httpd**（监听 `<ROUTER_LAN_IP>:5140`，上游接口 `br-itv`，放行 itv → 本机组播 UDP 与 FCC 回包 UDP），观看设备与路由器 LAN 互通即可，不要求设备支持组播；FCC 服务器为成都电信 `<FCC_IP>:8027`（华为协议）
-3. **订阅 `dx.txt`**：观看设备与路由器 LAN 互通且支持组播（`rtp://239.0.0.x:5140`），由 `igmpproxy` 转发；可作为 udpxy/rtp2httpd 故障时的兜底
-4. 擅自把 ITV 口当普通网口用会不通，请先确认接线
+2. **订阅 `fcc.m3u`（推荐）**：路由器已启用 **rtp2httpd**（监听 `<ROUTER_LAN_IP>:5140`，上游接口 `br-itv`，放行 itv → 本机组播 UDP 与 FCC 回包 UDP），观看设备与路由器 LAN 互通即可，不要求设备支持组播；FCC 服务器为成都电信 `<FCC_IP>:8027`（华为协议）
+3. **订阅 `dx.m3u`**：观看设备与路由器 LAN 互通且**支持组播**（原生 `rtp://239.x.x.x:5140`，由 `igmpproxy` 转发），带回看；不依赖 rtp2httpd
+4. **订阅 `dx.txt`**：同上但无回看；可作为 rtp2httpd 故障时的兜底
+5. 擅自把 ITV 口当普通网口用会不通，请先确认接线
 
 ## rtp2httpd 与 udpxy 对比：为什么采用 rtp2httpd + FCC
 
-**结论**：udpxy 与 rtp2httpd 都能把组播转成 HTTP 单播，解决「设备不支持组播 / WiFi 组播不稳」；差别在于只有 rtp2httpd 能接入运营商 **FCC（Fast Channel Change）**，而本线路换台的主要耗时正是等关键帧（实测 640–800 ms）。rtp2httpd 在组播转单播上是 udpxy 的超集：兼容 udpxy URL、同为纯 C 轻量实现，还多了 FCC、RTSP 代理、乱序恢复/FEC、M3U 与状态页，因此 2026-12-28 起 `dx.m3u` 采用 rtp2httpd + FCC。
+**结论**：udpxy 与 rtp2httpd 都能把组播转成 HTTP 单播，解决「设备不支持组播 / WiFi 组播不稳」；差别在于只有 rtp2httpd 能接入运营商 **FCC（Fast Channel Change）**，而本线路换台的主要耗时正是等关键帧（实测 640–800 ms）。rtp2httpd 在组播转单播上是 udpxy 的超集：兼容 udpxy URL、同为纯 C 轻量实现，还多了 FCC、RTSP 代理、乱序恢复/FEC、M3U 与状态页。2026-12-28 引入 rtp2httpd + FCC；**2027-01-01 起 FCC 版本独立为 `fcc.m3u`，`dx.m3u` 回落原生 `rtp://` 组播 + rtsp 回看**，两条订阅并存、按设备能力选用。
 
 ### 功能与机制对比
 
@@ -143,14 +147,14 @@ m3u 里 13 个本地台的 `tvg-name`（EPG 匹配键）与显示名（行尾）
 ### 为什么采用 rtp2httpd + FCC
 
 1. **唯一能利用运营商 FCC 的方案**：从机顶盒频道表抓包得到 `ChannelFCCIP=<FCC_IP>`、`ChannelFCCPort=8027`（299 条中 203 条 `FCCEnable=2`，也在 rtp2httpd 官方四川成都 FCC 列表内）；URL 加 `?fcc=<FCC_IP>:8027&fcc-type=huawei` 即可启用，实测首个 IDR 从 640–800 ms 降到 27–44 ms。未启用 FCC 的频道会自动回落组播，不影响播放。
-2. **是 udpxy 的超集，切换成本低**：兼容 `/rtp/<IP>:<端口>` URL，脚本只需通过 `m3u_addr_template` 渲染地址行；`dx.txt` 保持原生 `rtp://` 兜底，`dx.m3u` 随时可改回。
+2. **是 udpxy 的超集，切换成本低**：兼容 `/rtp/<IP>:<端口>` URL，脚本只需通过 `fcc_m3u_addr_template` 渲染 fcc.m3u 地址行；`dx.m3u`/`dx.txt` 保持原生 `rtp://`，组播设备与外网兜底不受影响。
 3. **`200` 更可信、排障更准**：响应头在首包到达后才发送，无流返回 `503`；配合 `R2H-FCC-Status` 可一眼判断 FCC 是否生效，不再被“假 200”误导。
 4. **资源模型适合路由器**：纯 C 零依赖、epoll 事件循环、同频道多客户端共享一路组播订阅与缓冲池；本项目 `workers=1`、`maxclients=8`。
-5. **实测可用**：全量 243 条地址已切换；防火墙两条放行规则生效（组播 UDP 5140、FCC 回包 UDP 40000–40100），`ffmpeg` 解码正常，路由器每日任务 `rc=0`。
+5. **实测可用**：全量 243 条地址已生成 `fcc.m3u`；防火墙两条放行规则生效（组播 UDP 5140、FCC 回包 UDP 40000–40100），`ffmpeg` 解码正常，路由器每日任务 `rc=0`。
 
 ### 代价与边界
 
-- `dx.m3u` 写死家庭 LAN 地址 `<ROUTER_LAN_IP>:5140`，**离开家庭网络不可播放**；外网或支持组播的设备请订阅 `dx.txt`。
+- `fcc.m3u` 写死家庭 LAN 地址 `<ROUTER_LAN_IP>:5140`，**离开家庭网络不可播放**；组播设备请订阅 `dx.m3u` / `dx.txt`，外网用 `dx.txt`。
 - 路由器多一层 rtp2httpd 进程与两条防火墙规则；`itv` 区域默认 `input=REJECT`，**若不放行组播 UDP 与 FCC 回包 UDP，表现为无流/`503`**。
 - 不在 OpenWrt 官方源，固件升级后需重装 ipk，并恢复 `/etc/config/rtp2httpd` 与防火墙规则（见 `docs/00-router-ops.md` §6.7、§8）。
 - FCC 只对开启 FCC 的频道生效；普通播放器没有快速起播优化时，FCC 收益不如 TiviMini 明显。
@@ -160,7 +164,7 @@ m3u 里 13 个本地台的 `tvg-name`（EPG 匹配键）与显示名（行尾）
 
 ## 播放器与 EPG
 
-- 推荐 **[TiviMini](https://tivimini.app/zh-hans/)**（电视端 Android 6+，官网直装 APK，约 4 MB）：m3u 订阅 `dx.m3u`，EPG 填 `https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz`（即 `dx.m3u` 头部 `x-tvg-url` 指向的节目单）。已按它写入 **tvg-id（128 个频道）** 与 **tvg-logo（162 个频道，myTVlogo）**，开箱即用。
+- 推荐 **[TiviMini](https://tivimini.app/zh-hans/)**（电视端 Android 6+，官网直装 APK，约 4 MB）：m3u 订阅 `fcc.m3u`（rtp2httpd + FCC，换台最快；设备不支持组播也可用），EPG 填 `https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz`（即 m3u 头部 `x-tvg-url` 指向的节目单）。已按它写入 **tvg-id（128 个频道）** 与 **tvg-logo（162 个频道，myTVlogo）**，开箱即用；`dx.m3u` 为原生组播 + 回看版本，元数据与 fcc.m3u 完全一致，组播设备可直接换用。
   - **为什么推荐**：
     - **界面简单、符合国人电视使用习惯**：节目单优先的首页，遥控器全键操作、数字键换台，手机扫码即可把订阅地址推到电视，老人也会用；
     - **FCC 跳转效果好**：Android TV 版原生支持组播与 FCC，配合本仓库 `?fcc=<FCC_IP>:8027&fcc-type=huawei` 地址，换台即点即播，不额外依赖 udpxy；
@@ -194,7 +198,7 @@ m3u 里 13 个本地台的 `tvg-name`（EPG 匹配键）与显示名（行尾）
 
 **结论 / 使用建议**
 
-- **优先使用 myepg**：`dx.m3u` 已带 tvg-id/tvg-logo，TiviMini 导入即可匹配节目单与台标。
+- **优先使用 myepg**：`dx.m3u` / `fcc.m3u` 已带 tvg-id/tvg-logo，TiviMini 导入即可匹配节目单与台标。
 - **备用且只看央视/卫视**：`http://epg.51zmt.top:8000/e.xml.gz`。仅 98 KB，下载/解析最快，已覆盖 19/25 央视、41/43 卫视。
 - **备用且需省级频道完整节目单**：`http://epg.51zmt.top:8000/e1.xml.gz`。四川台 9/9、成都台 CDTV1–6 都有节目单，数字台命中 22/26；体量与波动见上表。
 - 若切回老张 EPG，本仓库 `tvg-name` 的 14 个例外仍按 e1 对齐（13 个本地台用 SCTV2–SCTV8、峨嵋电影、CDTV1–CDTV6，CHC影迷电影用 CHC高清电影）；若改用 e.xml.gz，这些本地台与部分数字台会没有节目单。

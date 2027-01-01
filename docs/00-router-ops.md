@@ -10,7 +10,7 @@
 
 ## 1. 项目目的
 
-- 让路由器在无人值守的情况下，按计划刷新外部数据（当前落地为 IPTV 频道列表 `dx.txt` / `dx.m3u`）
+- 让路由器在无人值守的情况下，按计划刷新外部数据（当前落地为 IPTV 频道列表 `dx.txt` / `dx.m3u` / `fcc.m3u`）
 - 以远程仓库现有文件作为基线做增量更新，保留基线独有的本地频道、第三方源与顺序（方案 B）
 - 仅当内容确有变化时才写远端，无变化保持静默；任何一步异常则中止、不写坏远端
 - 把环境依赖、配置、运行状态、日志和凭据全部参数化并分区存放，便于迁移到其他路由器或环境
@@ -49,7 +49,7 @@ buildyuan/iptv/
 ├── AGENTS.md                      · 仓库协作总则（数据文件 + 路由器脚本）
 ├── LICENSE                        · MIT（全仓统一）
 ├── .gitignore / .gitattributes
-├── dx.txt / dx.m3u               · 订阅数据（自动生成/维护，勿手工改写格式）
+├── dx.txt / dx.m3u / fcc.m3u     · 订阅数据（自动生成/维护，勿手工改写格式）
 ├── telecom.m3u                   · 历史地址归档（全部出现过地址去重、名称取最新，勿手工编辑）
 ├── config/                        · 配置模板（全占位符；真实配置本地私有）
 ├── router-scripts/
@@ -58,7 +58,7 @@ buildyuan/iptv/
 │   │   └── fetch-channels.py      · 本机重放认证，拉取官方频道列表页面
 │   ├── playlist/
 │   │   ├── parse-channel-list.py  · 频道列表页面 → 脱敏 JSON / m3u / txt
-│   │   └── build-playlist.py      · 按规则清洗 + 基线增量合并 → dx.txt / dx.m3u
+│   │   └── build-playlist.py      · 按规则清洗 + 基线增量合并 → dx.txt / dx.m3u / fcc.m3u
 │   └── install/
 │       └── bootstrap-packages.sh  · 路由器依赖安装与运行环境自检（幂等）
 ├── docs/                          · 00（本指南）以及 01–08；images/ 为文档插图（SVG）
@@ -66,7 +66,7 @@ buildyuan/iptv/
     └── daily-run-walkthrough.md   · 从零部署到一次完整定时运行的示例流程
 ```
 
-除根目录的订阅数据文件（`dx.txt` / `dx.m3u` / `telecom.m3u`）与原有 `README.md` 外，仓库只保存模板、脚本与说明文档；
+除根目录的订阅数据文件（`dx.txt` / `dx.m3u` / `fcc.m3u` / `telecom.m3u`）与原有 `README.md` 外，仓库只保存模板、脚本与说明文档；
 `settings.json`、`gitee.token`、`stb-auth-params.json`、`playlist-rules.json`、`last/`、`state/`、`logs/` 等真实文件
 全部被根 `.gitignore` 忽略。脚本修改与提交规范见根目录 `AGENTS.md`。
 
@@ -77,7 +77,7 @@ buildyuan/iptv/
 | `router-scripts/router/run-daily.py` | 路由器 | 编排全流程：取基线、调抓取、解析、清洗、安全闸、按需 PUT 远端、落 last/状态/日志；加单实例锁并清理临时目录 | 环境变量 `IPTV_BASE`（默认 `/etc/iptv`）、`IPTV_WORK`（默认 `/tmp/iptv_run`）、`GITEE_API_BASE` | 0 成功（含无变化/跳过）/ 1 失败 |
 | `router-scripts/router/fetch-channels.py` | 路由器 | 临时加策略路由 → wget 带 cookie 会话重放两级认证 → 拉频道列表页 → 清理规则与临时文件 | `--params`、`--out`、`--node`、`--table`、`--prio`、`--workdir`、`--timeout` | 0 成功 / 1 认证失败 / 2 配置或规则错误 / 3 列表请求失败 |
 | `router-scripts/playlist/parse-channel-list.py` | 路由器/PC | 解析频道列表页面，输出去令牌化的 `channels.json` 与列表文件 | `页面路径 --out <目录>` | 0 / 1 / 2 |
-| `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--include-pip`、`--epg-file`、`--logo-index-file`（rules 新增 `epg_lookup`、`epg_aliases`、`logo_provider`、`logo_index_url`、`logo_names`、`m3u_addr_template`） | 0 / 1 输入错误 / 2 规则或参数错误 |
+| `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--include-pip`、`--epg-file`、`--logo-index-file`（rules 新增 `epg_lookup`、`epg_aliases`、`logo_provider`、`logo_index_url`、`logo_names`、`m3u_addr_template`、`fcc_m3u_addr_template`（输出 dx.txt / dx.m3u / fcc.m3u）） | 0 / 1 输入错误 / 2 规则或参数错误 |
 | `router-scripts/install/bootstrap-packages.sh` | 路由器 | 幂等安装 `python3-light`、`python3-urllib`、`python3-xml`、`python3-openssl`、`python3-idna`、`curl`、`ca-bundle`（必要时 `wget-ssl`），校验模块/工具/`ip rule`/存储 | 无 | 0 成功 / 非 0 缺失 |
 
 ## 6. 使用方法
@@ -137,7 +137,7 @@ chmod 700 "$IPTV_BASE/config" && chmod 600 "$IPTV_BASE/config/"*
 ├── bin/        run-daily.py、fetch-channels.py
 ├── scripts/    parse-channel-list.py、build-playlist.py
 ├── config/     settings.json、gitee.token、stb-auth-params.json、playlist-rules.json（700/600）
-├── last/       最近一次成功的 dx.txt / dx.m3u 缓存（远端不可用时的基线回退）
+├── last/       最近一次成功的 dx.txt / dx.m3u / fcc.m3u 缓存（远端不可用时的基线回退）
 ├── state/      status.json（最近一次运行结果，失败保留 last_ok_time）、history.jsonl（每次运行摘要）
 └── logs/       iptv.log（主日志，>256KB 自动截尾）、cron.log（cron 标准输出重定向）
 ```
@@ -151,7 +151,7 @@ cat /etc/iptv/state/status.json
 tail -20 /etc/iptv/logs/iptv.log
 ```
 
-预期：`DONE updated=none` 或 `updated=dx.txt,dx.m3u`，`status.json` 中 `"ok": true`。
+预期：`DONE updated=none` 或 `updated=dx.m3u,fcc.m3u,dx.txt`，`status.json` 中 `"ok": true`。
 若失败：不要直接改生产目录反复试，按 `docs/02-daily-flow.md` 用独立临时 `IPTV_BASE` 副本排查。
 
 ### 6.5 配置定时任务与升级保留
@@ -183,10 +183,11 @@ tail -20 /etc/iptv/logs/iptv.log
 
 `run-daily.py` 会主动补齐 `PATH=/usr/sbin:/usr/bin:/sbin:/bin:…`，避免 cron 极简环境下找不到 `curl/wget/ip`。
 
-### 6.7 部署 rtp2httpd + FCC（dx.m3u 单播）
+### 6.7 部署 rtp2httpd + FCC（fcc.m3u 单播，dx.m3u 回落组播）
 
-`dx.m3u` 通过路由器上的 [rtp2httpd](https://github.com/stackia/rtp2httpd) 转为单播，并启用运营商 FCC 快速换台；
-`dx.txt` 始终保持原生 `rtp://` 组播作为兜底。`build-playlist.py` 按私有规则 `m3u_addr_template` 渲染 m3u 地址行，
+`fcc.m3u` 通过路由器上的 [rtp2httpd](https://github.com/stackia/rtp2httpd) 转为单播，并启用运营商 FCC 快速换台；
+`dx.m3u`（2027-01-01 起回落原生 `rtp://` 组播 + rtsp 回看）与 `dx.txt` 保持原生组播，供支持组播的设备直接播放/兜底。
+`build-playlist.py` 按私有规则 `fcc_m3u_addr_template` 渲染 fcc.m3u 地址行（`m3u_addr_template` 留空则 dx.m3u 直出 `rtp://`），
 内部主键与 txt 仍为组播 `IP:端口`，因此基线合并、回看继承、归档去重均不受影响。
 
 安装（OpenWrt 24.10 / `aarch64_cortex-a53` 示例，其它架构取 GitHub Release 对应 ipk）：
@@ -227,7 +228,8 @@ uci commit firewall; /etc/init.d/firewall reload
 私有 `/etc/iptv/config/playlist-rules.json` 增加（示例为本机实测值，勿入库）：
 
 ```json
-"m3u_addr_template": "http://<ROUTER_LAN_IP>:5140/rtp/{addr}?fcc=<FCC_IP>:8027&fcc-type=huawei"
+"m3u_addr_template": "",
+"fcc_m3u_addr_template": "http://<ROUTER_LAN_IP>:5140/rtp/{addr}?fcc=<FCC_IP>:8027&fcc-type=huawei"
 ```
 
 验证（**必须以实际收到的字节数为准**，`HTTP 200` 不算）：
@@ -245,13 +247,16 @@ FCC 说明：成都电信 FCC 服务器 `<FCC_IP>:8027`（华为协议，来自�
 
 ## 7. 数据存放与同步方式
 
-- **基线来源**：每轮先通过内容 API GET 目标仓库的 `dx.txt` / `dx.m3u`；若远端暂时不可用则回退 `last/`
+- **基线来源**：每轮先通过内容 API GET 目标仓库的 `dx.txt` / `dx.m3u` / `fcc.m3u`（fcc.m3u 远端暂缺不阻塞，
+  按新文件处理）；若远端暂时不可用则回退 `last/`
   缓存（`baseline_source=last`），两者都没有才失败
 - **方案 B 增量**：抓取解析后的列表不直接覆盖远端，而是与基线逐频道合并——基线已有地址与顺序全部保留，
   只补充抓取表中新出现的官方地址/频道；基线独有频道（本地台、第三方源等）原样保留
-- **安全闸**：地址/频道数不得低于基线、不得异常暴增、结构下限校验；不通过直接失败且不触碰远端
+- **安全闸**：地址/频道数不得低于基线、不得异常暴增、结构下限校验；`fcc.m3u` 与 `dx.m3u` 除地址行外必须
+  逐行一致；不通过直接失败且不触碰远端
 - **写入条件**：仅当新内容与基线字节不同才 PUT；无变化输出 `PUSH no-change`，不产生空提交；固定先推
-  `dx.m3u` 再推 `dx.txt`，每次 PUT 后立即回读校验字节一致，失败/不一致按退避重试
+  `dx.m3u` 再推 `fcc.m3u`（远端不存在时按新文件创建）最后 `dx.txt`，每次 PUT 后立即回读校验字节一致，
+  失败/不一致按退避重试
 - **本地留痕**：成功后写 `last/`（当前生效版本）、`state/status.json`（结果摘要，含 `last_ok_time`/`sha256`）
   并追加 `state/history.jsonl`；完整过程见 `logs/iptv.log`
 - **不得入库**：真实 `config/*`、令牌、认证参数、清洗规则、`last/`、`state/`、`logs/`、页面/抓包等

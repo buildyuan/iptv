@@ -3,11 +3,13 @@
 """路由器端每日数据任务主流程：远程基线增量更新（方案 B）。
 
 流程：
-  1. 从代码托管平台 API 拉取目标仓库的 dx.txt / dx.m3u 作为基线；失败时回退到本地 last 缓存
+  1. 从代码托管平台 API 拉取目标仓库的 dx.txt / dx.m3u / fcc.m3u 作为基线；失败时回退到本地 last 缓存
+     （fcc.m3u 远端缺失/拉取失败不阻塞，视为新文件）
   2. 调 fetch-channels.py 在路由器本机重放认证，拉取官方频道列表页面（临时策略路由，自动清理）
   3. parse-channel-list.py 解析 → channels.json（脱敏）
-  4. build-playlist.py --baseline-dir 按本地规则增量清洗 → 临时目录的新 dx.txt / dx.m3u
-  5. 安全闸：新地址/频道数不得少于基线、也不得异常暴增；不通过则中止且不改远程仓库
+  4. build-playlist.py --baseline-dir 按本地规则增量清洗 → 临时目录的新 dx.txt / dx.m3u / fcc.m3u
+  5. 安全闸：新地址/频道数不得少于基线、也不得异常暴增；fcc.m3u 必须与 dx.m3u 除地址行外逐行一致；
+     不通过则中止且不改远程仓库
   6. 与远程基线比较，仅当内容变化时用内容 API（PUT contents）更新发生变化的文件
   7. 保存 last 缓存、state/status.json、state/history.jsonl，全程写 logs/iptv.log
 
@@ -15,7 +17,8 @@
   - 拉基线、抓官方列表、推送三类外部操作各有最多 3 次退避重试（默认 30/60/120 秒 + 20% 随机抖动，
     IPTV_RETRY_DELAYS 环境变量可覆盖）；认证失败（FAIL_AUTH/FAIL_CONFIG）不重试、单独标记为 auth/config
   - 抓取工具自适应：curl 优先，GET 缺失时回退 wget / uclient-fetch（PUT 仍依赖 curl 并明确报错）
-  - 推送顺序固定 dx.m3u -> dx.txt，逐个 PUT 后立即回读校验字节一致，不一致/失败触发重试
+  - 推送顺序固定 dx.m3u -> fcc.m3u -> dx.txt，逐个 PUT 后立即回读校验字节一致，不一致/失败触发重试；
+    fcc.m3u 远端不存在时按新文件创建（PUT 不带 sha）
   - status.json 增加 last_ok_time / last_attempt_time / duration_ms / sha256 / next_retry / error_class，
     失败时保留最近成功时间；state/history.jsonl 追加每次运行摘要（>256KB 截取最近 200 行）
   - 支持 --retry-if-needed：仅当今天还没有成功记录才执行（供 03:40/04:40 补跑 cron 使用）
@@ -75,6 +78,10 @@ UA = "iptv-router/1.0"
 
 # 补跑 cron 时隙（与 crontab 中 03:00 / 03:40 / 04:40 对应）
 RETRY_SLOTS = [(3, 0), (3, 40), (4, 40)]
+
+# 仓库播放列表文件：dx.txt / dx.m3u 必须存在；fcc.m3u（rtp2httpd+FCC 单播）允许远端暂缺
+FILES_REQUIRED = ("dx.txt", "dx.m3u")
+FILES_ALL = ("dx.txt", "dx.m3u", "fcc.m3u")
 
 # 安全闸默认阈值（可在 settings.json 用同名键覆盖）
 DEFAULT_GUARD = {
@@ -235,10 +242,11 @@ def put_remote(repo, branch, path, content, sha, message, token):
     payload = {
         "access_token": token,
         "content": base64.b64encode(content).decode("ascii"),
-        "sha": sha,
         "message": message,
         "branch": branch,
     }
+    if sha:
+        payload["sha"] = sha  # sha 为 None 时按新文件创建
     pf = os.path.join(WORK, "push_payload.json")
     with open(pf, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False)
@@ -277,6 +285,21 @@ def count_dx(raw):
             addrs += 1
             names.add(line.split(",", 1)[0])
     return {"groups": groups, "channels": len(names), "addrs": addrs}
+
+
+def fcc_consistent(m3u_raw, fcc_raw):
+    """fcc.m3u 与 dx.m3u 除地址行外必须逐行一致（fcc 地址行是 http 单播，dx 是 rtp:// 组播）。"""
+    a = m3u_raw.decode("utf-8", "replace").splitlines()
+    b = fcc_raw.decode("utf-8", "replace").splitlines()
+    if len(a) != len(b):
+        return False
+    for la, lb in zip(a, b):
+        if la == lb:
+            continue
+        if lb.startswith(("http://", "https://")) and not la.startswith("#"):
+            continue
+        return False
+    return True
 
 
 def reject_placeholder(value, what):
@@ -391,15 +414,19 @@ def main():
             os.makedirs(os.path.join(WORK, d), exist_ok=True)
         log("START")
 
-        # 1. 基线：远端仓库 dx.txt / dx.m3u（带退避重试），全部失败才回退 last 缓存
+        # 1. 基线：远端仓库 dx.txt / dx.m3u / fcc.m3u（带退避重试），全部失败才回退 last 缓存
         stage = "baseline"
         def fetch_baseline(attempt):
             got = {}
-            for name in ("dx.txt", "dx.m3u"):
+            for name in FILES_REQUIRED:
                 raw, _sha = fetch_remote(repo, branch, name)
                 if not raw:
                     raise RuntimeError("empty remote file %s" % name)
                 got[name] = raw
+            try:
+                got["fcc.m3u"], _ = fetch_remote(repo, branch, "fcc.m3u")
+            except Exception:
+                got["fcc.m3u"] = b""  # 远端暂无 fcc.m3u，视为新文件
             return got
         try:
             base = with_retries("baseline", fetch_baseline)
@@ -408,16 +435,20 @@ def main():
             log("WARN baseline remote failed after retries: %s" % str(e)[:160])
             baseline_source = "last"
             base = {}
-            for name in ("dx.txt", "dx.m3u"):
+            for name in FILES_ALL:
                 cached = os.path.join(LAST, name)
-                if not os.path.exists(cached):
+                if os.path.exists(cached):
+                    with open(cached, "rb") as f:
+                        base[name] = f.read()
+                elif name in FILES_REQUIRED:
                     raise StageError("no baseline for %s and no last cache" % name, "baseline")
-                with open(cached, "rb") as f:
-                    base[name] = f.read()
-        for name in ("dx.txt", "dx.m3u"):
+                else:
+                    base[name] = b""
+        for name in FILES_ALL:
             with open(os.path.join(WORK, "baseline", name), "wb") as f:
                 f.write(base[name])
-        log("BASELINE source=%s txt=%s m3u=%s" % (baseline_source, len(base["dx.txt"]), len(base["dx.m3u"])))
+        log("BASELINE source=%s txt=%s m3u=%s fcc=%s" %
+            (baseline_source, len(base["dx.txt"]), len(base["dx.m3u"]), len(base["fcc.m3u"])))
 
         # 2. 本机重放拉取官方频道列表（认证失败不重试；网络/列表失败退避重试）
         stage = "fetch"
@@ -475,7 +506,10 @@ def main():
             new_txt = f.read()
         with open(new_m3u_p, "rb") as f:
             new_m3u = f.read()
-        new = {"dx.txt": new_txt, "dx.m3u": new_m3u}
+        fcc_p = os.path.join(WORK, "out", "fcc.m3u")
+        with open(fcc_p, "rb") as f:
+            new_fcc = f.read() if os.path.exists(fcc_p) else b""
+        new = {"dx.txt": new_txt, "dx.m3u": new_m3u, "fcc.m3u": new_fcc}
 
         # 5. 安全闸
         stage = "guard"
@@ -488,21 +522,29 @@ def main():
             raise StageError("output grew abnormally", "guard")
         if nc["groups"] < 1 or nc["addrs"] < guard["guard_min_addresses"]:
             raise StageError("output structure invalid", "guard")
+        if new["fcc.m3u"] and not fcc_consistent(new["dx.m3u"], new["fcc.m3u"]):
+            raise StageError("fcc.m3u inconsistent with dx.m3u", "guard")
 
-        # 6. 推送（仅变化文件；固定先 dx.m3u 后 dx.txt，每次 PUT 后回读校验，失败退避重试）
+        # 6. 推送（仅变化文件；固定先 dx.m3u 后 fcc.m3u 再 dx.txt，每次 PUT 后回读校验，失败退避重试）
         stage = "push"
         with open(TOKEN_FILE, encoding="utf-8") as f:
             token = f.read().strip()
         reject_placeholder(token, "token")
-        changed = [n for n in ("dx.m3u", "dx.txt") if new[n] != base[n]]
+        changed = [n for n in ("dx.m3u", "fcc.m3u", "dx.txt") if new[n] != base[n]]
         if not changed:
             log("PUSH no-change")
         else:
-            msg = "chore: auto-update dx.txt / dx.m3u (%s)" % time.strftime("%Y-%m-%d")
+            msg = "chore: auto-update dx.txt / dx.m3u / fcc.m3u (%s)" % time.strftime("%Y-%m-%d")
             def push_all(attempt):
                 for name in changed:
                     content = new[name]
-                    cur_raw, cur_sha = fetch_remote(repo, branch, name)
+                    try:
+                        cur_raw, cur_sha = fetch_remote(repo, branch, name)
+                    except Exception:
+                        if name == "fcc.m3u":
+                            cur_raw, cur_sha = b"", None  # 远端暂缺，按新文件创建
+                        else:
+                            raise
                     if cur_raw == content:
                         log("PUSH %s already-up-to-date" % name)
                         if name not in updated:
@@ -520,7 +562,9 @@ def main():
 
         # 7. 保存 last 缓存与状态
         stage = "save"
-        for name in ("dx.txt", "dx.m3u"):
+        for name in FILES_ALL:
+            if not new.get(name):
+                continue  # fcc.m3u 未生成时不动旧缓存
             tmp = os.path.join(LAST, name + ".tmp")
             with open(tmp, "wb") as f:
                 f.write(new[name])
@@ -531,7 +575,7 @@ def main():
             "channels": nc["channels"],
             "addrs": nc["addrs"],
             "groups": nc["groups"],
-            "sha256": {n: hashlib.sha256(new[n]).hexdigest() for n in ("dx.txt", "dx.m3u")},
+            "sha256": {n: hashlib.sha256(new[n]).hexdigest() for n in FILES_ALL},
             "next_retry": "",
             "error_class": "",
         })
