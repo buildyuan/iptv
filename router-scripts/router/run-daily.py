@@ -48,6 +48,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -201,16 +202,23 @@ def _which(name):
     return shutil.which(name)
 
 
+class NotFoundError(RuntimeError):
+    """内容 API 返回 404（远端文件不存在），区别于网络/API 故障"""
+
+
 def http_get(url, timeout=25):
-    """HTTP GET 文本：curl 优先，缺失时回退 wget / uclient-fetch"""
+    """HTTP GET 文本（末行附 HTTP 状态码）：curl 优先，缺失时回退 wget / uclient-fetch"""
     curl = _which("curl")
     if curl:
-        return run([curl, "-sS", "-L", "-m", str(timeout), "-A", UA, url], timeout + 15)
+        return run([curl, "-sS", "-L", "-m", str(timeout), "-A", UA,
+                    "-w", "\n%{http_code}", url], timeout + 15)
     for tool in ("wget", "uclient-fetch"):
         exe = _which(tool)
         if exe:
             cmd = [exe, "-q", "-T", str(timeout), "-O", "-", url]
-            return run(cmd, timeout + 15)
+            # 回退工具拿不到状态码，code 置空（调用方按未知处理，不当作 404）
+            rc, out, err = run(cmd, timeout + 15)
+            return rc, out + "\n", err
     raise StageError("no HTTP tool (curl/wget/uclient-fetch)", "tool", retryable=False)
 
 
@@ -231,8 +239,15 @@ def fetch_remote(repo, branch, path, timeout=25):
     rc, out, err = http_get(contents_url(repo, path) + "?ref=" + branch, timeout=timeout)
     if rc != 0:
         raise RuntimeError("get %s rc=%d %s" % (path, rc, err.strip()[:120]))
+    body, _, code = out.rpartition("\n")
+    code = code.strip()
+    # Gitee 对不存在的文件有两种形态：HTTP 404，或 HTTP 200 + 空数组 "[]"，都视为远端缺失
+    if code == "404" or body.strip() == "[]":
+        raise NotFoundError("remote %s not found (http=%s)" % (path, code or "?"))
+    if code and not code.startswith("2"):
+        raise RuntimeError("get %s http=%s %s" % (path, code, body.strip()[:80]))
     try:
-        j = json.loads(out)
+        j = json.loads(body)
         return base64.b64decode(j["content"]), j["sha"]
     except Exception:
         raise RuntimeError("bad content api response for %s" % path)
@@ -287,8 +302,18 @@ def count_dx(raw):
     return {"groups": groups, "channels": len(names), "addrs": addrs}
 
 
+def canonical_addr(addr):
+    """组播/单播地址归一为 IP:端口 主键（与 epg/common.py canonical_addr 同口径）。"""
+    a = (addr or "").strip().lstrip("\ufeff")
+    m = re.match(r"^https?://[^/]+/rtp/(\d+\.\d+\.\d+\.\d+:\d+)", a, re.I)
+    if m:
+        return m.group(1)
+    return re.sub(r"^rtp://", "", a, flags=re.I)
+
+
 def fcc_consistent(m3u_raw, fcc_raw):
-    """fcc.m3u 与 dx.m3u 除地址行外必须逐行一致（fcc 地址行是 http 单播，dx 是 rtp:// 组播）。"""
+    """fcc.m3u 与 dx.m3u 除地址行外必须逐行一致；且地址行 dx 必须是 rtp:// 组播、
+    fcc 必须是 http 单播并指向同一 IP:端口（防止两份单播互相"通过"校验）。"""
     a = m3u_raw.decode("utf-8", "replace").splitlines()
     b = fcc_raw.decode("utf-8", "replace").splitlines()
     if len(a) != len(b):
@@ -296,9 +321,12 @@ def fcc_consistent(m3u_raw, fcc_raw):
     for la, lb in zip(a, b):
         if la == lb:
             continue
-        if lb.startswith(("http://", "https://")) and not la.startswith("#"):
-            continue
-        return False
+        if la.startswith("#"):
+            return False  # 注释/EXTINF 行必须逐字节一致
+        if not la.startswith("rtp://") or not lb.startswith(("http://", "https://")):
+            return False
+        if canonical_addr(la) != canonical_addr(lb):
+            return False
     return True
 
 
@@ -425,7 +453,7 @@ def main():
                 got[name] = raw
             try:
                 got["fcc.m3u"], _ = fetch_remote(repo, branch, "fcc.m3u")
-            except Exception:
+            except NotFoundError:
                 got["fcc.m3u"] = b""  # 远端暂无 fcc.m3u，视为新文件
             return got
         try:
@@ -507,8 +535,11 @@ def main():
         with open(new_m3u_p, "rb") as f:
             new_m3u = f.read()
         fcc_p = os.path.join(WORK, "out", "fcc.m3u")
-        with open(fcc_p, "rb") as f:
-            new_fcc = f.read() if os.path.exists(fcc_p) else b""
+        if os.path.exists(fcc_p):
+            with open(fcc_p, "rb") as f:
+                new_fcc = f.read()
+        else:
+            new_fcc = b""  # 规则未配置 fcc_m3u_addr_template 时文件不生成
         new = {"dx.txt": new_txt, "dx.m3u": new_m3u, "fcc.m3u": new_fcc}
 
         # 5. 安全闸
@@ -522,7 +553,10 @@ def main():
             raise StageError("output grew abnormally", "guard")
         if nc["groups"] < 1 or nc["addrs"] < guard["guard_min_addresses"]:
             raise StageError("output structure invalid", "guard")
-        if new["fcc.m3u"] and not fcc_consistent(new["dx.m3u"], new["fcc.m3u"]):
+        # fcc.m3u 必须非空且与 dx.m3u 除地址行外逐行一致；为空视为规则漏配（防覆盖远端）
+        if not new["fcc.m3u"]:
+            raise StageError("fcc.m3u empty: fcc_m3u_addr_template 未配置或输出为空", "guard")
+        if not fcc_consistent(new["dx.m3u"], new["fcc.m3u"]):
             raise StageError("fcc.m3u inconsistent with dx.m3u", "guard")
 
         # 6. 推送（仅变化文件；固定先 dx.m3u 后 fcc.m3u 再 dx.txt，每次 PUT 后回读校验，失败退避重试）
@@ -540,11 +574,8 @@ def main():
                     content = new[name]
                     try:
                         cur_raw, cur_sha = fetch_remote(repo, branch, name)
-                    except Exception:
-                        if name == "fcc.m3u":
-                            cur_raw, cur_sha = b"", None  # 远端暂缺，按新文件创建
-                        else:
-                            raise
+                    except NotFoundError:
+                        cur_raw, cur_sha = b"", None  # 远端暂缺，按新文件创建
                     if cur_raw == content:
                         log("PUSH %s already-up-to-date" % name)
                         if name not in updated:
@@ -556,7 +587,7 @@ def main():
                         raise RuntimeError("verify mismatch after put %s" % name)
                     if name not in updated:
                         updated.append(name)
-                    log("PUSH %s OK sha_old=%s" % (name, cur_sha[:10]))
+                    log("PUSH %s OK sha_old=%s" % (name, (cur_sha or "new")[:10]))
                 return list(updated)
             updated = with_retries("push", push_all)
 
@@ -575,7 +606,8 @@ def main():
             "channels": nc["channels"],
             "addrs": nc["addrs"],
             "groups": nc["groups"],
-            "sha256": {n: hashlib.sha256(new[n]).hexdigest() for n in FILES_ALL},
+            # 只记录实际生成/写入的文件，避免把"空串哈希"误当成 fcc.m3u 的指纹
+            "sha256": {n: hashlib.sha256(new[n]).hexdigest() for n in FILES_ALL if new.get(n)},
             "next_retry": "",
             "error_class": "",
         })
