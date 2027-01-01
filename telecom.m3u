@@ -253,12 +253,6 @@ rtp://239.94.0.106:5140
 rtp://239.94.2.52:5140
 #EXTINF:-1 tvg-name="凤凰资讯" group-title="卫视",凤凰资讯
 rtp://239.94.2.49:5140
-#EXTINF:-1 tvg-name="Animax" group-title="卫视",Animax
-http://avd.iptviptv.site:9694/hls/903/index.m3u8
-#EXTINF:-1 tvg-name="Animax" group-title="卫视",Animax
-http://qwe.iptviptv.site:9694/hls/903/index.m3u8
-#EXTINF:-1 tvg-name="Animax" group-title="卫视",Animax
-http://ss.iptviptv.site:9694/hls/903/index.m3u8
 #EXTINF:-1 tvg-name="CETV1" group-title="卫视",CETV1
 rtp://239.93.1.111:5140
 #EXTINF:-1 tvg-name="CETV2" group-title="卫视",CETV2
@@ -271,22 +265,6 @@ rtp://239.93.1.93:5140
 rtp://239.93.0.157:2194
 #EXTINF:-1 tvg-name="ChannelV" group-title="卫视",ChannelV
 rtp://239.93.1.7:2194
-#EXTINF:-1 tvg-name="HBO" group-title="卫视",HBO
-http://avd.iptviptv.site:9694/hls/1001/index.m3u8
-#EXTINF:-1 tvg-name="HBO" group-title="卫视",HBO
-http://qwe.iptviptv.site:9694/hls/1001/index.m3u8
-#EXTINF:-1 tvg-name="HBO" group-title="卫视",HBO
-http://ss.iptviptv.site:9694/hls/1001/index.m3u8
-#EXTINF:-1 tvg-name="KBS" group-title="卫视",KBS
-http://qwe.iptviptv.site:9694/hls/1005/index.m3u8
-#EXTINF:-1 tvg-name="NHK" group-title="卫视",NHK
-http://qwe.iptviptv.site:9694/hls/1004/index.m3u8
-#EXTINF:-1 tvg-name="TVB PLUS" group-title="卫视",TVB PLUS
-http://avd.iptviptv.site:9694/hls/905/index.m3u8
-#EXTINF:-1 tvg-name="TVB PLUS" group-title="卫视",TVB PLUS
-http://qwe.iptviptv.site:9694/hls/905/index.m3u8
-#EXTINF:-1 tvg-name="TVB PLUS" group-title="卫视",TVB PLUS
-http://ss.iptviptv.site:9694/hls/905/index.m3u8
 #EXTINF:-1 tvg-name="三沙卫视" group-title="卫视",三沙卫视
 rtp://239.93.42.58:5140
 #EXTINF:-1 tvg-name="东南卫视" group-title="卫视",东南卫视
@@ -295,12 +273,6 @@ rtp://239.93.0.42:5140
 rtp://239.93.0.123:5140
 #EXTINF:-1 tvg-name="云南卫视" group-title="卫视",云南卫视
 rtp://239.93.1.174:5140
-#EXTINF:-1 tvg-name="今日俄罗斯" group-title="卫视",今日俄罗斯
-http://avd.iptviptv.site:9694/hls/1003/index.m3u8
-#EXTINF:-1 tvg-name="今日俄罗斯" group-title="卫视",今日俄罗斯
-http://qwe.iptviptv.site:9694/hls/1003/index.m3u8
-#EXTINF:-1 tvg-name="今日俄罗斯" group-title="卫视",今日俄罗斯
-http://ss.iptviptv.site:9694/hls/1003/index.m3u8
 #EXTINF:-1 tvg-name="兵团卫视" group-title="卫视",兵团卫视
 rtp://239.93.42.43:5140
 #EXTINF:-1 tvg-name="内蒙古卫视" group-title="卫视",内蒙古卫视
@@ -317,32 +289,16 @@ rtp://239.93.1.9:2192
 rtp://239.93.0.118:2191
 #EXTINF:-1 tvg-name="凤凰资讯" group-title="卫视",凤凰资讯
 rtp://239.93.1.4:2191
-#EXTINF:-1 tvg-name="凤凰资讯" group-title="卫视",凤凰资讯
-239.93.1.4:2191MTV
 #EXTINF:-1 tvg-name="北京卫视" group-title="卫视",北京卫视
 rtp://239.93.0.180:5140
 #EXTINF:-1 tvg-name="北京卫视" group-title="卫视",北京卫视
 rtp://239.93.42.102:5140
 #EXTINF:-1 tvg-name="北京卫视" group-title="卫视",北京卫视
 rtp://239.93.42.103:5140
-#EXTINF:-1 tvg-name="千禧經典台" group-title="卫视",千禧經典台
-http://qwe.iptviptv.site:9694/hls/901/index.m3u8
-#EXTINF:-1 tvg-name="千禧经典台" group-title="卫视",千禧经典台
-http://avd.iptviptv.site:9694/hls/901/index.m3u8
-#EXTINF:-1 tvg-name="千禧经典台" group-title="卫视",千禧经典台
-http://ss.iptviptv.site:9694/hls/901/index.m3u8
 #EXTINF:-1 tvg-name="厦门卫视" group-title="卫视",厦门卫视
 rtp://239.93.42.57:5140
 #EXTINF:-1 tvg-name="吉林卫视" group-title="卫视",吉林卫视
 rtp://239.93.0.248:5140
-#EXTINF:-1 tvg-name="大湾区卫视" group-title="卫视",大湾区卫视
-http://[2409:8087:5e00:24::1e]:6060/000000001000/1000000002000011619/index.m3u8
-#EXTINF:-1 tvg-name="天映經典頻道" group-title="卫视",天映經典頻道
-http://avd.iptviptv.site:9694/hls/914/index.m3u8
-#EXTINF:-1 tvg-name="天映經典頻道" group-title="卫视",天映經典頻道
-http://ss.iptviptv.site:9694/hls/914/index.m3u8
-#EXTINF:-1 tvg-name="天映经典频道" group-title="卫视",天映经典频道
-http://qwe.iptviptv.site:9694/hls/914/index.m3u8
 #EXTINF:-1 tvg-name="天津卫视" group-title="卫视",天津卫视
 rtp://239.93.0.167:5140
 #EXTINF:-1 tvg-name="宁夏卫视" group-title="卫视",宁夏卫视
@@ -373,24 +329,8 @@ rtp://239.93.0.249:5140
 rtp://239.93.0.194:5140
 #EXTINF:-1 tvg-name="新疆卫视" group-title="卫视",新疆卫视
 rtp://239.93.0.82:5140
-#EXTINF:-1 tvg-name="无线新闻台" group-title="卫视",无线新闻台
-http://avd.iptviptv.site:9694/hls/906/index.m3u8
-#EXTINF:-1 tvg-name="无线新闻台" group-title="卫视",无线新闻台
-http://qwe.iptviptv.site:9694/hls/906/index.m3u8
-#EXTINF:-1 tvg-name="无线新闻台" group-title="卫视",无线新闻台
-http://ss.iptviptv.site:9694/hls/906/index.m3u8
-#EXTINF:-1 tvg-name="日本NHK" group-title="卫视",日本NHK
-http://avd.iptviptv.site:9694/hls/1004/index.m3u8
-#EXTINF:-1 tvg-name="日本NHK" group-title="卫视",日本NHK
-http://ss.iptviptv.site:9694/hls/1004/index.m3u8
 #EXTINF:-1 tvg-name="早期教育" group-title="卫视",早期教育
 rtp://239.93.0.117:5140
-#EXTINF:-1 tvg-name="明珠台" group-title="卫视",明珠台
-http://avd.iptviptv.site:9694/hls/103/index.m3u8
-#EXTINF:-1 tvg-name="明珠台" group-title="卫视",明珠台
-http://qwe.iptviptv.site:9694/hls/103/index.m3u8
-#EXTINF:-1 tvg-name="明珠台" group-title="卫视",明珠台
-http://ss.iptviptv.site:9694/hls/103/index.m3u8
 #EXTINF:-1 tvg-name="星空卫视" group-title="卫视",星空卫视
 rtp://239.93.0.156:2193
 #EXTINF:-1 tvg-name="星空卫视" group-title="卫视",星空卫视
@@ -417,38 +357,6 @@ rtp://239.93.0.250:5140
 rtp://239.93.0.88:5140
 #EXTINF:-1 tvg-name="甘肃卫视" group-title="卫视",甘肃卫视
 rtp://239.93.0.81:5140
-#EXTINF:-1 tvg-name="美亚电影台" group-title="卫视",美亚电影台
-http://avd.iptviptv.site:9694/hls/904/index.m3u8
-#EXTINF:-1 tvg-name="美亚电影台" group-title="卫视",美亚电影台
-http://qwe.iptviptv.site:9694/hls/904/index.m3u8
-#EXTINF:-1 tvg-name="美亚电影台" group-title="卫视",美亚电影台
-http://ss.iptviptv.site:9694/hls/904/index.m3u8
-#EXTINF:-1 tvg-name="翡翠台" group-title="卫视",翡翠台
-http://avd.iptviptv.site:9694/hls/902/index.m3u8
-#EXTINF:-1 tvg-name="翡翠台" group-title="卫视",翡翠台
-http://avd.iptviptv.site:9694/hls/98/index.m3u8
-#EXTINF:-1 tvg-name="翡翠台" group-title="卫视",翡翠台
-http://php.iptviptv.site/iptv.php?id=fct4kcj
-#EXTINF:-1 tvg-name="翡翠台" group-title="卫视",翡翠台
-http://php.iptviptv.site/iptv.php?id=fctyb841
-#EXTINF:-1 tvg-name="翡翠台" group-title="卫视",翡翠台
-http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct3
-#EXTINF:-1 tvg-name="翡翠台" group-title="卫视",翡翠台
-http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct4
-#EXTINF:-1 tvg-name="翡翠台" group-title="卫视",翡翠台
-http://qwe.iptviptv.site:9694/hls/902/index.m3u8
-#EXTINF:-1 tvg-name="翡翠台" group-title="卫视",翡翠台
-http://qwe.iptviptv.site:9694/hls/98/index.m3u8
-#EXTINF:-1 tvg-name="翡翠台" group-title="卫视",翡翠台
-http://ss.iptviptv.site:9694/hls/902/index.m3u8
-#EXTINF:-1 tvg-name="翡翠台" group-title="卫视",翡翠台
-http://ss.iptviptv.site:9694/hls/98/index.m3u8
-#EXTINF:-1 tvg-name="翡翠台(广电)" group-title="卫视",翡翠台(广电)
-http://avd.iptviptv.site:9694/hls/99/index.m3u8
-#EXTINF:-1 tvg-name="翡翠台(广电)" group-title="卫视",翡翠台(广电)
-http://qwe.iptviptv.site:9694/hls/99/index.m3u8
-#EXTINF:-1 tvg-name="翡翠台(广电)" group-title="卫视",翡翠台(广电)
-http://ss.iptviptv.site:9694/hls/99/index.m3u8
 #EXTINF:-1 tvg-name="西藏卫视" group-title="卫视",西藏卫视
 rtp://239.93.0.175:5140
 #EXTINF:-1 tvg-name="西藏卫视" group-title="卫视",西藏卫视
@@ -467,16 +375,6 @@ rtp://239.93.0.176:5140
 rtp://239.93.0.192:5140
 #EXTINF:-1 tvg-name="青海卫视" group-title="卫视",青海卫视
 rtp://239.93.0.85:5140
-#EXTINF:-1 tvg-name="韩国KBS" group-title="卫视",韩国KBS
-http://avd.iptviptv.site:9694/hls/1005/index.m3u8
-#EXTINF:-1 tvg-name="韩国KBS" group-title="卫视",韩国KBS
-http://ss.iptviptv.site:9694/hls/1005/index.m3u8
-#EXTINF:-1 tvg-name="黃金翡翠台" group-title="卫视",黃金翡翠台
-http://avd.iptviptv.site:9694/hls/916/index.m3u8
-#EXTINF:-1 tvg-name="黃金翡翠台" group-title="卫视",黃金翡翠台
-http://qwe.iptviptv.site:9694/hls/916/index.m3u8
-#EXTINF:-1 tvg-name="黃金翡翠台" group-title="卫视",黃金翡翠台
-http://ss.iptviptv.site:9694/hls/916/index.m3u8
 #EXTINF:-1 tvg-name="黑龙江卫视" group-title="卫视",黑龙江卫视
 rtp://239.93.0.183:5140
 #EXTINF:-1 tvg-name="四川卫视" group-title="四川",四川卫视
@@ -643,7 +541,7 @@ rtp://239.94.1.167:5140
 rtp://239.94.1.46:5140
 #EXTINF:-1 tvg-name="家庭理财" group-title="数字",家庭理财
 rtp://239.94.1.50:5140
-#EXTINF:-1 tvg-name="生活时尚" group-title="数字",生活时尚
+#EXTINF:-1 tvg-name="智力体育" group-title="数字",智力体育
 rtp://239.94.1.146:5140
 #EXTINF:-1 tvg-name="环球旅游" group-title="数字",环球旅游
 rtp://239.94.1.147:5140
@@ -981,6 +879,14 @@ rtp://239.94.2.139:5140
 rtp://239.94.2.140:5140
 #EXTINF:-1 tvg-name="925-全网组播" group-title="其他",925-全网组播
 rtp://239.94.2.137:5140
+#EXTINF:-1 tvg-name="剧有引力" group-title="其他",剧有引力
+rtp://239.94.1.71:5140
+#EXTINF:-1 tvg-name="视界综合" group-title="其他",视界综合
+rtp://239.94.1.72:5140
+#EXTINF:-1 tvg-name="悦享剧场" group-title="其他",悦享剧场
+rtp://239.94.1.73:5140
+#EXTINF:-1 tvg-name="悠享生活" group-title="其他",悠享生活
+rtp://239.94.1.74:5140
 #EXTINF:-1 tvg-name="4K乐享" group-title="其他",4K乐享
 rtp://239.93.0.43:5140
 #EXTINF:-1 tvg-name="4K视界专区" group-title="其他",4K视界专区
