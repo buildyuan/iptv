@@ -11,7 +11,9 @@
   5. 安全闸：新地址/频道数不得少于基线、也不得异常暴增；fcc.m3u 必须与 dx.m3u 除地址行外逐行一致；
      不通过则中止且不改远程仓库
   6. 与远程基线比较，仅当内容变化时用内容 API（PUT contents）更新发生变化的文件
-  7. 保存 last 缓存、state/status.json、state/history.jsonl，全程写 logs/iptv.log
+  7. 保存 last 缓存、state/status.json、state/history.jsonl，全程写 logs/iptv.log；
+     log() 的每条日志同步经 logger 转发 syslog（OpenWrt 日志由 logd 记录，syslogd
+     不必运行，logread -e iptv 即可查看）；iptv.log / cron.log 超 256KB 自动截尾轮转
 
 2026-12-22 加固（参考 rtp2httpd 的退避重试 / 失败保留旧数据 / 可观测思路）：
   - 拉基线、抓官方列表、推送三类外部操作各有最多 3 次退避重试（默认 30/60/120 秒 + 20% 随机抖动，
@@ -73,6 +75,7 @@ SETTINGS_FILE = os.path.join(CFG, "settings.json")
 PARAMS_FILE = os.path.join(CFG, "stb-auth-params.json")
 RULES_FILE = os.path.join(CFG, "playlist-rules.json")
 LOG_FILE = os.path.join(LOGS, "iptv.log")
+CRON_LOG_FILE = os.path.join(LOGS, "cron.log")
 STATUS_FILE = os.path.join(STATE, "status.json")
 HISTORY_FILE = os.path.join(STATE, "history.jsonl")
 UA = "iptv-router/1.0"
@@ -115,6 +118,20 @@ def _retry_delays():
     return tuple(out) if out else (30.0, 60.0, 120.0)
 
 
+SYSLOG_TAG = "iptv"
+
+
+def _syslog(msg):
+    """把日志行转发给 syslog。OpenWrt 的日志守护进程是 logd（syslogd 未运行属正常），
+    busybox logger 写 /dev/log 即被 logd 收录（logread -e iptv 可查），便于 ssh 上去
+    第一时间看关键事件。logger 不可用时静默——日志文件仍是权威记录。"""
+    try:
+        subprocess.run(["logger", "-t", SYSLOG_TAG, msg],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+    except Exception:
+        pass
+
+
 def log(msg):
     line = time.strftime("%Y-%m-%d %H:%M:%S ") + msg
     try:
@@ -126,18 +143,22 @@ def log(msg):
         print(line, flush=True)
     except Exception:
         pass
+    _syslog(msg)
 
 
 def rotate_log():
-    """日志超过 256KB 时仅保留最近 500 行，避免长期运行占满存储。"""
-    try:
-        if os.path.getsize(LOG_FILE) > 256 * 1024:
-            with open(LOG_FILE, encoding="utf-8", errors="replace") as f:
-                lines = f.read().splitlines()
-            with open(LOG_FILE, "w", encoding="utf-8") as f:
-                f.write("\n".join(lines[-500:]) + "\n")
-    except OSError:
-        pass
+    """iptv.log / cron.log 超过 256KB 时仅保留最近 500 行，避免长期运行占满存储。
+    （cron.log 由 crontab 的 `>> cron.log 2>&1` 追加写，rename 后下次 cron 触发自动重建，
+    截尾安全。）"""
+    for p in (LOG_FILE, CRON_LOG_FILE):
+        try:
+            if os.path.exists(p) and os.path.getsize(p) > 256 * 1024:
+                with open(p, encoding="utf-8", errors="replace") as f:
+                    lines = f.read().splitlines()
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write("\n".join(lines[-500:]) + "\n")
+        except OSError:
+            pass
 
 
 def load_prev_status():
