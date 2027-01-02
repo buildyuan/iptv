@@ -14,7 +14,11 @@
 
 退出码：0 成功 / 1 认证失败 / 2 参数或配置错误 / 3 频道列表请求失败
 
-安全：只打印状态标记与长度，不打印任何令牌/表单值。"""
+安全：只打印状态标记与长度，不打印任何令牌/表单值。
+POST 凭据（宽带账号/MAC/Authenticator/UserToken/tempKey）一律写 0600 临时文件用
+`wget --post-file` 传入，不进命令行 argv（Kimi R4-P2-1：--post-data 的参数在
+/proc/<pid>/cmdline 里本机任意用户可读，网络慢时暴露长达数十秒；GNU wget 支持
+--post-file，路由器已实测）。"""
 import argparse
 import json
 import os
@@ -74,9 +78,29 @@ def split_hostport(s):
     if ":" not in s:
         raise ValueError("EPG node 应为 ip:port")
     host, port = s.rsplit(":", 1)
-    if not re.match(r"^[0-9A-Za-z.\-]+$", host) or not port.isdigit():
+    if not re.match(r"^[0-9A-Za-z.\-]+$", host) or not re.match(r"^[0-9]+$", port):
+        # 端口用 [0-9] 而非 str.isdigit（R3-1：isdigit 对全角数字返回 True，int() 也接受）
         raise ValueError("EPG node 非法: %r" % s)
     return host, port
+
+
+def cleanup_rules(host, table):
+    """按 host+table 清理全部临时路由规则（Kimi R4-P3-2）。
+
+    旧实现按当前 table/prio 单条删除——settings.json 改过表号/优先级后，旧参数
+    残留的规则永远删不掉且优先级更高。这里遍历 ip rule show 全量清理；SIGTERM
+    等异常退出漏删（finally 不执行）的规则也会在下次运行开始时被清掉。"""
+    rc, out, err = run(["ip", "rule", "show"], timeout=10)
+    if rc != 0:
+        return
+    pat = re.compile(
+        r"^\s*([0-9]+):\s+.*\bto\s+" + re.escape(host) +
+        r"(?:/\d+)?\s+.*\blookup\s+" + re.escape(str(table)) + r"\s*$")
+    for line in out.splitlines():
+        m = pat.match(line)
+        if m:
+            run(["ip", "rule", "del", "to", host, "lookup", str(table),
+                 "priority", m.group(1)], timeout=10)
 
 
 def main():
@@ -122,22 +146,32 @@ def main():
     tempkey = p.get("tempKey", "")
 
     base = f"http://{host}:{port}"
-    rule_cmd = ["ip", "rule", "add", "to", host, "lookup", str(args.table), "priority", str(args.prio)]
-    del_cmd = ["ip", "rule", "del", "to", host, "lookup", str(args.table), "priority", str(args.prio)]
-    run(del_cmd, timeout=10)  # 清理可能残留的同规则
-    rc, out, err = run(rule_cmd, timeout=10)
+    rule_add = ["ip", "rule", "add", "to", host, "lookup", str(args.table),
+                "priority", str(args.prio)]
+    cleanup_rules(host, args.table)  # 先清残留（含改过配置后旧 prio 的规则）
+    rc, out, err = run(rule_add, timeout=10)
     if rc != 0:
         print("FAIL_RULE %s" % (err.strip()[:120] or "ip rule add rc=%d" % rc))
         return 2
 
+    # POST 凭据文件：0600 建立并只传路径给 wget --post-file（不进 argv）
+    auth_post = os.path.join(args.workdir, "auth_post.txt")
+    list_post = os.path.join(args.workdir, "list_post.txt")
+
+    def write_post_file(path, content):
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+
     rc_total = 1
     try:
         wget = shutil.which("wget") or "/usr/bin/wget"
+        write_post_file(auth_post, body)
         rc, out, err = run([
             wget, "-T", str(args.timeout), "-q", "-O", auth_html,
             "--save-cookies", cookie, "--keep-session-cookies",
             "--header=Content-Type: application/x-www-form-urlencoded",
-            "--post-data=" + body,
+            "--post-file=" + auth_post,
             base + "/EPG/jsp/ValidAuthenticationHWCTC.jsp",
         ], timeout=int(args.timeout) + 15)
         try:
@@ -157,11 +191,12 @@ def main():
             "conntype=4&UserToken=%s&tempKey=%s&stbid=%s&SupportHD=1&UserID=%s&Lang=1"
             % (ut, tempkey, stbid6, uid_list)
         )
+        write_post_file(list_post, post)
         rc, out, err = run([
             wget, "-T", str(args.timeout), "-q", "-O", args.out,
             "--load-cookies", cookie,
             "--header=Content-Type: application/x-www-form-urlencoded",
-            "--post-data=" + post,
+            "--post-file=" + list_post,
             base + "/EPG/jsp/getchannellistHWCTC.jsp",
         ], timeout=int(args.timeout) + 20)
         try:
@@ -179,8 +214,8 @@ def main():
         rc_total = 0
         return 0
     finally:
-        run(del_cmd, timeout=10)
-        for f in (cookie, auth_html):
+        cleanup_rules(host, args.table)
+        for f in (cookie, auth_html, auth_post, list_post):
             try:
                 os.remove(f)
             except OSError:

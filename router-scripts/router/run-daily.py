@@ -147,9 +147,10 @@ def log(msg):
 
 
 def rotate_log():
-    """iptv.log / cron.log 超过 256KB 时仅保留最近 500 行，避免长期运行占满存储。
-    （cron.log 由 crontab 的 `>> cron.log 2>&1` 追加写，rename 后下次 cron 触发自动重建，
-    截尾安全。）"""
+    """iptv.log / cron.log 超过 256KB 时原地截尾保留最近 500 行，避免长期运行占满存储。
+    原地写（非 rename）是刻意选择：crontab 对 cron.log 的 `>>` 重定向是 O_APPEND，
+    截尾后后续写入自动追加到新 EOF，不会写歪；rename 会让 crond 已持有的句柄指向
+    旧 inode，把日志写进被改名的历史文件（Kimi R4-P3-1）。"""
     for p in (LOG_FILE, CRON_LOG_FILE):
         try:
             if os.path.exists(p) and os.path.getsize(p) > 256 * 1024:
@@ -302,14 +303,46 @@ def put_remote(repo, branch, path, content, sha, message, token):
     body, _, code = out.rpartition("\n")
     code = code.strip()
     if not (rc == 0 and code in ("200", "201")):
-        raise RuntimeError("push %s failed http=%s rc=%d %s" % (path, code, rc, err.strip()[:80]))
+        # 401/403 是令牌/权限问题，重试无意义（Kimi R4-P2-6：此前统一 internal 可重试，
+        # 认证失败也会白等 210 秒重试 3 次）
+        cls = "auth" if code in ("401", "403") else "push"
+        raise StageError("push %s failed http=%s rc=%d %s" % (path, code, rc, err.strip()[:80]),
+                         cls, retryable=(cls != "auth"))
     # 确认响应里是文件对象（含 sha）而非错误 message
     try:
         j = json.loads(body)
         if not j.get("sha") and not j.get("content"):
-            raise RuntimeError("push %s unexpected response" % path)
+            raise StageError("push %s unexpected response" % path, "push")
     except ValueError:
-        raise RuntimeError("push %s non-json response" % path)
+        raise StageError("push %s non-json response" % path, "push")
+
+
+def push_changed(repo, branch, token, changed, new, message):
+    """推送变更文件（固定顺序 dx.m3u → fcc.m3u → dx.txt），每次 PUT 后回读校验。
+
+    从 main() 闭包提为模块级（Kimi R4-P2-6：推送链路此前 0 单测；提取后可用
+    假 fetch_remote/put_remote 纯内存测试）。返回已确认同步的文件名列表（含
+    "远端本就一致"的文件）；远端缺失按新文件创建（PUT 不带 sha）。"""
+    updated = []
+    for name in changed:
+        content = new[name]
+        try:
+            cur_raw, cur_sha = fetch_remote(repo, branch, name)
+        except NotFoundError:
+            cur_raw, cur_sha = b"", None  # 远端暂缺，按新文件创建
+        if cur_raw == content:
+            log("PUSH %s already-up-to-date" % name)
+            if name not in updated:
+                updated.append(name)
+            continue
+        put_remote(repo, branch, name, content, cur_sha, message, token)
+        chk_raw, _ = fetch_remote(repo, branch, name)
+        if chk_raw != content:
+            raise StageError("verify mismatch after put %s" % name, "push")
+        if name not in updated:
+            updated.append(name)
+        log("PUSH %s OK sha_old=%s" % (name, (cur_sha or "new")[:10]))
+    return updated
 
 
 def count_dx(raw):
@@ -332,10 +365,23 @@ def count_dx(raw):
 def canonical_addr(addr):
     """组播/单播地址归一为 IP:端口 主键（与 epg/common.py canonical_addr 同口径）。"""
     a = (addr or "").strip().lstrip("\ufeff")
-    m = re.match(r"^https?://[^/]+/rtp/(\d+\.\d+\.\d+\.\d+:\d+)", a, re.I)
+    m = re.match(r"^https?://[^/]+/rtp/([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+:[0-9]+)", a, re.I)
     if m:
         return m.group(1)
     return re.sub(r"^rtp://", "", a, flags=re.I)
+
+
+def _mask_token(msg):
+    """日志脱敏：异常文本中可能出现令牌的地方统一替换为 ***（Kimi R4-P3-3：
+    此前只有 main 的兜底 except 脱敏，with_retries 的 RETRY 行直接打原文）。"""
+    try:
+        with open(TOKEN_FILE, encoding="utf-8") as f:
+            tok = f.read().strip()
+        if tok:
+            msg = str(msg).replace(tok, "***")
+    except Exception:
+        pass
+    return msg
 
 
 def fcc_consistent(m3u_raw, fcc_raw, fcc_tpl=""):
@@ -410,7 +456,7 @@ def with_retries(label, fn, delays=None):
                 break
             wait = float(delays[attempt]) * (0.8 + 0.4 * random.random())
             log("RETRY %s attempt=%d/%d wait=%.0fs err=%s" %
-                (label, attempt + 1, len(delays) + 1, wait, str(e)[:120]))
+                (label, attempt + 1, len(delays) + 1, wait, _mask_token(str(e)[:120])))
             time.sleep(wait)
     raise last
 
@@ -425,6 +471,11 @@ def main():
         prev = load_prev_status()
         if (prev.get("last_ok_time") or "").startswith(time.strftime("%Y-%m-%d")):
             log("SKIP already-ok-today (last_ok_time=%s)" % prev.get("last_ok_time"))
+            # 补跑 SKIP 也留痕（Kimi R4-P3-5）：只看 status.json 会误以为 03:40 补跑没触发
+            append_history({
+                "ts": time.strftime("%Y-%m-%d %H:%M:%S"), "skip": "already-ok-today",
+                "last_ok_time": prev.get("last_ok_time") or "",
+            })
             return 0
 
     # 单实例锁（mkdir 原子）；超过 2 小时的锁视为残留进程遗留
@@ -444,7 +495,17 @@ def main():
             locked = False
     if not locked:
         log("SKIP already-running")
+        append_history({
+            "ts": time.strftime("%Y-%m-%d %H:%M:%S"), "skip": "already-running",
+        })
         return 0
+    # 锁归属标记（Kimi R4-P2-2）：finally 只清理"自己持有"的锁与 WORK——
+    # 超 2 小时锁被新实例接管的场景里，旧实例退出时不能删掉新实例的锁/工作文件
+    try:
+        with open(os.path.join(LOCK, "pid"), "w", encoding="utf-8") as f:
+            f.write(str(os.getpid()))
+    except OSError:
+        pass
 
     t_start = time.time()
     prev_status = load_prev_status()
@@ -465,7 +526,13 @@ def main():
         }
 
     try:
-        settings = json.load(open(SETTINGS_FILE, encoding="utf-8"))
+        try:
+            with open(SETTINGS_FILE, encoding="utf-8") as f:
+                settings = json.load(f)
+        except Exception as e:
+            # settings.json 写坏按 config 类快速失败（Kimi R4-P3-3：此前落 internal）
+            raise StageError("settings.json 解析失败: %s" % str(e)[:100],
+                             "config", retryable=False)
         repo = str(settings.get("repo", "")).strip()
         reject_placeholder(repo, "settings.repo")
         if "/" not in repo:
@@ -627,31 +694,20 @@ def main():
             token = f.read().strip()
         reject_placeholder(token, "token")
         changed = [n for n in ("dx.m3u", "fcc.m3u", "dx.txt") if new[n] != base[n]]
+        if baseline_source == "last":
+            # 回退本地缓存时，基线可能落后于远端（如上次部分推送失败后中断）：
+            # 与 last 一致不等于与远端一致，三文件全部送入推送链路复核——
+            # push_changed 内部 fetch 比对，一致仅记 already-up-to-date 不会误推
+            # （Kimi R4-P2-3：此前该场景直接 no-change 并刷新 last_ok_time，
+            #  远端不一致会被掩盖，且当日 03:40/04:40 补跑看到"已成功"全部跳过）
+            changed = list(("dx.m3u", "fcc.m3u", "dx.txt"))
         if not changed:
             log("PUSH no-change")
         else:
             msg = "chore: auto-update dx.txt / dx.m3u / fcc.m3u (%s)" % time.strftime("%Y-%m-%d")
-            def push_all(attempt):
-                for name in changed:
-                    content = new[name]
-                    try:
-                        cur_raw, cur_sha = fetch_remote(repo, branch, name)
-                    except NotFoundError:
-                        cur_raw, cur_sha = b"", None  # 远端暂缺，按新文件创建
-                    if cur_raw == content:
-                        log("PUSH %s already-up-to-date" % name)
-                        if name not in updated:
-                            updated.append(name)
-                        continue
-                    put_remote(repo, branch, name, content, cur_sha, msg, token)
-                    chk_raw, _ = fetch_remote(repo, branch, name)
-                    if chk_raw != content:
-                        raise RuntimeError("verify mismatch after put %s" % name)
-                    if name not in updated:
-                        updated.append(name)
-                    log("PUSH %s OK sha_old=%s" % (name, (cur_sha or "new")[:10]))
-                return list(updated)
-            updated = with_retries("push", push_all)
+            updated = with_retries(
+                "push",
+                lambda attempt: push_changed(repo, branch, token, changed, new, msg))
 
         # 7. 保存 last 缓存与状态
         stage = "save"
@@ -683,14 +739,7 @@ def main():
             (",".join(updated) or "none", nc["channels"], nc["addrs"], status["duration_ms"]))
         return 0
     except Exception as e:
-        msg = "%s: %s" % (type(e).__name__, str(e)[:200])
-        try:
-            with open(TOKEN_FILE, encoding="utf-8") as f:
-                tok = f.read().strip()
-            if tok:
-                msg = msg.replace(tok, "***")
-        except Exception:
-            pass
+        msg = _mask_token("%s: %s" % (type(e).__name__, str(e)[:200]))
         err_class = getattr(e, "error_class", None) or ("internal")
         log("FAIL stage=%s class=%s %s" % (stage, err_class, msg))
         try:
@@ -711,8 +760,16 @@ def main():
             log("STATUS_WRITE_ERR %s: %s" % (type(e2).__name__, str(e2)[:160]))
         return 1
     finally:
-        shutil.rmtree(WORK, ignore_errors=True)
-        shutil.rmtree(LOCK, ignore_errors=True)
+        # 锁归属比对：pid 文件与自己的 PID 一致才清理锁与 WORK（Kimi R4-P2-2：
+        # 锁被新实例接管后，旧实例退出不得删除新实例的锁/工作文件/推送载荷）
+        try:
+            with open(os.path.join(LOCK, "pid"), encoding="utf-8") as f:
+                mine = f.read().strip() == str(os.getpid())
+        except OSError:
+            mine = False
+        if mine:
+            shutil.rmtree(WORK, ignore_errors=True)
+            shutil.rmtree(LOCK, ignore_errors=True)
 
 
 if __name__ == "__main__":

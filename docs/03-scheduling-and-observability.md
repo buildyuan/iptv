@@ -11,14 +11,19 @@ OpenWrt 使用 procd 管理 BusyBox crond，读 `/etc/crontabs/root`。推荐条
 ```
 
 - 03:00 为主任务；03:40 / 04:40 为**补跑**：带 `--retry-if-needed`，仅当 `status.json` 的
-  `last_ok_time` 不是今天才真正执行，今天已成功则输出 `SKIP already-ok-today` 直接返回 0。
+  `last_ok_time` 不是今天才真正执行，今天已成功则输出 `SKIP already-ok-today` 直接返回 0；
+  两种 SKIP（`already-ok-today` / `already-running`）都会在 `history.jsonl` 留 `skip` 记录，
+  只看 status.json 不会误以为补跑没触发。
 - 单次运行内部还会对「拉基线 / 抓官方列表 / 推送」各做最多 3 次退避重试（默认 30/60/120 秒 + 随机抖动，
   环境变量 `IPTV_RETRY_DELAYS` 可覆盖）；`FAIL_AUTH`/`FAIL_CONFIG` 认证配置类错误不重试并立即标记
-  `error_class=auth/config`。
+  `error_class=auth/config`；推送失败按 HTTP 码分类——401/403 记 `error_class=auth` 且不重试，
+  其余记 `error_class=push` 可重试。
 - 修改后执行 `/etc/init.d/cron restart`（或 `reload`），确认 `ps | grep crond` 存在。
 - 使用绝对路径：cron 默认 `PATH` 很短；`run-daily.py` 内部已补 `PATH=/usr/sbin:/usr/bin:/sbin:/bin:…`，
   但 `python3` 本身仍建议绝对路径。
-- 日志同时写两处：脚本直接写 `logs/iptv.log`；stdout 被 cron 重定向到 `logs/cron.log`。排查时看任一份即可。
+- 日志同时写三处：脚本直接写 `logs/iptv.log`（>256KB 截尾）；stdout 被 cron 重定向到 `logs/cron.log`
+  （>256KB 截尾）；每条日志还经 `logger -t iptv` 进 OpenWrt 的 logd（`logread -e iptv` 可查——OpenWrt
+  日志由 logd 记录，syslogd 不必运行）。排查时任选其一。
 - 与固件/其它任务冲突：避免与自己设的“定时重启/升级”同一分钟；不要在 03:00 安排重启类任务。
 
 ## 2. 日志与状态文件

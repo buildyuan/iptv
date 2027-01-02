@@ -137,7 +137,11 @@ examples/                       daily-run-walkthrough.md（端到端示例，全
   `catchup-source` / `tvg-name`；`fcc.m3u` 与 `dx.m3u` 除地址行（换成 rtp2httpd+FCC 单播）外逐行一致；
   行尾 LF。改前备份样例，改后核对 txt/m3u/fcc 一致性及与远端差异。
 - **认证链顺序**：同一 cookie jar 先 `ValidAuthentication` 再 `getchannellist`；规则必须请求前添加、之后删除；
-  不记录 `tempKey` / `form` 内容。
+  不记录 `tempKey` / `form` 内容。POST 凭据一律写 0600 临时文件用 `wget --post-file` 传入，不进命令行 argv。
+- **测试入口**：`run-daily.py` / `fetch-channels.py` / `parse-channel-list.py` / `build-playlist.py` /
+  `archive_m3u.py` / `common.py` 的回归测试在 PC 工作区 `epg/tests/`（62 例，不入库——依赖 iptv 仓
+  路径与工作区脚本），`python -m unittest discover -s epg/tests -v` 运行；`build-playlist.py` 另有
+  pc-tools 仓入库的 `tests/test_build_playlist.py`（23 例），改 build-playlist.py 后两处都要跑。
 - **联网写操作**：除 `run-daily.py` 正常「有变化才 PUT」外，任何新增逻辑都不得在测试中写远端；测试只用独立
   `IPTV_BASE`/`IPTV_WORK` 副本与占位符配置。远端写入路径固定为 `dx.txt`、`dx.m3u`、`fcc.m3u`，不得参数化。
 - 修改脚本必须同步更新 docstring（用法、参数、退出码、注意事项）与相关文档路径。
