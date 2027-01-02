@@ -77,7 +77,7 @@ buildyuan/iptv/
 | `router-scripts/router/run-daily.py` | 路由器 | 编排全流程：取基线、调抓取、解析、清洗、安全闸、按需 PUT 远端、落 last/状态/日志；加单实例锁并清理临时目录 | 环境变量 `IPTV_BASE`（默认 `/etc/iptv`）、`IPTV_WORK`（默认 `/tmp/iptv_run`）、`GITEE_API_BASE` | 0 成功（含无变化/跳过）/ 1 失败 |
 | `router-scripts/router/fetch-channels.py` | 路由器 | 临时加策略路由 → wget 带 cookie 会话重放两级认证 → 拉频道列表页 → 清理规则与临时文件 | `--params`、`--out`、`--node`、`--table`、`--prio`、`--workdir`、`--timeout` | 0 成功 / 1 认证失败 / 2 配置或规则错误 / 3 列表请求失败 |
 | `router-scripts/playlist/parse-channel-list.py` | 路由器/PC | 解析频道列表页面，输出去令牌化的 `channels.json` 与列表文件 | `页面路径 --out <目录>` | 0 / 1 / 2 |
-| `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--include-pip`、`--epg-file`、`--logo-index-file`（rules 新增 `epg_lookup`、`epg_aliases`、`logo_provider`、`logo_index_url`、`logo_names`、`fcc_m3u_addr_template`（输出 dx.txt / dx.m3u / fcc.m3u；m3u_addr_template 已废弃）） | 0 / 1 输入错误 / 2 规则或参数错误 |
+| `router-scripts/playlist/build-playlist.py` | 路由器/PC | 按 `playlist-rules.json` 清洗（改名、钉地址、4K 合并、备用源、过滤/分组）；`--baseline-dir` 时做方案 B 增量合并 + 重建 m3u | `--channels`、`--rules`、`--baseline-dir`、`--out-dir`、`--basename`、`--fcc-name`、`--include-pip`、`--epg-file`、`--logo-index-file`（rules 新增 `epg_lookup`、`epg_aliases`、`logo_provider`、`logo_index_url`、`logo_names`、`fcc_m3u_addr_template`（输出 dx.txt / dx.m3u / fcc.m3u；m3u_addr_template 已废弃）） | 0 / 1 输入错误 / 2 规则或参数错误 |
 | `router-scripts/install/bootstrap-packages.sh` | 路由器 | 幂等安装 `python3-light`、`python3-urllib`、`python3-xml`、`python3-openssl`、`python3-idna`、`curl`、`ca-bundle`（必要时 `wget-ssl`），校验模块/工具/`ip rule`/存储 | 无 | 0 成功 / 非 0 缺失 |
 
 ## 6. 使用方法
@@ -242,7 +242,7 @@ http://<ROUTER_LAN_IP>:5140/status                      # 状态页
 
 FCC 说明：成都电信 FCC 服务器 `<FCC_IP>:8027`（华为协议，来自机顶盒频道表 `ChannelFCCIP`/`ChannelFCCPort`，
 203/299 条频道 `FCCEnable=2`）；实测首个 IDR 关键帧由原生组播的 640–800 ms 降至 27–44 ms。未启用 FCC 的频道
-带该参数会回退到组播，不影响播放。`igmpproxy` 保留用于 `dx.txt` 的 rtp 兜底。
+带该参数会回退到组播，不影响播放。`igmpproxy` 保留用于 `dx.txt` / `dx.m3u` 的 rtp 组播兜底与回放。
 
 ## 7. 数据存放与同步方式
 
@@ -258,6 +258,10 @@ FCC 说明：成都电信 FCC 服务器 `<FCC_IP>:8027`（华为协议，来自�
   失败/不一致按退避重试
 - **本地留痕**：成功后写 `last/`（当前生效版本）、`state/status.json`（结果摘要，含 `last_ok_time`/`sha256`）
   并追加 `state/history.jsonl`；完整过程见 `logs/iptv.log`
+- **telecom.m3u（历史归档）**：由维护者本地归档脚本（不入库）从仓库 git 历史里 `dx.txt` / `dx.m3u` /
+  `telecom.m3u` 的每个修订 + 当前成品汇总生成——只归档内网地址（`IP:端口` 形态且 IP 属于组播 224-239
+  或私网段；历史遗留的外网 http/IPv6 源、畸形行一律忽略）、按地址去重、同一地址多个历史名称取最新；
+  只能重新生成，不能手工编辑
 - **不得入库**：真实 `config/*`、令牌、认证参数、清洗规则、`last/`、`state/`、`logs/`、页面/抓包等
   一律不入库（见 `.gitignore` 与 `docs/07-security-and-redaction.md`）
 

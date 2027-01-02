@@ -11,7 +11,7 @@
 | `fcc.m3u` | **首选播放列表（家庭局域网 rtp2httpd + FCC 单播）** | 地址行经路由器 [rtp2httpd](https://github.com/stackia/rtp2httpd) 转为 `http://<ROUTER_LAN_IP>:5140/rtp/<组播IP>:<端口>?fcc=<FCC_IP>:8027&fcc-type=huawei`，启用运营商 FCC 快速换台（首个关键帧 27–44 ms，原生组播需 640–800 ms）；含回看（catchup + playseek），4K 源优先；`tvg-name` 对齐 myepg，13 个本地台及 CHC影迷电影 `tvg-name` 与显示名分离。**地址绑定家庭路由器 LAN，离开家庭网络不可播放** |
 | `dx.m3u` | 组播直连播放列表（原生 `rtp://` + rtsp 回看） | 2027-01-01 起回落原生组播：地址行 `rtp://<组播IP>:<端口>`，内网支持组播的设备（经 `igmpproxy` 转发）可直接播放；元数据、回看（catchup + playseek）、台标与 `fcc.m3u` 完全一致，仅地址行不同，不依赖 rtp2httpd |
 | `dx.txt` | 分组文本（原生 `rtp://` 组播兜底） | 8 分组，见「分组介绍」；无回看；供支持组播的设备/外网兜底 |
-| `telecom.m3u` | 历史归档 | 汇总所有曾经出现过的频道组播播放地址，按地址去重（每个地址仅一条记录），同一地址有多个历史名称时取最新版本；仅作备份参考 |
+| `telecom.m3u` | 历史归档 | 汇总所有曾经出现过的频道**内网**组播播放地址（仅 `IP:端口` 且 IP 属于组播/私网段；历史遗留的外网 http/IPv6 源已于 2027-01-01 剔除且不再进归档），按地址去重（每个地址仅一条记录），同一地址有多个历史名称时取最新版本；仅作备份参考 |
 
 ## 订阅地址
 
@@ -167,7 +167,7 @@ m3u 里 13 个本地台的 `tvg-name`（EPG 匹配键）与显示名（行尾）
 - 推荐 **[TiviMini](https://tivimini.app/zh-hans/)**（电视端 Android 6+，官网直装 APK，约 4 MB）：m3u 订阅 `fcc.m3u`（rtp2httpd + FCC，换台最快；设备不支持组播也可用），EPG 填 `https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz`（即 m3u 头部 `x-tvg-url` 指向的节目单）。已按它写入 **tvg-id（128 个频道）** 与 **tvg-logo（162 个频道，myTVlogo）**，开箱即用；`dx.m3u` 为原生组播 + 回看版本，元数据与 fcc.m3u 完全一致，组播设备可直接换用。
   - **为什么推荐**：
     - **界面简单、符合国人电视使用习惯**：节目单优先的首页，遥控器全键操作、数字键换台，手机扫码即可把订阅地址推到电视，老人也会用；
-    - **FCC 跳转效果好**：Android TV 版原生支持组播与 FCC，配合本仓库 `?fcc=<FCC_IP>:8027&fcc-type=huawei` 地址，换台即点即播，不额外依赖 udpxy；
+    - **FCC 跳转效果好**：对带 FCC 参数的 rtp2httpd 单播地址兼容好（FCC 由路由器 rtp2httpd 配合地址里的 `?fcc=<FCC_IP>:8027&fcc-type=huawei` 参数实现，播放器直接播该地址即可），换台即点即播，不额外依赖 udpxy；原生组播（`dx.m3u`）与 rtsp 回看也直接支持；
     - **免费够用、付费良心**：免费版添加 1 个源即可日常观看；Pro 免费试用 15 天，需要回看/节目指南/多源再升级，**一次买断 ¥19.9**，不是订阅。
   - **不再推荐**：
     - **酷9**：对 FCC 的支持不好，换台速度上不去；

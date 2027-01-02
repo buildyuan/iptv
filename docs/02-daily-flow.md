@@ -6,10 +6,10 @@
 crond (run-daily.py)
   │
   ├─ 0. 抢锁（mkdir 原子） + 清理旧工作目录 + 日志轮转
-  ├─ 1. 取基线：内容 API GET dx.txt / dx.m3u  → 失败回退 last/ 缓存
+  ├─ 1. 取基线：内容 API GET dx.txt / dx.m3u（必选）+ fcc.m3u（可选）→ 失败回退 last/ 缓存
   ├─ 2. 抓取：fetch-channels.py（临时 ip rule；实测重放认证；拉列表页；删规则）
   ├─ 3. 解析：parse-channel-list.py  →  脱敏后的 channels.json
-  ├─ 4. 清洗：build-playlist.py --baseline-dir → 新 dx.txt / dx.m3u
+  ├─ 4. 清洗：build-playlist.py --baseline-dir → 新 dx.txt / dx.m3u / fcc.m3u
   ├─ 5. 安全闸：数量/结构校验（失败即中止，不写远端）
   ├─ 6. 推送：仅内容变化的文件 → 内容 API PUT（带当前 sha）
   └─ 7. 落盘：last/ 缓存 + state/status.json + logs/iptv.log
@@ -22,10 +22,10 @@ crond (run-daily.py)
 
 | 阶段 (`stage`) | 行为 | 失败时表现 |
 |---|---|---|
-| `baseline` | GET 远端两个文件；任一失败回退 `last/<同名文件>`，并标 `baseline_source=last` | 远端与本地缓存都缺 → `FAIL stage=baseline` |
+| `baseline` | GET 远端必选文件 `dx.txt`/`dx.m3u` + 可选 `fcc.m3u`（远端缺失按新文件处理，不回退 last）；必选文件任一失败回退 `last/<同名文件>`，并标 `baseline_source=last` | 远端与本地缓存都缺 → `FAIL stage=baseline` |
 | `fetch` | 调 `fetch-channels.py`：加临时规则 → wget cookie 会话两级重放 → 保存列表页 → 删规则 | 认证失败 `FAIL_AUTH`（退出码 1）或列表失败（3）都会使主流程 `FAIL stage=fetch` |
 | `parse` | 解析列表页为 `channels.json`（脱敏）等 | `FAIL stage=parse` |
-| `build` | 按规则清洗 + 基线增量合并，写出 `dx.txt`、`dx.m3u` | `FAIL stage=build` |
+| `build` | 按规则清洗 + 基线增量合并，写出 `dx.txt`、`dx.m3u`（配置 `fcc_m3u_addr_template` 时同构生成 `fcc.m3u`） | `FAIL stage=build` |
 | `guard` | 地址/频道数不得少于基线、不得暴增、结构下限校验 | `FAIL stage=guard` |
 | `push` | 仅变化文件；PUT 前重取远端 sha 并比较，若远端已是新内容则跳过 | `FAIL stage=push`（此前已成功的文件可能已提交，重跑会补齐其余） |
 | `save` | 写 `last/`（临时文件 + rename）与 `status.json` | 失败通常只在磁盘满等环境问题 |
@@ -44,8 +44,10 @@ crond (run-daily.py)
    - 基线有、抓取表没有的频道：**原样保留**（本地台、第三方源等）
    - 抓取表有、基线没有的新官方频道：追加到对应分组（组名经 `baseline_group_map` 映射）
 3. 写出 `dx.txt`（LF，`分组,#genre#` + `名称,地址`）并以它为准重建 `dx.m3u`（LF）：
-   每个基线地址沿用原有 `catchup-source` 与 `tvg-name`；新地址回退到同频道已有回看源或 `replay_*` 规则
-4. 安全闸通过后，如果新内容与基线字节相同 → `PUSH no-change`；否则逐文件 PUT
+   每个基线地址沿用原有 `catchup-source` 与 `tvg-name`；新地址回退到同频道已有回看源或 `replay_*` 规则；
+   配置 `fcc_m3u_addr_template` 时以同一份行列表渲染 `fcc.m3u`（仅地址行换成 rtp2httpd+FCC 单播，
+   与 dx.m3u 除地址行外逐行一致）
+4. 安全闸通过后，如果新内容与基线字节相同 → `PUSH no-change`；否则按 dx.m3u → fcc.m3u → dx.txt 顺序逐文件 PUT
 
 因此“无变化”是正常且最常见的成功结果，不产生提交。
 

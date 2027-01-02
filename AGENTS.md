@@ -6,9 +6,11 @@
 
 ## 1. 仓库定位与边界
 
-- **数据文件（根目录）**：`dx.txt`、`dx.m3u` 为订阅产物，由 `router-scripts/router/run-daily.py` 每日从官方表
-  增量清洗后自动推送（有变化才提交）；`telecom.m3u` 为历史地址归档（汇总所有出现过的
-  地址、按地址去重、名称取最新，由归档脚本从仓库 git 历史生成）。订阅地址依赖 `raw/main/dx.txt`、`raw/main/dx.m3u`
+- **数据文件（根目录）**：`dx.txt`、`dx.m3u`、`fcc.m3u` 为订阅产物，由 `router-scripts/router/run-daily.py` 每日从官方表
+  增量清洗后自动推送（有变化才提交；`fcc.m3u` 为 rtp2httpd+FCC 单播版，与 `dx.m3u` 除地址行外逐行一致）；
+  `telecom.m3u` 为历史地址归档（汇总所有出现过的**内网**地址、按地址去重、名称取最新，由维护者本地归档脚本
+  从仓库 git 历史与当前成品重新生成，脚本不入库，生成口径见 `docs/00-router-ops.md` §7）。订阅地址依赖
+  `raw/main/dx.txt`、`raw/main/dx.m3u`、`raw/main/fcc.m3u`
   路径与文件名。根 `README.md` 是订阅者说明（保留原有内容，仅可追加/维护「路由器端自动更新（维护）」小节）。
 - **运维脚本**：`router-scripts/{router,playlist,install}/` 在路由器 `/etc/iptv` 布局下运行，负责抓取认证重放、
   解析清洗、基线增量、安全闸、同步远端、状态与日志。
@@ -18,11 +20,12 @@
 
 ### 1.1 数据文件专门规则（不可违反）
 
-1. **不要手工编辑/格式化** `dx.txt`、`dx.m3u`；列表变更只能通过清洗规则 + `router-scripts/playlist/build-playlist.py`
+1. **不要手工编辑/格式化** `dx.txt`、`dx.m3u`、`fcc.m3u`；列表变更只能通过清洗规则 + `router-scripts/playlist/build-playlist.py`
    或路由器端定时任务产生。不要改文件名、移出根目录或更改订阅 URL 路径。
 2. `.gitattributes` 以 `* text=auto eol=lf` 统一所有文本文件为 LF；**禁止**恢复 `-text` 或任何会让仓库/工作区产出 CRLF 的规则。
-   `dx.txt`、`dx.m3u`、`telecom.m3u` 与脚本/文档一样均存 LF。
-3. 自动推送只允许写 `dx.txt` 与 `dx.m3u` 两个固定远端路径；**不得**把推送路径/文件列表改为可配置后覆盖
+   `dx.txt`、`dx.m3u`、`fcc.m3u`、`telecom.m3u` 与脚本/文档一样均存 LF。
+3. 自动推送只允许写 `dx.txt`、`dx.m3u` 与 `fcc.m3u` 三个固定远端路径（推送顺序固定 dx.m3u → fcc.m3u → dx.txt）；
+   **不得**把推送路径/文件列表改为可配置后覆盖
    代码目录（本仓库与代码同仓，令牌可写整个仓库）。
 4. `telecom.m3u` 为历史地址归档，只能由归档脚本从仓库 git 历史重新生成，不要手工编辑或删除；
    不要覆盖根 `README.md` 的订阅说明内容（只维护新增小节）。
@@ -57,7 +60,7 @@
 ## 3. 文件组织规则
 
 ```text
-dx.txt / dx.m3u / telecom.m3u   订阅数据（根；受保护，按 §1.1 处理）
+dx.txt / dx.m3u / fcc.m3u / telecom.m3u   订阅数据（根；受保护，按 §1.1 处理）
 README.md                       订阅说明（原有）；含「路由器端自动更新（维护）」入口小节
 AGENTS.md                       本文件（仓库协作总则）
 LICENSE                         根 LICENSE（MIT，沿用原有）
@@ -115,10 +118,10 @@ examples/                       daily-run-walkthrough.md（端到端示例，全
 
 | 脚本 | 输入 | 输出 / 副作用 | 退出码 |
 |---|---|---|---|
-| `router-scripts/router/run-daily.py` | `IPTV_BASE` 下 4 个私有配置、环境变量 | `last/dx.{txt,m3u}`、`state/status.json`、`state/history.jsonl`、`logs/iptv.log`，按需 PUT 远端（仅 `dx.txt`/`dx.m3u`；顺序 dx.m3u→dx.txt，推后回读校验） | 0 成功/跳过；1 失败 |
+| `router-scripts/router/run-daily.py` | `IPTV_BASE` 下 4 个私有配置、环境变量 | `last/dx.{txt,m3u}`、`last/fcc.m3u`、`state/status.json`、`state/history.jsonl`、`logs/iptv.log`，按需 PUT 远端（仅 `dx.txt`/`dx.m3u`/`fcc.m3u`；顺序 dx.m3u→fcc.m3u→dx.txt，推后回读校验） | 0 成功/跳过；1 失败 |
 | `router-scripts/router/fetch-channels.py` | `--params` JSON（`epg.node`、`tempKey`、`form.*`） | `--out` 页面 HTML；临时规则、Cookie 清理 | 0；1 认证失败；2 配置/规则失败；3 列表失败 |
 | `router-scripts/playlist/parse-channel-list.py` | 频道列表页面 HTML | `--out` 目录下 `channels.json`、`channels-{all,main}.m3u`、`channels-main.txt`（均脱敏） | 0；1 输入/解析失败；2 参数错误 |
-| `router-scripts/playlist/build-playlist.py` | `channels.json` + `--rules` JSON +（可选）`--baseline-dir` | `--out-dir` 下 `dx.txt`、`dx.m3u`（LF） | 0；1 输入错误；2 规则/参数错误 |
+| `router-scripts/playlist/build-playlist.py` | `channels.json` + `--rules` JSON +（可选）`--baseline-dir` | `--out-dir` 下 `dx.txt`、`dx.m3u`（LF）；配置 `fcc_m3u_addr_template` 时额外输出 `fcc.m3u`（LF） | 0；1 输入错误；2 规则/参数错误 |
 | `router-scripts/install/bootstrap-packages.sh` | 无（root 运行） | 装包并校验；无网络配置改动 | 0；非 0 缺失 |
 
 ### 4.3 修改约束（不得随意弱化）
@@ -131,11 +134,12 @@ examples/                       daily-run-walkthrough.md（端到端示例，全
 - **方案 B 语义**：`--baseline-dir` 必须保留基线独有频道、已有地址与顺序，只做增量补充；不要改回全量覆盖。
   `address_names` 多目标时按地址拆频道块的行为不要回退。
 - **输出格式**：`dx.txt` 为 `分组,#genre#` + `名称,地址`；`dx.m3u` 以 txt 为准重建并保留基线
-  `catchup-source` / `tvg-name`；行尾 LF。改前备份样例，改后核对 txt/m3u 一致性及与远端差异。
+  `catchup-source` / `tvg-name`；`fcc.m3u` 与 `dx.m3u` 除地址行（换成 rtp2httpd+FCC 单播）外逐行一致；
+  行尾 LF。改前备份样例，改后核对 txt/m3u/fcc 一致性及与远端差异。
 - **认证链顺序**：同一 cookie jar 先 `ValidAuthentication` 再 `getchannellist`；规则必须请求前添加、之后删除；
   不记录 `tempKey` / `form` 内容。
 - **联网写操作**：除 `run-daily.py` 正常「有变化才 PUT」外，任何新增逻辑都不得在测试中写远端；测试只用独立
-  `IPTV_BASE`/`IPTV_WORK` 副本与占位符配置。远端写入路径固定为 `dx.txt`、`dx.m3u`，不得参数化。
+  `IPTV_BASE`/`IPTV_WORK` 副本与占位符配置。远端写入路径固定为 `dx.txt`、`dx.m3u`、`fcc.m3u`，不得参数化。
 - 修改脚本必须同步更新 docstring（用法、参数、退出码、注意事项）与相关文档路径。
 
 ## 5. 私有配置
@@ -160,13 +164,13 @@ find . -name __pycache__ -type d -exec rm -rf {} +
 
 # 2) 忽略与属性
 git check-ignore -v config/settings.json config/gitee.token config/stb-auth-params.json config/playlist-rules.json
-git check-attr text eol -- dx.txt dx.m3u telecom.m3u README.md AGENTS.md
+git check-attr text eol -- dx.txt dx.m3u fcc.m3u telecom.m3u README.md AGENTS.md
 
 # 3) 敏感值扫描（命中的只能是占位符/正则本身；出现真实值即人工复核）
 git grep -nE '([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}|@ITV|10\.[0-9]+\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|C:/|/Users/|/home/|@(gitee|github)\.com' || true
 
 # 4) 确认数据文件未被代码类提交改动（代码/文档提交前后应无差异）
-git diff --exit-code -- dx.txt dx.m3u telecom.m3u && echo data-unchanged
+git diff --exit-code -- dx.txt dx.m3u fcc.m3u telecom.m3u && echo data-unchanged
 ```
 
 路由器上的验证（按影响从小到大，**必须使用独立副本**）：
@@ -202,7 +206,7 @@ git diff --exit-code -- dx.txt dx.m3u telecom.m3u && echo data-unchanged
 ## 8. 提交规范
 
 - Conventional Commits 前缀：`feat:`、`fix:`、`docs:`、`refactor:`、`chore:`；正文说明改动点、验证结果与风险。
-- 自动更新提交由任务产生（`chore: auto-update dx.txt / dx.m3u (...)`），手动提交勿混入数据文件变更。
+- 自动更新提交由任务产生（`chore: auto-update dx.txt / dx.m3u / fcc.m3u (...)`），手动提交勿混入数据文件变更。
 - 提交前执行 `git status --short`、`git diff --cached --stat` 与 §6 扫描；禁止提交二进制、日志、缓存与任何私有配置。
 - 推送：本仓库同时镜像 Gitee（`origin`，主）与 GitHub（`github`）；代码/文档提交应同步推送两端（`git push origin main`、
   `git push github main`），先 `git pull --ff-only` 避免覆盖自动更新提交。不要强推。

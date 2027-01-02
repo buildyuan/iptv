@@ -44,7 +44,7 @@ OpenWrt 使用 procd 管理 BusyBox crond，读 `/etc/crontabs/root`。推荐条
  "channels": 0,
  "addrs": 0,
  "groups": 0,
- "sha256": {"dx.txt": "…", "dx.m3u": "…"},
+ "sha256": {"dx.txt": "…", "dx.m3u": "…", "fcc.m3u": "…"},
  "next_retry": "",
  "error_class": ""
 }
@@ -67,8 +67,9 @@ OpenWrt 使用 procd 管理 BusyBox crond，读 `/etc/crontabs/root`。推荐条
 }
 ```
 
-判断规则：`ok=true` 且 `updated=[]` 表示无变化；`updated=["dx.m3u","dx.txt"]` 表示已推送（按此顺序逐个 PUT
-并回读校验）；`ok=false` 看 `stage`、`error_class`（`auth`/`config`/`fetch`/`guard`/`push` 等）与 `next_retry`；
+判断规则：`ok=true` 且 `updated=[]` 表示无变化；`updated=["dx.m3u","fcc.m3u","dx.txt"]` 表示已推送（按此顺序逐个 PUT
+并回读校验）；`ok=false` 看 `stage`、`error_class`（`auth`/`config`/`fetch`/`guard`/`push` 等；规则漏配
+`fcc_m3u_addr_template` 会在 config 阶段提前失败）与 `next_retry`；
 `last_ok_time` 始终保留最近一次成功时间，可用于判断是否已超过 24 小时未成功。
 
 ## 3. 日志格式约定

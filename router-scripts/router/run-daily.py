@@ -203,7 +203,9 @@ def _which(name):
 
 
 class NotFoundError(RuntimeError):
-    """内容 API 返回 404（远端文件不存在），区别于网络/API 故障"""
+    """内容 API 返回 404/空数组（远端文件不存在）：不可重试——立即回退 last 缓存
+    或按新文件处理，避免对确定性缺失空等 30+60+120 秒"""
+    retryable = False
 
 
 def http_get(url, timeout=25):
@@ -261,7 +263,9 @@ def put_remote(repo, branch, path, content, sha, message, token):
         "branch": branch,
     }
     if sha:
-        payload["sha"] = sha  # sha 为 None 时按新文件创建
+        payload["sha"] = sha  # sha 为 None 时按新文件创建。注意：该创建路径未在真实 Gitee API
+        # 上实测过（fcc.m3u 迄今由 PC 端 git 推送，路由器从未触发）；首次真实触发时留意
+        # 响应校验（须返回含 sha 的文件对象）与 status.json 告警
     pf = os.path.join(WORK, "push_payload.json")
     with open(pf, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False)
@@ -314,26 +318,29 @@ def canonical_addr(addr):
 def fcc_consistent(m3u_raw, fcc_raw):
     """fcc.m3u 与 dx.m3u 必须同构但地址协议不同：注释/EXTINF 行逐字节一致；每个地址行
     dx 必须是 rtp:// 组播、fcc 必须是含 fcc= 的 http 单播且归一后同址。没有 la == lb
-    短路——两份完全相同的内容（同单播或全组播）一律不通过；空行跳过。"""
+    短路——两份完全相同的内容（同单播或全组播）一律不通过；空行跳过。
+    返回 (True, "") 或 (False, 首个差异的行号与内容摘要)，便于无人值守排障。"""
     a = [l for l in m3u_raw.decode("utf-8", "replace").splitlines() if l.strip()]
     b = [l for l in fcc_raw.decode("utf-8", "replace").splitlines() if l.strip()]
     if len(a) != len(b):
-        return False
+        return False, "行数不一致 %d != %d" % (len(a), len(b))
     n_addr = 0
-    for la, lb in zip(a, b):
+    for i, (la, lb) in enumerate(zip(a, b), 1):
         if la.startswith("#"):
             if la != lb:
-                return False  # 注释/EXTINF 行必须逐字节一致
+                return False, "第 %d 行注释/EXTINF 不一致: %s | %s" % (i, la[:60], lb[:60])
             continue
         # 地址行：无论两边是否相等都必须满足协议契约（防两份同单播/全 rtp 短路通过）
         if not la.startswith("rtp://"):
-            return False
+            return False, "第 %d 行 dx 地址非 rtp:// 组播: %s" % (i, la[:80])
         if not lb.startswith(("http://", "https://")) or "fcc=" not in lb:
-            return False
+            return False, "第 %d 行 fcc 地址非 http+FCC 单播: %s" % (i, lb[:80])
         if canonical_addr(la) != canonical_addr(lb):
-            return False
+            return False, "第 %d 行归一地址不一致: %s | %s" % (i, la[:60], lb[:60])
         n_addr += 1
-    return n_addr > 0  # 至少要有一条 FCC 单播地址行
+    if n_addr == 0:
+        return False, "没有任何地址行（空播放列表?）"
+    return True, ""
 
 
 def reject_placeholder(value, what):
@@ -362,7 +369,9 @@ def with_retries(label, fn, delays=None):
             return fn(attempt)
         except Exception as e:
             last = e
-            if isinstance(e, StageError) and not e.retryable:
+            # retryable=False 的异常（占位符/配置/NotFoundError 等确定性失败）直接抛出，
+            # 不空等退避；其余异常按 delays 重试
+            if not getattr(e, "retryable", True):
                 raise
             if attempt >= len(delays):
                 break
@@ -441,6 +450,16 @@ def main():
             raise StageError("missing playlist rules file", "config", retryable=False)
         if not os.path.exists(TOKEN_FILE):
             raise StageError("missing token file", "config", retryable=False)
+        # 提前校验规则里必须配置 fcc_m3u_addr_template（fcc.m3u 为输出契约的一部分）：
+        # 在 fetch 之前以 config 类快速失败，避免跑完抓取/解析后在 guard 才发现漏配
+        try:
+            with open(RULES_FILE, encoding="utf-8") as f:
+                _rules_chk = json.load(f)
+        except Exception as e:
+            raise StageError("playlist rules 解析失败: %s" % str(e)[:100], "config", retryable=False)
+        if not (_rules_chk.get("fcc_m3u_addr_template") or "").strip():
+            raise StageError("规则未配置 fcc_m3u_addr_template，fcc.m3u 不会生成（输出契约要求三文件）",
+                             "config", retryable=False)
 
         if os.path.isdir(WORK):
             shutil.rmtree(WORK, ignore_errors=True)
@@ -559,11 +578,13 @@ def main():
             raise StageError("output grew abnormally", "guard")
         if nc["groups"] < 1 or nc["addrs"] < guard["guard_min_addresses"]:
             raise StageError("output structure invalid", "guard")
-        # fcc.m3u 必须非空且与 dx.m3u 同构（注释行一致、地址行 rtp ↔ http+FCC 同址）；为空视为规则漏配（防覆盖远端）
+        # fcc.m3u 必须非空且与 dx.m3u 同构（注释行一致、地址行 rtp ↔ http+FCC 同址）；
+        # 模板漏配已在 config 阶段拦截，这里为空属构建异常
         if not new["fcc.m3u"]:
-            raise StageError("fcc.m3u empty: fcc_m3u_addr_template 未配置或输出为空", "guard")
-        if not fcc_consistent(new["dx.m3u"], new["fcc.m3u"]):
-            raise StageError("fcc.m3u inconsistent with dx.m3u", "guard")
+            raise StageError("fcc.m3u 为空（fcc_m3u_addr_template 已配置但输出为空，检查 build 日志）", "guard")
+        ok_fcc, why_fcc = fcc_consistent(new["dx.m3u"], new["fcc.m3u"])
+        if not ok_fcc:
+            raise StageError("fcc.m3u inconsistent with dx.m3u: %s" % why_fcc, "guard")
 
         # 6. 推送（仅变化文件；固定先 dx.m3u 后 fcc.m3u 再 dx.txt，每次 PUT 后回读校验，失败退避重试）
         stage = "push"
