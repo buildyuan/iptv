@@ -267,7 +267,9 @@ def put_remote(repo, branch, path, content, sha, message, token):
         # 上实测过（fcc.m3u 迄今由 PC 端 git 推送，路由器从未触发）；首次真实触发时留意
         # 响应校验（须返回含 sha 的文件对象）与 status.json 告警
     pf = os.path.join(WORK, "push_payload.json")
-    with open(pf, "w", encoding="utf-8") as f:
+    # 载荷含 access_token：以 0600 建文件（默认 0644 在多用户/粘滞位目录下可被同机其他用户读取）
+    fd = os.open(pf, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False)
     try:
         rc, out, err = http_put_json(contents_url(repo, path), pf)
@@ -315,10 +317,15 @@ def canonical_addr(addr):
     return re.sub(r"^rtp://", "", a, flags=re.I)
 
 
-def fcc_consistent(m3u_raw, fcc_raw):
+def fcc_consistent(m3u_raw, fcc_raw, fcc_tpl=""):
     """fcc.m3u 与 dx.m3u 必须同构但地址协议不同：注释/EXTINF 行逐字节一致；每个地址行
     dx 必须是 rtp:// 组播、fcc 必须是含 fcc= 的 http 单播且归一后同址。没有 la == lb
     短路——两份完全相同的内容（同单播或全组播）一律不通过；空行跳过。
+
+    fcc_tpl 非空时（规则里已配置 fcc_m3u_addr_template）按模板逐字节校验期望地址行
+    （tpl.replace("{addr}", la[6:]) == lb），防止 fcc.m3u 被渲染到错误的 rtp2httpd
+    监听地址/FCC 服务器/端口仍通过协议级校验（协议级只验证 "http + 含 fcc= + 归一同址"，
+    http://10.0.0.99:9999/...?fcc=1.1.1.1:8027 这类错地址也能过）。tpl 为空时退回协议级。
     返回 (True, "") 或 (False, 首个差异的行号与内容摘要)，便于无人值守排障。"""
     a = [l for l in m3u_raw.decode("utf-8", "replace").splitlines() if l.strip()]
     b = [l for l in fcc_raw.decode("utf-8", "replace").splitlines() if l.strip()]
@@ -333,7 +340,12 @@ def fcc_consistent(m3u_raw, fcc_raw):
         # 地址行：无论两边是否相等都必须满足协议契约（防两份同单播/全 rtp 短路通过）
         if not la.startswith("rtp://"):
             return False, "第 %d 行 dx 地址非 rtp:// 组播: %s" % (i, la[:80])
-        if not lb.startswith(("http://", "https://")) or "fcc=" not in lb:
+        if fcc_tpl:
+            expect = fcc_tpl.replace("{addr}", la[6:])
+            if lb != expect:
+                return False, ("第 %d 行 fcc 地址与 fcc_m3u_addr_template 期望不符: got %s want %s"
+                               % (i, lb[:80], expect[:80]))
+        elif not lb.startswith(("http://", "https://")) or "fcc=" not in lb:
             return False, "第 %d 行 fcc 地址非 http+FCC 单播: %s" % (i, lb[:80])
         if canonical_addr(la) != canonical_addr(lb):
             return False, "第 %d 行归一地址不一致: %s | %s" % (i, la[:60], lb[:60])
@@ -582,7 +594,9 @@ def main():
         # 模板漏配已在 config 阶段拦截，这里为空属构建异常
         if not new["fcc.m3u"]:
             raise StageError("fcc.m3u 为空（fcc_m3u_addr_template 已配置但输出为空，检查 build 日志）", "guard")
-        ok_fcc, why_fcc = fcc_consistent(new["dx.m3u"], new["fcc.m3u"])
+        ok_fcc, why_fcc = fcc_consistent(
+            new["dx.m3u"], new["fcc.m3u"],
+            fcc_tpl=(_rules_chk.get("fcc_m3u_addr_template") or "").strip())
         if not ok_fcc:
             raise StageError("fcc.m3u inconsistent with dx.m3u: %s" % why_fcc, "guard")
 
