@@ -56,6 +56,10 @@ import subprocess
 import sys
 import time
 
+# R5-P3-14：脚本目录落在 overlay（/etc/iptv），禁止写 .pyc——此前 bin/scripts 下
+# 会积累 __pycache__，占空间且随固件升级残留
+sys.dont_write_bytecode = True
+
 # cron 的环境变量极简：显式补齐 PATH，保证 curl / wget / ip / python3 可被找到
 os.environ["PATH"] = "/usr/sbin:/usr/bin:/sbin:/bin:" + os.environ.get("PATH", "")
 
@@ -255,6 +259,15 @@ def http_put_json(url, payload_path, timeout=45):
                 "--data-binary", "@" + payload_path, "-w", "\n%{http_code}", url], timeout + 15)
 
 
+def http_post_json(url, payload_path, timeout=45):
+    curl = _which("curl")
+    if not curl:
+        raise StageError("curl not found; POST requires curl", "tool", retryable=False)
+    return run([curl, "-sS", "-m", str(timeout), "-A", UA,
+                "-X", "POST", "-H", "Content-Type: application/json",
+                "--data-binary", "@" + payload_path, "-w", "\n%{http_code}", url], timeout + 15)
+
+
 def contents_url(repo, path):
     return "%s/repos/%s/contents/%s" % (API_BASE, repo, path)
 
@@ -278,6 +291,12 @@ def fetch_remote(repo, branch, path, timeout=25):
 
 
 def put_remote(repo, branch, path, content, sha, message, token):
+    """远端写入：sha 为空按新文件创建（Gitee contents API 创建走 POST，更新才 PUT+sha）。
+
+    R5-P3-7：此前创建也发不带 sha 的 PUT——Gitee 文档更新必须带 sha，创建路径从未
+    在真实 API 上实测过（fcc.m3u 迄今由 PC 端 git 推送，路由器从未触发创建分支），
+    首次触发很可能连续失败。按文档分流：无 sha → POST 创建（201），有 sha → PUT 更新。
+    仍保留 PUT 后回读校验与响应体校验（须返回含 sha/content 的文件对象）。"""
     payload = {
         "access_token": token,
         "content": base64.b64encode(content).decode("ascii"),
@@ -285,16 +304,17 @@ def put_remote(repo, branch, path, content, sha, message, token):
         "branch": branch,
     }
     if sha:
-        payload["sha"] = sha  # sha 为 None 时按新文件创建。注意：该创建路径未在真实 Gitee API
-        # 上实测过（fcc.m3u 迄今由 PC 端 git 推送，路由器从未触发）；首次真实触发时留意
-        # 响应校验（须返回含 sha 的文件对象）与 status.json 告警
+        payload["sha"] = sha
     pf = os.path.join(WORK, "push_payload.json")
     # 载荷含 access_token：以 0600 建文件（默认 0644 在多用户/粘滞位目录下可被同机其他用户读取）
     fd = os.open(pf, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False)
     try:
-        rc, out, err = http_put_json(contents_url(repo, path), pf)
+        if sha:
+            rc, out, err = http_put_json(contents_url(repo, path), pf)
+        else:
+            rc, out, err = http_post_json(contents_url(repo, path), pf)
     finally:
         try:
             os.remove(pf)
@@ -322,7 +342,7 @@ def push_changed(repo, branch, token, changed, new, message):
 
     从 main() 闭包提为模块级（Kimi R4-P2-6：推送链路此前 0 单测；提取后可用
     假 fetch_remote/put_remote 纯内存测试）。返回已确认同步的文件名列表（含
-    "远端本就一致"的文件）；远端缺失按新文件创建（PUT 不带 sha）。"""
+    "远端本就一致"的文件）；远端缺失按新文件创建（POST 创建，R5-P3-7）。"""
     updated = []
     for name in changed:
         content = new[name]
@@ -360,6 +380,17 @@ def count_dx(raw):
             addrs += 1
             names.add(line.split(",", 1)[0])
     return {"groups": groups, "channels": len(names), "addrs": addrs}
+
+
+def parse_dropped_after_merge(build_out):
+    """从 build-playlist stdout 解析 DROPPED_AFTER_MERGE 行（reapply_drops 的删除计数）。
+
+    基线含被屏蔽频道时产物计数必然小于基线原始计数，guard 须据此扣减（R5-P1-1）；
+    未启用基线合并/旧版 build 无此行时返回全 0（口径不变）。"""
+    m = re.search(r"^DROPPED_AFTER_MERGE channels=([0-9]+) addrs=([0-9]+)\s*$",
+                  build_out or "", re.M)
+    return ({"channels": int(m.group(1)), "addrs": int(m.group(2))}
+            if m else {"channels": 0, "addrs": 0})
 
 
 def canonical_addr(addr):
@@ -465,18 +496,6 @@ def main():
     os.makedirs(LOGS, exist_ok=True)
     os.makedirs(LAST, exist_ok=True)
     os.makedirs(STATE, exist_ok=True)
-    rotate_log()
-
-    if "--retry-if-needed" in sys.argv[1:]:
-        prev = load_prev_status()
-        if (prev.get("last_ok_time") or "").startswith(time.strftime("%Y-%m-%d")):
-            log("SKIP already-ok-today (last_ok_time=%s)" % prev.get("last_ok_time"))
-            # 补跑 SKIP 也留痕（Kimi R4-P3-5）：只看 status.json 会误以为 03:40 补跑没触发
-            append_history({
-                "ts": time.strftime("%Y-%m-%d %H:%M:%S"), "skip": "already-ok-today",
-                "last_ok_time": prev.get("last_ok_time") or "",
-            })
-            return 0
 
     # 单实例锁（mkdir 原子）；超过 2 小时的锁视为残留进程遗留
     try:
@@ -506,6 +525,8 @@ def main():
             f.write(str(os.getpid()))
     except OSError:
         pass
+    # 日志轮转移到锁内（R5-P3-4）：锁外 rotate 会在 03:00 与 03:40 实例并发时互相截断日志
+    rotate_log()
 
     t_start = time.time()
     prev_status = load_prev_status()
@@ -526,6 +547,16 @@ def main():
         }
 
     try:
+        # R5-P3-4：补跑 SKIP 判断与留痕移到锁内——锁外写 history 会与正在运行的主任务
+        # 并发（rotate_log 已同步移入锁内）；SKIP 留痕本身是 Kimi R4-P3-5 的既有行为
+        if "--retry-if-needed" in sys.argv[1:]:
+            if (prev_status.get("last_ok_time") or "").startswith(time.strftime("%Y-%m-%d")):
+                log("SKIP already-ok-today (last_ok_time=%s)" % prev_status.get("last_ok_time"))
+                append_history({
+                    "ts": time.strftime("%Y-%m-%d %H:%M:%S"), "skip": "already-ok-today",
+                    "last_ok_time": prev_status.get("last_ok_time") or "",
+                })
+                return 0
         try:
             with open(SETTINGS_FILE, encoding="utf-8") as f:
                 settings = json.load(f)
@@ -651,6 +682,10 @@ def main():
         ], timeout=60)
         tail = " | ".join([l for l in (out + "\n" + err).splitlines() if l.strip()][-6:])
         log("BUILD rc=%d %s" % (rc, tail[:420]))
+        # R5-P1-1：build 的 reapply_drops 会按屏蔽规则从基线合并结果里删频道（stdout 的
+        # DROPPED_AFTER_MERGE 行）——guard 的基线计数必须扣掉这部分，否则基线一旦含
+        # 被屏蔽频道（如购物台），正确的屏蔽会被误判成 output shrank 而连续失败不推送
+        dropped = parse_dropped_after_merge(out)
         new_txt_p = os.path.join(WORK, "out", "dx.txt")
         new_m3u_p = os.path.join(WORK, "out", "dx.m3u")
         if rc != 0 or not os.path.exists(new_txt_p) or not os.path.exists(new_m3u_p):
@@ -670,9 +705,12 @@ def main():
         # 5. 安全闸
         stage = "guard"
         bc, nc = count_dx(base["dx.txt"]), count_dx(new["dx.txt"])
-        log("GUARD base=%s new=%s" % (bc, nc))
-        if nc["addrs"] < bc["addrs"] or nc["channels"] < bc["channels"]:
-            raise StageError("output shrank vs baseline", "guard")
+        bc_eff = {"channels": bc["channels"] - dropped["channels"],
+                  "addrs": bc["addrs"] - dropped["addrs"]}
+        log("GUARD base=%s new=%s drop-adjust=%s" % (bc, nc, dropped))
+        if nc["addrs"] < bc_eff["addrs"] or nc["channels"] < bc_eff["channels"]:
+            raise StageError("output shrank vs baseline (base=%s drop-adjusted=%s new=%s)"
+                             % (bc, dropped, nc), "guard")
         if nc["addrs"] > bc["addrs"] + guard["guard_max_add_addresses"] or \
                 nc["channels"] > bc["channels"] + guard["guard_max_add_channels"]:
             raise StageError("output grew abnormally", "guard")

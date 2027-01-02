@@ -164,7 +164,7 @@ m3u 里 13 个本地台的 `tvg-name`（EPG 匹配键）与显示名（行尾）
 
 ## 播放器与 EPG
 
-- 推荐 **[TiviMini](https://tivimini.app/zh-hans/)**（电视端 Android 6+，官网直装 APK，约 4 MB）：m3u 订阅 `fcc.m3u`（rtp2httpd + FCC，换台最快；设备不支持组播也可用），EPG 填 `https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz`（即 m3u 头部 `x-tvg-url` 指向的节目单）。已按它写入 **tvg-id（128 个频道）** 与 **tvg-logo（162 个频道，myTVlogo）**，开箱即用；`dx.m3u` 为原生组播 + 回看版本，元数据与 fcc.m3u 完全一致，组播设备可直接换用。
+- 推荐 **[TiviMini](https://tivimini.app/zh-hans/)**（电视端 Android 6+，官网直装 APK，约 4 MB）：m3u 订阅 `fcc.m3u`（rtp2httpd + FCC，换台最快；设备不支持组播也可用），EPG 填 `https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz`（即 m3u 头部 `x-tvg-url` 指向的节目单）。已按它写入 **tvg-id（128 个频道）** 与 **tvg-logo（162 个频道，myTVlogo）**（按频道去重计数；m3u 每条地址行重复携带属性，行级为 157/191），开箱即用；`dx.m3u` 为原生组播 + 回看版本，元数据与 fcc.m3u 完全一致，组播设备可直接换用。
   - **为什么推荐**：
     - **界面简单、符合国人电视使用习惯**：节目单优先的首页，遥控器全键操作、数字键换台，手机扫码即可把订阅地址推到电视，老人也会用；
     - **FCC 跳转效果好**：对带 FCC 参数的 rtp2httpd 单播地址兼容好（FCC 由路由器 rtp2httpd 配合地址里的 `?fcc=<FCC_IP>:8027&fcc-type=huawei` 参数实现，播放器直接播该地址即可），换台即点即播，不额外依赖 udpxy；原生组播（`dx.m3u`）与 rtsp 回看也直接支持；

@@ -28,6 +28,9 @@ import subprocess
 import sys
 import urllib.parse
 
+# R5-P3-14：禁止在 overlay（/etc/iptv）写 .pyc
+sys.dont_write_bytecode = True
+
 
 def run(cmd, timeout=40):
     try:
@@ -85,21 +88,23 @@ def split_hostport(s):
 
 
 def cleanup_rules(host, table):
-    """按 host+table 清理全部临时路由规则（Kimi R4-P3-2）。
+    """按 host 全量清理临时路由规则（Kimi R4-P3-2 + DeepSeek R5-P2-5）。
 
-    旧实现按当前 table/prio 单条删除——settings.json 改过表号/优先级后，旧参数
-    残留的规则永远删不掉且优先级更高。这里遍历 ip rule show 全量清理；SIGTERM
-    等异常退出漏删（finally 不执行）的规则也会在下次运行开始时被清掉。"""
+    脚本只为本 EPG host 建规则，这里遍历 ip rule show 把所有 `to <host>` 且带
+    lookup 表的规则全部删除——不再限定 lookup 当前 table（R4-P3-2 只解决了 prio
+    变化；settings.json 改过表号或 --host 换节点后，旧参数残留的规则匹配不到、
+    永远删不掉且优先级更高）。SIGTERM 等异常退出漏删（finally 不执行）的规则也会
+    在下次运行开始时被清掉。"""
     rc, out, err = run(["ip", "rule", "show"], timeout=10)
     if rc != 0:
         return
     pat = re.compile(
         r"^\s*([0-9]+):\s+.*\bto\s+" + re.escape(host) +
-        r"(?:/\d+)?\s+.*\blookup\s+" + re.escape(str(table)) + r"\s*$")
+        r"(?:/[0-9]+)?\s+.*\blookup\s+([0-9]+)\s*$")
     for line in out.splitlines():
         m = pat.match(line)
         if m:
-            run(["ip", "rule", "del", "to", host, "lookup", str(table),
+            run(["ip", "rule", "del", "to", host, "lookup", m.group(2),
                  "priority", m.group(1)], timeout=10)
 
 

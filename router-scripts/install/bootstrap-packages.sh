@@ -61,6 +61,9 @@ for c in curl wget ip logger crontab; do
     command -v "$c" >/dev/null 2>&1 || die "missing command: $c"
 done
 wget --help 2>&1 | grep -q -- '--save-cookies' || die "wget 缺少 cookie 支持"
+# R5-P3-8：fetch-channels.py 的 POST 凭据走 0600 文件 + --post-file（Kimi R4-P2-1），
+# 新装环境的 wget 必须两者都支持（GNU wget 均内置，属防御性校验）
+wget --help 2>&1 | grep -q -- '--post-file' || die "wget 缺少 --post-file 支持（POST 凭据需要）"
 ip rule >/dev/null 2>&1 || die "ip rule 不可用（需要支持策略路由的 ip 工具）"
 crontab -l >/dev/null 2>&1 || true   # 无人值守时 crontab -l 可能返回非零，仅探测可用性
 command -v crond >/dev/null 2>&1 || [ -x /usr/sbin/crond ] || die "未找到 crond"

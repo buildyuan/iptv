@@ -24,7 +24,7 @@
 | `python3-idna` | 提供 IDNA 编码，解析 HTTPS 域名 | 依赖 `python3-codecs`；缺失时 urllib 报 `unknown encoding: idna` |
 | `curl` | 调用内容 API 读写远端、更新内容 | 需支持 `-X PUT`、`--data-binary` |
 | `ca-bundle` | TLS 根证书 | 访问 HTTPS 必需 |
-| `wget-ssl` | 支持 `--post-data` / `--save-cookies` / `--load-cookies` | 若系统自带 wget 不支持 cookie 则补装 |
+| `wget-ssl` | 支持 `--post-file` / `--save-cookies` / `--load-cookies` | 若系统自带 wget 不支持 cookie 或 --post-file 则补装 |
 
 经验值：上述 Python 包合计约 12 MB overlay；如改为安装 `git` 需额外约 17 MB，本方案通过内容 API 推送，
 **不需要 git**。升级固件后软件包通常不保留，`/etc/iptv/` 与 crontab 可按 `04-persistence-and-upgrades.md`

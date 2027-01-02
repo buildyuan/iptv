@@ -31,7 +31,7 @@
 | 内存 | 建议空闲 ≥ 50 MB；无 swap 也可运行 | 脚本串行执行、单进程，峰值低 |
 | 存储 | overlay 剩余 ≥ 25 MB（装完依赖后仍留 ≥ 10 MB） | 仅安装 Python 精简包，不装 git |
 | Python | `python3-light` + `python3-urllib` + `python3-xml` + `python3-openssl` + `python3-idna`（3.11 基线） | 只用标准库，不引入第三方 pip 包；在线 EPG/台标查询需要 HTTPS/XML/IDNA |
-| 外部命令 | GNU `wget`（支持 `--post-data` / `--save-cookies`）、`curl`、`ip rule`、`logger`、`crond` | 见 `router-scripts/install/bootstrap-packages.sh` |
+| 外部命令 | GNU `wget`（支持 `--post-file` / `--save-cookies`，fetch-channels POST 凭据走 0600 文件）、`curl`、`ip rule`、`logger`、`crond` | 见 `router-scripts/install/bootstrap-packages.sh` |
 | 网络接口 | 已有一个独立的 iTV 侧网桥/接口（能拿到运营商内网地址），且已有回看策略路由 | 由 `openwrt-iptv-playbook` 搭建 |
 | 策略路由 | 通过 `itv_table`（默认 `100`）与临时规则优先级 `rule_prio` 把认证/抓取流量导到 iTV 接口 | 脚本执行期间临时 `ip rule add`，结束必删 |
 | 时间 | 已配置 NTP 与时区 | crond 按本地时间触发 |
@@ -271,8 +271,9 @@ FCC 说明：成都电信 FCC 服务器 `<FCC_IP>:8027`（华为协议，来自�
   失败退出、远端保持不变。需重新抓包更新 `config/stb-auth-params.json`（`docs/05-sync-and-auth.md`）
 - **节点可能漂移**：认证节点地址写在 `stb-auth-params.json` 的 `epg.node`；抓取失败且日志提示连接问题时，
   先确认当前可用节点
-- **单实例**：`run-daily.py` 用原子 `mkdir` 锁；并发触发会输出 `SKIP already-running` 并返回 0；
-  超过 2 小时的残留锁会自动回收
+- **单实例**：`run-daily.py` 用原子 `mkdir` 锁；并发触发会输出 `SKIP already-running` 并返回 0（含
+  history.jsonl 留痕）；超过 2 小时的残留锁会自动回收，且锁内写 pid——锁被接管后旧实例退出不会
+  误删新实例的锁/工作文件。日志轮转（>256KB 截尾）在锁内执行，避免并发实例互截日志
 - **临时规则必清理**：`fetch-channels.py` 在 `finally` 中 `ip rule del`；异常后可用 `ip rule | grep <rule_prio>`
   核查是否残留
 - **固件升级**：`/etc/iptv/` 与 crontab 可保留（需写入 `sysupgrade.conf`），但 `python3-light` 等软件包

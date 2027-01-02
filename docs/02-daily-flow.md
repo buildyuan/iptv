@@ -66,3 +66,16 @@ crond (run-daily.py)
 | 1 | 失败：看 `logs/iptv.log` 的 `FAIL stage=...` 与 `state/status.json` 的 `stage`/`error` |
 
 排查顺序：`status.json` → `iptv.log` 最后 20 行 → 对应阶段的手动复现（在隔离副本中进行，见 `AGENTS.md` §6）。
+
+## 6. 屏蔽规则对基线的兜底（reapply_drops）
+
+清洗规则 `playlist-rules.json` 的 `drop_names` / `drop_groups` 在合并基线**之前**对抓取表生效一次；
+基线合并（方案 B）会把"抓取表没有但基线里有"的频道按 kept_only 原样保留——若被屏蔽频道曾进过一次
+基线，屏蔽会失效。因此合并后 `build-playlist.py` 会再兜一遍（`reapply_drops`），保证屏蔽语义对基线
+频道同样成立：
+
+- 日志 `drop-after-merge: channels=N addrs=M group_channels=K names=...` 列出被兜底删除的数量与名单
+  （前 10 个），`baseline-kept-only: ...` 列出全部基线续命频道（审计用）；
+- stdout 输出 `DROPPED_AFTER_MERGE channels=N addrs=M`，`run-daily.py` 的守卫据此把基线计数扣掉
+  这部分再比较——否则基线一旦含被屏蔽频道（如购物台），正确的屏蔽会被误判为 `output shrank`
+  而连续失败不推送（R5-P1-1）。

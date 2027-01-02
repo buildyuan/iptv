@@ -53,7 +53,7 @@
     <text x="167" y="614" font-size="14" font-weight="700" fill="#92400E" text-anchor="middle">路由器运行位置</text>
     <rect x="60" y="640" width="338" height="40" rx="8" fill="#FFFFFF" stroke="#FDE68A"/>
     <text x="229" y="665" font-size="13" font-family="ui-monospace,Consolas,'SFMono-Regular',Menlo,monospace" fill="#78350F" text-anchor="middle">/etc/iptv/scripts/（两个部署副本）</text>
-    <text x="420" y="657" font-size="13.2" fill="#78350F">← run-daily.py 每日定时调用这两个副本，结果写入 dx.txt / dx.m3u（有变化才推送）</text>
+    <text x="420" y="657" font-size="13.2" fill="#78350F">← run-daily.py 每日定时调用这些副本，结果写入 dx.txt / dx.m3u / fcc.m3u（有变化才推送）</text>
     <text x="420" y="678" font-size="12.5" fill="#92400E">维护顺序：先改上游 pc-tools → 同步副本到本仓 → 再按 docs/00 §6.3 部署到路由器。</text>
 
     <text x="40" y="738" font-size="12.5" fill="#64748B">其它仓库（非代码同源）：openwrt-iptv-playbook = 网络前置（ITV 隔离 / 回看路由）；redmi-ax6-openwrt = 路由器刷机与解锁。</text>
